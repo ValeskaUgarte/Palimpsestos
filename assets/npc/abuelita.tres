@@ -1,8 +1,8 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://x6xrcc18e8qe"]
 
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_88tjm"]
-[ext_resource type="Texture2D" path="res://assets/npc/Abuelita-idle.png" id="H_idle"]
-[ext_resource type="Texture2D" path="res://assets/npc/Abuelita-talk.png" id="H_talk"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_88tjm"]
+[ext_resource type="Texture2D" uid="uid://b37dmfeaxqme2" path="res://assets/npc/Abuelita-idle.png" id="H_idle"]
+[ext_resource type="Texture2D" uid="uid://car50jannmujd" path="res://assets/npc/Abuelita-talk.png" id="H_talk"]
 
 [sub_resource type="AtlasTexture" id="Hidle_Abuelita_0"]
 atlas = ExtResource("H_idle")

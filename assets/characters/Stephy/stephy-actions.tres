@@ -1,9 +1,9 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://3ql5xdmn3b80"]
 
-[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy-walk-trimmed.png" id="1_a8ewt"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_0jr20"]
-[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy-run.png" id="stephy_run_sheet"]
-[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy-idle.png" id="S_idle"]
+[ext_resource type="Texture2D" uid="uid://q1omadhdk5wv" path="res://assets/characters/Stephy/Stephy-walk-trimmed.png" id="1_a8ewt"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_0jr20"]
+[ext_resource type="Texture2D" uid="uid://cewffbqheo31s" path="res://assets/characters/Stephy/Stephy-run.png" id="stephy_run_sheet"]
+[ext_resource type="Texture2D" uid="uid://c85qk0hgq3kxc" path="res://assets/characters/Stephy/Stephy-idle.png" id="S_idle"]
 
 [sub_resource type="AtlasTexture" id="SI_0"]
 atlas = ExtResource("S_idle")

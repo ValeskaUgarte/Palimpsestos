@@ -1,10 +1,10 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://dw7kfpuoxv817"]
 
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca04/muneca04-kick.png" id="1_84ybt"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca04/muneca04-death.png" id="2_0rbv6"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca04/muneca04-idle.png" id="3_banai"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca04/muneca04-run.png" id="4_mfwyr"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="5_720g0"]
+[ext_resource type="Texture2D" uid="uid://8ntnx4y7l2ej" path="res://assets/enemies/Muneca04/muneca04-kick.png" id="1_84ybt"]
+[ext_resource type="Texture2D" uid="uid://chayxl136o412" path="res://assets/enemies/Muneca04/muneca04-death.png" id="2_0rbv6"]
+[ext_resource type="Texture2D" uid="uid://uykyeogcsdng" path="res://assets/enemies/Muneca04/muneca04-idle.png" id="3_banai"]
+[ext_resource type="Texture2D" uid="uid://cet42p1i86u16" path="res://assets/enemies/Muneca04/muneca04-run.png" id="4_mfwyr"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="5_720g0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ixipt"]
 atlas = ExtResource("1_84ybt")

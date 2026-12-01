@@ -1,43 +1,25 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://burbufgd63o6h"]
 
-[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_level"]
-[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="3_elliot"]
-[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="4_jhon"]
-[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="5_thomas"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="12_hud"]
+[ext_resource type="Script" uid="uid://uh8pe5vq1oc" path="res://scripts/systems/level.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://3p36cjprpd2q" path="res://scenes/characters/player/Elliot.tscn" id="3_elliot"]
+[ext_resource type="PackedScene" uid="uid://bqbftey0wcqr1" path="res://scenes/characters/player/Jhon.tscn" id="4_jhon"]
+[ext_resource type="PackedScene" uid="uid://drsp32ijoxhea" path="res://scenes/characters/player/Thomas.tscn" id="5_thomas"]
+[ext_resource type="PackedScene" uid="uid://ce7ioblmk5vao" path="res://scenes/ui/hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
-[ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="14_exit"]
-[ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="15_story"]
-[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="16_presentation"]
-[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="17_path"]
+[ext_resource type="Script" uid="uid://2go41el7ernn" path="res://scripts/systems/level_exit.gd" id="14_exit"]
+[ext_resource type="Script" uid="uid://bttj3ypna3gy" path="res://scripts/systems/story_trigger.gd" id="15_story"]
+[ext_resource type="PackedScene" uid="uid://bw2lsbac70y7n" path="res://scenes/ui/chapter_presentation.tscn" id="16_presentation"]
+[ext_resource type="Script" uid="uid://ckl6gi28axmih" path="res://scripts/systems/walkable_path.gd" id="17_path"]
 [ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="18_ambience"]
-[ext_resource type="Script" path="res://scripts/systems/dialogue_focus.gd" id="focus_gd"]
-[ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
-[ext_resource type="Script" path="res://scripts/systems/breakable_prop.gd" id="prop_gd"]
-[ext_resource type="Texture2D" path="res://assets/escenas/cuento2/pasillo_almacenes.png" id="bg0"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/mesa.png" id="p_mesa"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/pastel.png" id="p_pastel"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/pastel_pisos.png" id="p_pisos"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/tarta.png" id="p_tarta"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/torre_bollos.png" id="p_torre"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/cupcakes.png" id="p_cupcakes"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/cerezas.png" id="p_cerezas"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/saco_harina.png" id="p_saco"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/frasco.png" id="p_frasco"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/tarro.png" id="p_tarro"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/frascos.png" id="p_frascos"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/bol_cuchillo.png" id="p_bol"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/carne.png" id="p_carne"]
-[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/costillar.png" id="p_costillar"]
+[ext_resource type="Texture2D" uid="uid://cnl8ohkseyqti" path="res://assets/escenas/cuento2/pasillo_almacenes.png" id="bg0"]
+[ext_resource type="Script" uid="uid://dhin5ftacv0l" path="res://scripts/systems/food_item.gd" id="food_gd"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca01.tscn" id="m01"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca03.tscn" id="m03"]
-[ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca04.tscn" id="m04"]
-[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="n_stephy"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Mara.tscn" id="n_mara"]
-[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Gretel.tscn" id="n_gretel"]
-[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Hansel.tscn" id="n_hansel"]
-[ext_resource type="Script" path="res://scripts/systems/flag_gate.gd" id="gate_gd"]
-[ext_resource type="Script" path="res://scripts/systems/food_item.gd" id="food_gd"]
+[ext_resource type="Script" uid="uid://d1wb2ekkvc6r5" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
+[ext_resource type="Script" uid="uid://dibbwvisouq0s" path="res://scripts/systems/breakable_prop.gd" id="prop_gd"]
+[ext_resource type="Texture2D" uid="uid://bgov5ubymu37f" path="res://assets/props/hyg/cocina/frasco.png" id="p_frasco"]
+[ext_resource type="Texture2D" uid="uid://l4py33ikedtj" path="res://assets/props/hyg/cocina/mesa.png" id="p_mesa"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(2789, 40)
@@ -45,219 +27,236 @@ size = Vector2(2789, 40)
 [sub_resource type="RectangleShape2D" id="WallV"]
 size = Vector2(40, 1100)
 
+[sub_resource type="RectangleShape2D" id="TrigShape"]
+size = Vector2(140, 400)
+
 [sub_resource type="RectangleShape2D" id="ExitShape"]
 size = Vector2(60, 1000)
 
 [sub_resource type="RectangleShape2D" id="DoorShape"]
 size = Vector2(160, 1000)
 
-[sub_resource type="RectangleShape2D" id="TrigShape"]
-size = Vector2(140, 400)
-
-[sub_resource type="CircleShape2D" id="LockShape"]
-radius = 190.0
-
-[node name="Cuento2_Pasillo" type="Node2D"]
+[node name="Cuento2_Pasillo" type="Node2D" unique_id=566632582]
 script = ExtResource("1_level")
 camera_bounds = Rect2(0, -400, 2389, 796)
 ambience_profile = ExtResource("18_ambience")
 interior = true
 
-[node name="Ground" type="ColorRect" parent="."]
+[node name="Ground" type="ColorRect" parent="." unique_id=1296329147]
 offset_left = -200.0
 offset_top = -420.0
 offset_right = 2589.0
 offset_bottom = 440.0
 color = Color(0.09, 0.06, 0.05, 1)
 
-[node name="Fondo0" type="Sprite2D" parent="Ground"]
-position = Vector2(200, 20)
-scale = Vector2(1.1, 1.1)
+[node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=1398437249]
+position = Vector2(1, 60.000034)
+scale = Vector2(1.2826889, 1.0502762)
 texture = ExtResource("bg0")
 centered = false
 
-[node name="Walls" type="Node2D" parent="."]
+[node name="Walls" type="Node2D" parent="." unique_id=957554990]
 
-[node name="WallTop" type="StaticBody2D" parent="Walls"]
+[node name="WallTop" type="StaticBody2D" parent="Walls" unique_id=735720457]
 position = Vector2(0, -400)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop" unique_id=2124124819]
 position = Vector2(1194, 0)
 shape = SubResource("WallH")
 
-[node name="WallBottom" type="StaticBody2D" parent="Walls"]
+[node name="WallBottom" type="StaticBody2D" parent="Walls" unique_id=1535786359]
 position = Vector2(0, 400)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom" unique_id=1160090147]
 position = Vector2(1194, 0)
 shape = SubResource("WallH")
 
-[node name="WallLeft" type="StaticBody2D" parent="Walls"]
+[node name="WallLeft" type="StaticBody2D" parent="Walls" unique_id=1948632015]
 position = Vector2(-20, 0)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft" unique_id=1491113592]
 shape = SubResource("WallV")
 
-[node name="WallRight" type="StaticBody2D" parent="Walls"]
+[node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=552583539]
 position = Vector2(2409, 0)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=1337149734]
 shape = SubResource("WallV")
 
-[node name="WalkablePath" type="StaticBody2D" parent="."]
+[node name="WalkablePath" type="StaticBody2D" parent="." unique_id=1191705893]
 collision_mask = 0
 script = ExtResource("17_path")
 upper_edge = PackedVector2Array(-250, 250, 2639, 250)
 lower_edge = PackedVector2Array(-250, 352, 2639, 352)
 
-[node name="E_Pasillo" type="Area2D" parent="."]
+[node name="E_Pasillo" type="Area2D" parent="." unique_id=1723453356]
 position = Vector2(520, 230)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("15_story")
 conversation_lines = Array[String](["Un pasillo largo, con cuatro puertas y velas que nadie enciende. Huele a polvo y a azúcar quemada.", "Thomas-Demasiadas puertas para una casa tan pequeña por fuera."])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Pasillo"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Pasillo" unique_id=559711111]
 shape = SubResource("TrigShape")
-[node name="Mara" parent="." instance=ExtResource("n_mara")]
+
+[node name="Mara" parent="." unique_id=1224100364 instance=ExtResource("n_mara")]
 position = Vector2(900, 268)
 dialogue_lines = Array[String](["Mara-Cuatro puertas. Detrás de cada una, un cuarto; en cada cuarto, una página del diario de la vieja.", "Mara-Léelas todas. El candado de la jaula pide el orden en que llegaron los niños."])
 
 [node name="Motion" parent="Mara" index="0"]
+position = Vector2(1.2815, -153.78)
+scale = Vector2(1.2815, 1.2815)
 idle_face_direction = -1.0
-wander_range = 0.0
-[node name="SalidaSala" type="Area2D" parent="."]
+
+[node name="SalidaSala" type="Area2D" parent="." unique_id=135065102]
 position = Vector2(30, 20)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("14_exit")
 next_scene_path = "res://scenes/levels/cuento2_escena3.tscn"
 arrive_at = "DesdePasillo"
-arrive_facing = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaSala"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SalidaSala" unique_id=857662187]
 shape = SubResource("ExitShape")
-[node name="Puerta1" type="Area2D" parent="."]
+
+[node name="Puerta1" type="Area2D" parent="." unique_id=1210346355]
 position = Vector2(657, 20)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("14_exit")
 next_scene_path = "res://scenes/levels/cuento2_cuarto1.tscn"
 arrive_at = "Entrada"
-arrive_facing = 1.0
 interact_to_enter = true
 door_hint = "E · entrar al cuarto 1"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta1" unique_id=379180390]
 shape = SubResource("DoorShape")
-[node name="DesdeCuarto1" type="Marker2D" parent="."]
+
+[node name="DesdeCuarto1" type="Marker2D" parent="." unique_id=51384847]
 position = Vector2(657, 300)
-[node name="Puerta2" type="Area2D" parent="."]
+
+[node name="Puerta2" type="Area2D" parent="." unique_id=822108145]
 position = Vector2(1159, 20)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("14_exit")
 next_scene_path = "res://scenes/levels/cuento2_cuarto2.tscn"
 arrive_at = "Entrada"
-arrive_facing = 1.0
 interact_to_enter = true
 door_hint = "E · entrar al cuarto 2"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta2" unique_id=1743845554]
 shape = SubResource("DoorShape")
-[node name="DesdeCuarto2" type="Marker2D" parent="."]
+
+[node name="DesdeCuarto2" type="Marker2D" parent="." unique_id=529699988]
 position = Vector2(1159, 300)
-[node name="Puerta3" type="Area2D" parent="."]
+
+[node name="Puerta3" type="Area2D" parent="." unique_id=569056685]
 position = Vector2(1661, 20)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("14_exit")
 next_scene_path = "res://scenes/levels/cuento2_cuarto3.tscn"
 arrive_at = "Entrada"
-arrive_facing = 1.0
 interact_to_enter = true
 door_hint = "E · entrar al cuarto 3"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta3" unique_id=1811866027]
 shape = SubResource("DoorShape")
-[node name="DesdeCuarto3" type="Marker2D" parent="."]
+
+[node name="DesdeCuarto3" type="Marker2D" parent="." unique_id=469303629]
 position = Vector2(1661, 300)
-[node name="Puerta4" type="Area2D" parent="."]
+
+[node name="Puerta4" type="Area2D" parent="." unique_id=2142602134]
 position = Vector2(2126, 20)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("14_exit")
 next_scene_path = "res://scenes/levels/cuento2_cuarto4.tscn"
 arrive_at = "Entrada"
-arrive_facing = 1.0
 interact_to_enter = true
 door_hint = "E · entrar al cuarto 4"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta4" unique_id=1005267918]
 shape = SubResource("DoorShape")
-[node name="DesdeCuarto4" type="Marker2D" parent="."]
+
+[node name="DesdeCuarto4" type="Marker2D" parent="." unique_id=1997708279]
 position = Vector2(2126, 300)
-[node name="DesdeSala" type="Marker2D" parent="."]
+
+[node name="DesdeSala" type="Marker2D" parent="." unique_id=1504541512]
 position = Vector2(300, 300)
-[node name="Muneca03_p" parent="." instance=ExtResource("m03")]
+
+[node name="Muneca03_p" parent="." unique_id=1158593913 instance=ExtResource("m03")]
 position = Vector2(1420, 300)
-[node name="Muneca01_p" parent="." instance=ExtResource("m01")]
+
+[node name="Muneca01_p" parent="." unique_id=721936761 instance=ExtResource("m01")]
 position = Vector2(1900, 320)
-[node name="Frasco" type="Area2D" parent="."]
+
+[node name="Frasco" type="Area2D" parent="." unique_id=1786747585]
 position = Vector2(1300, 258)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
 script = ExtResource("prop_gd")
 texture = ExtResource("p_frasco")
-draw_width = 60
-drop_item = "pocion_verde"
+draw_width = 60.0
 hits_to_break = 1
-[node name="Mesita_Tarta_p" type="Area2D" parent="."]
+drop_item = "pocion_verde"
+
+[node name="Mesita_Tarta_p" type="Area2D" parent="." unique_id=2043794817]
 position = Vector2(1410, 262)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
 script = ExtResource("prop_gd")
 texture = ExtResource("p_mesa")
-draw_width = 230
+draw_width = 230.0
 breakable = false
 push_distance = 4.0
 
-[node name="Tarta_p" type="Area2D" parent="Mesita_Tarta_p"]
+[node name="Tarta_p" type="Area2D" parent="Mesita_Tarta_p" unique_id=1659112364]
 position = Vector2(0, -54)
 script = ExtResource("food_gd")
 item_id = "tarta_horno"
-draw_width = 62
+draw_width = 62.0
 reach = 140.0
 
-[node name="Leche_p" type="Area2D" parent="."]
+[node name="Leche_p" type="Area2D" parent="." unique_id=803723110]
 position = Vector2(1550, 330)
 script = ExtResource("pickup_gd")
 item_id = "leche"
 key = "Leche_p"
-[node name="Pan_p" type="Area2D" parent="."]
+
+[node name="Pan_p" type="Area2D" parent="." unique_id=442445612]
 position = Vector2(2250, 330)
 script = ExtResource("pickup_gd")
 item_id = "pan"
 key = "Pan_p"
 
-[node name="Elliot" parent="." instance=ExtResource("3_elliot")]
+[node name="Elliot" parent="." unique_id=1638569381 instance=ExtResource("3_elliot")]
 position = Vector2(300, 300)
 
-[node name="Jhon" parent="." instance=ExtResource("4_jhon")]
+[node name="Jhon" parent="." unique_id=166443109 instance=ExtResource("4_jhon")]
 position = Vector2(150, 330)
 is_companion = true
 follow_target_path = NodePath("../Elliot")
 
-[node name="Thomas" parent="." instance=ExtResource("5_thomas")]
+[node name="Thomas" parent="." unique_id=1587016719 instance=ExtResource("5_thomas")]
 position = Vector2(210, 315)
 is_companion = true
 follow_target_path = NodePath("../Elliot")
 
-[node name="HUD" parent="." instance=ExtResource("12_hud")]
+[node name="HUD" parent="." unique_id=1429921553 instance=ExtResource("12_hud")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("13_pause")]
+[node name="PauseMenu" parent="." unique_id=1178375331 instance=ExtResource("13_pause")]
 
-[node name="ChapterPresentation" parent="." instance=ExtResource("16_presentation")]
+[node name="ChapterPresentation" parent="." unique_id=711590340 instance=ExtResource("16_presentation")]
 chapter_title = "El pasillo de los cuartos"
 chapter_subtitle = "Cuatro puertas. Cuatro niños."
 

@@ -1,12 +1,12 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://bu0h20q2joalt"]
 
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca03/muneca03-punch.png" id="1_u43kc"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca03/muneca03-death.png" id="2_47mu8"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca03/muneca03-idle.png" id="3_kqsml"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca03/muneca03-jump.png" id="4_kepxh"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca03/muneca03-kick.png" id="5_ekpf6"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Muneca03/muneca03-run.png" id="6_05fbk"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="7_w4che"]
+[ext_resource type="Texture2D" uid="uid://cab1pp2dgvrbm" path="res://assets/enemies/Muneca03/muneca03-punch.png" id="1_u43kc"]
+[ext_resource type="Texture2D" uid="uid://chyhk4n3wgxm7" path="res://assets/enemies/Muneca03/muneca03-death.png" id="2_47mu8"]
+[ext_resource type="Texture2D" uid="uid://b6eyly41j0eco" path="res://assets/enemies/Muneca03/muneca03-idle.png" id="3_kqsml"]
+[ext_resource type="Texture2D" uid="uid://dr4555618vkrk" path="res://assets/enemies/Muneca03/muneca03-jump.png" id="4_kepxh"]
+[ext_resource type="Texture2D" uid="uid://5opih5mtdxft" path="res://assets/enemies/Muneca03/muneca03-kick.png" id="5_ekpf6"]
+[ext_resource type="Texture2D" uid="uid://b1bu3f7hjw62d" path="res://assets/enemies/Muneca03/muneca03-run.png" id="6_05fbk"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="7_w4che"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qmmcj"]
 atlas = ExtResource("1_u43kc")
@@ -1278,7 +1278,7 @@ animations = [{
 "speed": 14.0
 }]
 script = ExtResource("7_w4che")
-sprite_scale = 1.0753000000000001
+sprite_scale = 1.0753
 animation_scale = {
 "idle": 0.921
 }

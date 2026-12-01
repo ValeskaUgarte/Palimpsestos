@@ -1,10 +1,10 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://buigvi3wdlwoo"]
 
-[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan-walk.png" id="1_walk"]
-[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan.png" id="2_idle"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="4_we2b1"]
-[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan-run.png" id="ethan_run_sheet"]
-[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan-talk.png" id="ET_sheet"]
+[ext_resource type="Texture2D" uid="uid://cvfys2mxsin0r" path="res://assets/characters/ethan/Ethan-walk.png" id="1_walk"]
+[ext_resource type="Texture2D" uid="uid://nwy5lrb7gtti" path="res://assets/characters/ethan/Ethan.png" id="2_idle"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="4_we2b1"]
+[ext_resource type="Texture2D" uid="uid://c4bq2qnmht46u" path="res://assets/characters/ethan/Ethan-run.png" id="ethan_run_sheet"]
+[ext_resource type="Texture2D" uid="uid://b23t7dflwe20e" path="res://assets/characters/ethan/Ethan-talk.png" id="ET_sheet"]
 
 [sub_resource type="AtlasTexture" id="IDLE"]
 atlas = ExtResource("2_idle")

@@ -1,10 +1,10 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://4pe8rccsd5hy"]
 
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/hansel-idle.png" id="1_sysxs"]
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/hansel-run.png" id="2_iormp"]
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/hansel-talk.png" id="3_h37us"]
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/hansel-walk.png" id="4_xychu"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="5_qenuw"]
+[ext_resource type="Texture2D" uid="uid://dcph1mv5b0hmy" path="res://assets/npc/hyg/hansel-idle.png" id="1_sysxs"]
+[ext_resource type="Texture2D" uid="uid://85f7hbqde2he" path="res://assets/npc/hyg/hansel-run.png" id="2_iormp"]
+[ext_resource type="Texture2D" uid="uid://0rfbd43iyfs1" path="res://assets/npc/hyg/hansel-talk.png" id="3_h37us"]
+[ext_resource type="Texture2D" uid="uid://f11y7jk5byvd" path="res://assets/npc/hyg/hansel-walk.png" id="4_xychu"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="5_qenuw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ufbrf"]
 atlas = ExtResource("1_sysxs")

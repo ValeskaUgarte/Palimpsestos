@@ -1,9 +1,9 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://8qm2bwcx5rsc"]
 
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/padre-idle.png" id="1_1hq68"]
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/padre-talk.png" id="2_45ueq"]
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/padre-walk.png" id="3_gj7tj"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="4_lkuct"]
+[ext_resource type="Texture2D" uid="uid://do35l6quqv7sl" path="res://assets/npc/hyg/padre-idle.png" id="1_1hq68"]
+[ext_resource type="Texture2D" uid="uid://ckiougtku8jh5" path="res://assets/npc/hyg/padre-talk.png" id="2_45ueq"]
+[ext_resource type="Texture2D" uid="uid://2ha52oe47g5s" path="res://assets/npc/hyg/padre-walk.png" id="3_gj7tj"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="4_lkuct"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_np67b"]
 atlas = ExtResource("1_1hq68")
@@ -626,7 +626,7 @@ script = ExtResource("4_lkuct")
 sprite_scale = 1.7112
 animation_scale = {
 "idle": 0.979,
-"talk": 0.9540000000000001
+"talk": 0.954
 }
 animation_feet = {
 "idle": Vector2(129, 224),

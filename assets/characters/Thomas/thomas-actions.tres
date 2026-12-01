@@ -1,15 +1,15 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://rt77aywqr8do"]
 
-[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-block-v1.png" id="2_2mqbq"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-death-v1.png" id="2_d55w3"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thomas/thomas-jump.png" id="3_d55w3"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thomas/thomas-kick-v1.png" id="3_urjjf"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-walk-v1.png" id="5_wvntf"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="9_0e1mj"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-hurt-v1.png" id="H_hurt"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-punch.png" id="S3"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-run.png" id="thomas_run_sheet"]
-[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-idle-anim.png" id="TI_sheet"]
+[ext_resource type="Texture2D" uid="uid://bduo4o7s0yhaq" path="res://assets/characters/Thomas/Thomas-block-v1.png" id="2_2mqbq"]
+[ext_resource type="Texture2D" uid="uid://cxkcmagfwqept" path="res://assets/characters/Thomas/Thomas-death-v1.png" id="2_d55w3"]
+[ext_resource type="Texture2D" uid="uid://beev6dwuds00i" path="res://assets/characters/Thomas/thomas-jump.png" id="3_d55w3"]
+[ext_resource type="Texture2D" uid="uid://csq2xnevo26yt" path="res://assets/characters/Thomas/thomas-kick-v1.png" id="3_urjjf"]
+[ext_resource type="Texture2D" uid="uid://cbid2jbjplxnn" path="res://assets/characters/Thomas/Thomas-walk-v1.png" id="5_wvntf"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="9_0e1mj"]
+[ext_resource type="Texture2D" uid="uid://uculkbv3q4ut" path="res://assets/characters/Thomas/Thomas-hurt-v1.png" id="H_hurt"]
+[ext_resource type="Texture2D" uid="uid://28aqooth1mmc" path="res://assets/characters/Thomas/Thomas-punch.png" id="S3"]
+[ext_resource type="Texture2D" uid="uid://bdnfnu5likovb" path="res://assets/characters/Thomas/Thomas-run.png" id="thomas_run_sheet"]
+[ext_resource type="Texture2D" uid="uid://c23xrd7qhmo5x" path="res://assets/characters/Thomas/Thomas-idle-anim.png" id="TI_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2mqbq"]
 atlas = ExtResource("S3")
@@ -1450,9 +1450,9 @@ animations = [{
 script = ExtResource("9_0e1mj")
 sprite_scale = 1.78
 animation_scale = {
-"attack": 0.9380000000000001,
+"attack": 0.938,
 "block": 0.937,
-"death": 0.9480000000000001,
+"death": 0.948,
 "hurt": 0.966,
 "idle": 0.798,
 "jump": 0.927,

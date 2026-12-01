@@ -1,8 +1,8 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://bvivyfq7hlen0"]
 
-[ext_resource type="Texture2D" path="res://assets/npc/MamaCaperusita.png" id="1_v7tpc"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_uvfj3"]
-[ext_resource type="Texture2D" path="res://assets/npc/MamaCaperusita-talk.png" id="H_talk"]
+[ext_resource type="Texture2D" uid="uid://b2vgbsluhq2ip" path="res://assets/npc/MamaCaperusita.png" id="1_v7tpc"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_uvfj3"]
+[ext_resource type="Texture2D" uid="uid://d0n6w6h0sdfuh" path="res://assets/npc/MamaCaperusita-talk.png" id="H_talk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xs8hm"]
 atlas = ExtResource("1_v7tpc")
@@ -216,7 +216,7 @@ animations = [{
 script = ExtResource("3_uvfj3")
 sprite_scale = 0.2071
 animation_scale = {
-"talk": 7.8340000000000005
+"talk": 7.834
 }
 animation_feet = {
 "idle": Vector2(500, 1480),

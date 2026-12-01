@@ -1,8 +1,8 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://bbagvi750j8q7"]
 
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_bu2g7"]
-[ext_resource type="Texture2D" path="res://assets/npc/Vieja-idle.png" id="H_idle"]
-[ext_resource type="Texture2D" path="res://assets/npc/Vieja-talk.png" id="H_talk"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_bu2g7"]
+[ext_resource type="Texture2D" uid="uid://c6q60mfkrodn8" path="res://assets/npc/Vieja-idle.png" id="H_idle"]
+[ext_resource type="Texture2D" uid="uid://cmuss0n55g2r5" path="res://assets/npc/Vieja-talk.png" id="H_talk"]
 
 [sub_resource type="AtlasTexture" id="thbl1"]
 atlas = ExtResource("H_idle")

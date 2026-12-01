@@ -1,10 +1,10 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://fpaldc646ud7"]
 
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/gretel-idle.png" id="1_cycav"]
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/gretel-run.png" id="2_2kidp"]
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/gretel-talk.png" id="3_tijr1"]
-[ext_resource type="Texture2D" path="res://assets/npc/hyg/gretel-walk.png" id="4_x5lmj"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="5_ll1qe"]
+[ext_resource type="Texture2D" uid="uid://bkknmgqk77vf4" path="res://assets/npc/hyg/gretel-idle.png" id="1_cycav"]
+[ext_resource type="Texture2D" uid="uid://5iylbfy28sgd" path="res://assets/npc/hyg/gretel-run.png" id="2_2kidp"]
+[ext_resource type="Texture2D" uid="uid://lpbciyxfgvvs" path="res://assets/npc/hyg/gretel-talk.png" id="3_tijr1"]
+[ext_resource type="Texture2D" uid="uid://ccvw5tcv63cli" path="res://assets/npc/hyg/gretel-walk.png" id="4_x5lmj"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="5_ll1qe"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yk2tf"]
 atlas = ExtResource("1_cycav")
@@ -832,7 +832,7 @@ script = ExtResource("5_ll1qe")
 sprite_scale = 0.9513
 animation_scale = {
 "idle": 0.922,
-"talk": 0.9540000000000001
+"talk": 0.954
 }
 animation_feet = {
 "idle": Vector2(127, 253),
