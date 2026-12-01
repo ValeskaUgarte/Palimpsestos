@@ -30,9 +30,12 @@ var _rain: float = 0.0
 # La primera vez que hay cámara, la lluvia/niebla arrancan ya en su valor (continuidad entre escenas).
 var _snapped: bool = false
 var _night_mist: Texture2D
+# Relámpago (0 a 1): lo dispara AudioLandscape antes del trueno.
+var _flash: float = 0.0
 
 func _ready() -> void:
 	z_index = 3
+	AudioLandscape.thunder_struck.connect(_on_thunder)
 	var gradient := Gradient.new()
 	gradient.colors = PackedColorArray([Color(1,1,1,0.13), Color(1,1,1,0)])
 	var texture := GradientTexture2D.new()
@@ -85,6 +88,9 @@ func _process(delta: float) -> void:
 			var rain_inside: float = smoothstep(rain_zone.x, rain_zone.x + rain_fade, rain_x) * (1.0 - smoothstep(rain_zone.y - rain_fade, rain_zone.y, rain_x))
 			rain_target = maxf(rain_target, rain_inside)
 		_rain = rain_target if not _snapped else move_toward(_rain, rain_target, delta * 0.6)
+	# El sonido de la lluvia (y los truenos) sigue a la lluvia que se ve: fuera de las zonas no suena.
+	AudioLandscape.set_rain_amount(_rain)
+	_flash = maxf(0.0, _flash - delta * 2.6)
 	if _camera != null: _snapped = true
 	queue_redraw()
 
@@ -110,6 +116,10 @@ func _draw() -> void:
 		_draw_night_fog(left, top, half, center)
 	if _rain > 0.01:
 		_draw_rain(left, top, half)
+	if _flash > 0.01:
+		# Doble destello breve, como un relámpago real.
+		var flicker: float = _flash * (0.6 + 0.4 * absf(sin(_flash * 18.0)))
+		draw_rect(Rect2(left - 20, top - 20, half.x * 2 + 40, half.y * 2 + 40), Color(0.86, 0.9, 1.0, 0.33 * flicker))
 	for mote in _motes:
 		var x: float = left + fposmod(mote.x + _clock * 6.0, half.x * 2 + 80) - 40
 		var y: float = center.y - half.y + mote.y + sin(_clock * 0.7 + mote.z) * 9
@@ -118,6 +128,11 @@ func _draw() -> void:
 
 func rewrite() -> void:
 	_rewrite_left = 1.0
+
+
+func _on_thunder() -> void:
+	if _rain > 0.3:
+		_flash = 1.0
 
 
 func _draw_night_fog(left: float, top: float, half: Vector2, center: Vector2) -> void:

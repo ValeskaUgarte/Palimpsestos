@@ -38,4 +38,8 @@ animations = [{
 "speed": 10.0
 }]
 script = ExtResource("2_exbm3")
+sprite_scale = 0.7346
+animation_feet = {
+"idle": Vector2(109, 434)
+}
 character_height = 310.0

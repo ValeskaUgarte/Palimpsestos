@@ -1,14 +1,15 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://btgsrfnxcpss0"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
-[ext_resource type="Texture2D" uid="uid://bduo4o7s0yhaq" path="res://assets/characters/Thomas/Thomas-block-v1.png" id="2_2mqbq"]
-[ext_resource type="Texture2D" uid="uid://cxkcmagfwqept" path="res://assets/characters/Thomas/Thomas-death-v1.png" id="2_d55w3"]
-[ext_resource type="Texture2D" uid="uid://beev6dwuds00i" path="res://assets/characters/Thomas/thomas-jump.png" id="3_d55w3"]
-[ext_resource type="Texture2D" uid="uid://csq2xnevo26yt" path="res://assets/characters/Thomas/thomas-kick-v1.png" id="3_urjjf"]
-[ext_resource type="Texture2D" uid="uid://cbid2jbjplxnn" path="res://assets/characters/Thomas/Thomas-walk-v1.png" id="5_wvntf"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="9_0e1mj"]
-[ext_resource type="Texture2D" uid="uid://uculkbv3q4ut" path="res://assets/characters/Thomas/Thomas-hurt-v1.png" id="H_hurt"]
-[ext_resource type="Texture2D" uid="uid://28aqooth1mmc" path="res://assets/characters/Thomas/Thomas-punch.png" id="S3"]
-[ext_resource type="Texture2D" uid="uid://c23xrd7qhmo5x" path="res://assets/characters/Thomas/Thomas-idle-anim.png" id="TI_sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-block-v1.png" id="2_2mqbq"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-death-v1.png" id="2_d55w3"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/thomas-jump.png" id="3_d55w3"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/thomas-kick-v1.png" id="3_urjjf"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-walk-v1.png" id="5_wvntf"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="9_0e1mj"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-hurt-v1.png" id="H_hurt"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-punch.png" id="S3"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-run.png" id="thomas_run_sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-idle-anim.png" id="TI_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2mqbq"]
 atlas = ExtResource("S3")
@@ -579,6 +580,131 @@ region = Rect2(768, 1024, 256, 256)
 [sub_resource type="AtlasTexture" id="AtlasTexture_hn05t"]
 atlas = ExtResource("3_urjjf")
 region = Rect2(1024, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_0"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_1"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_2"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_3"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_4"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(1024, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_5"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_6"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(256, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_7"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(512, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_8"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(768, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_9"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(1024, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_10"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_11"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(256, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_12"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(512, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_13"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(768, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_14"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(1024, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_15"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_16"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(256, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_17"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(512, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_18"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(768, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_19"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(1024, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_20"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(0, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_21"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(256, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_22"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(512, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_23"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(768, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thomas_run_24"]
+atlas = ExtResource("thomas_run_sheet")
+region = Rect2(1024, 1024, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_se61f"]
 atlas = ExtResource("5_wvntf")
@@ -1162,10 +1288,85 @@ animations = [{
 "name": &"land",
 "speed": 12.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thomas_run_24")
+}],
 "loop": 1,
 "name": &"run",
-"speed": 12.0
+"speed": 20.0
 }, {
 "frames": [],
 "loop": 1,
@@ -1247,3 +1448,25 @@ animations = [{
 "speed": 16.0
 }]
 script = ExtResource("9_0e1mj")
+sprite_scale = 1.78
+animation_scale = {
+"attack": 0.9380000000000001,
+"block": 0.937,
+"death": 0.9480000000000001,
+"hurt": 0.966,
+"idle": 0.798,
+"jump": 0.927,
+"kick": 1.014
+}
+animation_feet = {
+"attack": Vector2(117, 233),
+"block": Vector2(127, 234),
+"death": Vector2(141, 224),
+"hurt": Vector2(129, 226),
+"idle": Vector2(128, 246),
+"jump": Vector2(136, 232),
+"kick": Vector2(135, 219),
+"run": Vector2(121, 219),
+"walk": Vector2(126, 221)
+}
+character_height = 329.0

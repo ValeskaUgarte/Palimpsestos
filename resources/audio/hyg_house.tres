@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PalimAmbienceProfile" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/audio/ambience_profile.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/original/wind_03.wav" id="loop"]
+
+[resource]
+script = ExtResource("1")
+surface_type = "stone"
+volume_db = -32.0
+loop = ExtResource("loop")

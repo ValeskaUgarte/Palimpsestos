@@ -1,5 +1,10 @@
 extends Control
 
+## Cinemática de intro antes de la primera escena al pulsar "Iniciar partida". Desactívala para entrar directo al juego.
+@export var play_intro: bool = true
+## Escena de la intro (al terminar abre cuento1_escena1).
+@export_file("*.tscn") var intro_scene: String = "res://scenes/cinematics/intro.tscn"
+
 @onready var load_toast: Label = $LoadToast
 
 func _ready() -> void:
@@ -33,7 +38,7 @@ func _toast(message: String) -> void:
 
 func _on_play_pressed() -> void:
 	# "Iniciar partida" siempre abre la historia: Cuento I y sus escenas.
-	GameSession.new_game()
+	GameSession.new_game(intro_scene if play_intro else "")
 
 func _on_load_pressed() -> void:
 	ScenePages.travel("res://scenes/ui/saved_plays_menu.tscn")

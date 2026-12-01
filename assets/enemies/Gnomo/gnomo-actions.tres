@@ -1,8 +1,8 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://dslurvvhyl2yt"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
-[ext_resource type="Texture2D" uid="uid://bgarwd2ho2yur" path="res://assets/enemies/Gnomo/gnomo-sheet.png" id="1_sheet"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_xa1an"]
-[ext_resource type="Texture2D" uid="uid://dte18bdwmoyhh" path="res://assets/enemies/Gnomo/gnomo-hurt.png" id="H_hurt"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Gnomo/gnomo-sheet.png" id="1_sheet"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_xa1an"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Gnomo/gnomo-hurt.png" id="H_hurt"]
 
 [sub_resource type="AtlasTexture" id="F30"]
 atlas = ExtResource("1_sheet")
@@ -587,4 +587,21 @@ animations = [{
 "speed": 16.0
 }]
 script = ExtResource("3_xa1an")
+sprite_scale = 1.2929000000000002
+animation_scale = {
+"attack": 1.0,
+"death": 1.0,
+"hurt": 0.921,
+"idle": 1.0
+}
+animation_feet = {
+"attack": Vector2(119, 207),
+"death": Vector2(119, 207),
+"hurt": Vector2(122, 237),
+"idle": Vector2(118, 208),
+"walk": Vector2(118, 207)
+}
+frame_feet = {
+"death": [Vector2(119, 207), Vector2(119, 207), Vector2(119, 206), Vector2(119, 198), Vector2(119, 207), Vector2(119, 209), Vector2(119, 210)]
+}
 character_height = 256.0

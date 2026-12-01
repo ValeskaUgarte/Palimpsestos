@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/cinematics/cinematic_player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/systems/cinematic_shot.gd" id="2_shot"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/lobo_puerta/lobo_puerta.tres" id="3_puerta"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/caperucita_festin/caperucita_festin.tres" id="4_festin"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/lobo_riendo/lobo_riendo.tres" id="5_lobo_riendo"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/caperucita_arroja_capa/caperucita_arroja_capa.tres" id="6_capa_arde"]
+[ext_resource type="AudioStream" path="res://assets/audio/original/music_corrupted.wav" id="7_musica"]
+
+[sub_resource type="Resource" id="Shot_mesa"]
+script = ExtResource("2_shot")
+frames = ExtResource("3_puerta")
+fit = 1
+duration = 8.0
+fade_in = 1.4
+text = "El lobo llegó primero a la casa de la abuela.
+La mesa quedó puesta para dos, y nadie preguntó de qué estaba hecha la cena."
+ken_burns = true
+zoom_from = 1.0
+zoom_to = 1.06
+
+[sub_resource type="Resource" id="Shot_caperucita"]
+script = ExtResource("2_shot")
+frames = ExtResource("4_festin")
+fit = 1
+duration = 9.0
+text = "Ella comió sin saber a quién.
+Y ahora, cuando habla, a veces su voz no es la suya."
+ken_burns = true
+zoom_from = 1.0
+zoom_to = 1.08
+
+[sub_resource type="Resource" id="Shot_lobo"]
+script = ExtResource("2_shot")
+frames = ExtResource("5_lobo_riendo")
+fit = 1
+duration = 7.0
+text = "Cayó una página. El lobo no."
+text_position = 1
+ken_burns = true
+zoom_from = 1.1
+zoom_to = 1.0
+
+[sub_resource type="Resource" id="Shot_chimenea"]
+script = ExtResource("2_shot")
+frames = ExtResource("6_capa_arde")
+fps_override = 2.5
+loop_frames = false
+fit = 1
+duration = 10.0
+fade_out = 1.6
+text = "Junto a la chimenea, la joven espera un final que nadie le escribió.
+Entonces habrá que escribirle uno."
+ken_burns = true
+zoom_from = 1.08
+zoom_to = 1.0
+
+[node name="Final" instance=ExtResource("1_player")]
+shots = Array[ExtResource("2_shot")]([SubResource("Shot_mesa"), SubResource("Shot_caperucita"), SubResource("Shot_lobo"), SubResource("Shot_chimenea")])
+next_scene = "res://scenes/levels/chapter_end.tscn"
+music = ExtResource("7_musica")

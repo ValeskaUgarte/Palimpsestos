@@ -1,7 +1,7 @@
 extends Node
 
 const VERSION: int = 1
-const LEVELS = ["res://scenes/levels/cuento1_escena1.tscn","res://scenes/levels/cuento1_escena2.tscn","res://scenes/levels/cuento1_escena3.tscn","res://scenes/levels/cuento1_escena4.tscn"]
+const LEVELS = ["res://scenes/levels/cuento1_escena1.tscn","res://scenes/levels/cuento1_escena2.tscn","res://scenes/levels/cuento1_escena3.tscn","res://scenes/levels/cuento1_escena4.tscn","res://scenes/levels/cuento2_escena1.tscn","res://scenes/levels/cuento2_escena2.tscn","res://scenes/levels/cuento2_escena3.tscn","res://scenes/levels/cuento2_escena4.tscn","res://scenes/levels/cuento2_pasillo.tscn","res://scenes/levels/cuento2_cuarto1.tscn","res://scenes/levels/cuento2_cuarto2.tscn","res://scenes/levels/cuento2_cuarto3.tscn","res://scenes/levels/cuento2_cuarto4.tscn","res://scenes/levels/cuento2_mazmorra.tscn"]
 ## ESCENAS JUGABLES DEL CUENTO I. Las 4 escenas originales se dividen en tramos (9 en total).
 ## Cada tramo es una escena para el mapa, el menú de jugadas guardadas y la demo:
 ##   level: archivo de la escena original donde está el tramo.
@@ -21,6 +21,13 @@ const PARTS := [
 	{"level": "res://scenes/levels/cuento1_escena3.tscn", "from": -150.0, "to": 6100.0, "start": 450.0, "title": "Las historias olvidadas", "sub": "No todo lo escrito permanece.", "mark": 0.71},
 	{"level": "res://scenes/levels/cuento1_escena3.tscn", "from": 6100.0, "to": 12200.0, "start": 6360.0, "title": "El claro del lobo", "sub": "Ya no hay camino de vuelta.", "mark": 0.825},
 	{"level": "res://scenes/levels/cuento1_escena4.tscn", "from": -100.0, "to": 2490.0, "start": 289.0, "title": "Lo que quedó en la mesa", "sub": "Nadie preguntó de qué estaba hecha la cena.", "mark": 0.94},
+	# CUENTO II · Hansel y Gretel ("story": 2). Los tramos sin "story" son del cuento I.
+	{"story": 2, "level": "res://scenes/levels/cuento2_escena1.tscn", "from": 0.0, "to": 4150.0, "start": 420.0, "title": "La casa del leñador", "sub": "Aquel invierno, el hambre llegó antes que la nieve.", "mark": 0.06},
+	{"story": 2, "level": "res://scenes/levels/cuento2_escena2.tscn", "from": 0.0, "to": 4887.0, "start": 260.0, "title": "El bosque sin migas", "sub": "Los pájaros también tienen hambre.", "mark": 0.24},
+	{"story": 2, "level": "res://scenes/levels/cuento2_escena2.tscn", "from": 4887.0, "to": 9480.0, "start": 5147.0, "title": "La casa de dulces", "sub": "Rueda, rueda, ratoncito... ¿quién roe mi casita?", "mark": 0.4},
+	{"story": 2, "level": "res://scenes/levels/cuento2_escena3.tscn", "from": 0.0, "to": 2389.0, "start": 300.0, "title": "La sala de los dulces", "sub": "Por dentro, nada es de azúcar.", "mark": 0.58},
+	{"story": 2, "level": "res://scenes/levels/cuento2_escena4.tscn", "from": 0.0, "to": 2389.0, "start": 300.0, "title": "La cocina", "sub": "El fogón lleva días encendido.", "mark": 0.76},
+	{"story": 2, "level": "res://scenes/levels/cuento2_mazmorra.tscn", "from": 0.0, "to": 2389.0, "start": 300.0, "title": "La jaula", "sub": "Saca el dedito, niño. Déjame ver si ya engordaste.", "mark": 0.92},
 ]
 ## true = todas las escenas están abiertas para saltar a cualquiera desde el mapa o desde Jugadas guardadas (demo).
 const OPEN_ALL_PARTS: bool = true
@@ -163,12 +170,17 @@ func continue_game() -> bool:
 	ScenePages.travel(_data.level)
 	return true
 
-func new_game() -> void:
+## first_scene: escena que se abre antes de la primera escena jugable (p. ej. la cinemática de intro,
+## que al terminar lleva a cuento1_escena1). Vacío = se entra directo a la primera escena.
+func new_game(first_scene: String = "") -> void:
 	_data.clear();_defeated.clear();_carry_health.clear();resume_requested=false;_last_checkpoint=Vector2.INF
 	var status := get_node_or_null("/root/PlayerStatus")
 	if status != null and status.has_method("reset"):status.reset()
 	reset_progress()
 	current_part=0
+	if not first_scene.is_empty() and ResourceLoader.exists(first_scene):
+		ScenePages.travel(first_scene)
+		return
 	ScenePages.travel(PARTS[0].level)
 
 ## Guarda la vida actual de Elliot y de sus compañeros para que NO se restablezca en la escena siguiente.
@@ -192,6 +204,7 @@ func _apply_carried_health(level: Node) -> void:
 func enter_level(level: Node) -> void:
 	var path: String=level.scene_file_path
 	if not path in LEVELS:return
+	last_story=story_of_level(path)
 	if resume_requested and _data.get("level","")==path:
 		resume_requested=false
 		var player=level.get_node("Elliot")
@@ -239,12 +252,64 @@ func enter_level(level: Node) -> void:
 	if enabled:checkpoint(level)
 
 func complete_chapter() -> void:
-	# Terminar el cuento I (Caperucita) desbloquea el cuento II en el mapa de cuentos.
-	set_flag("cuento_1_completo")
+	# Terminar un cuento desbloquea el siguiente en el mapa de cuentos (cuento I → cuento II...).
+	set_flag("cuento_%d_completo" % last_story)
+	var parts := parts_of_story(last_story)
+	if not parts.is_empty() and int(parts[-1]) > reached_index():
+		progress["reached"] = int(parts[-1])
+		save_progress()
 	if _data.is_empty():return
 	_data.completed=true
-	progress["reached"] = PARTS.size() - 1
 	if enabled:_write()
+
+
+# --- VARIOS CUENTOS ---------------------------------------------------------------------------------------------
+## Cuento (1, 2...) de la última escena jugada: lo usa el fin de capítulo para saber qué cuento terminó.
+var last_story: int = 1
+
+## Cuento al que pertenece un tramo de PARTS (los tramos sin "story" son del cuento I).
+func story_of_part(index: int) -> int:
+	if index < 0 or index >= PARTS.size():
+		return 1
+	return int(PARTS[index].get("story", 1))
+
+
+## Cuento de un archivo de nivel: el de su primer tramo, o (escenas sin tramo en el mapa, como los cuartos de la casa)
+## el número de su nombre de archivo "cuentoN_...".
+func story_of_level(level_path: String) -> int:
+	var part := first_part_of(level_path)
+	if part >= 0:
+		return story_of_part(part)
+	var found := RegEx.create_from_string("cuento(\\d+)_").search(level_path.get_file())
+	return int(found.get_string(1)) if found != null else 1
+
+
+## Punto de llegada (nombre de un nodo del nivel) que pidió la última puerta o salida cruzada. Vacío = inicio normal.
+var arrival_marker: String = ""
+## Hacia dónde mira el grupo al llegar a ese punto (1 derecha, -1 izquierda).
+var arrival_facing: float = 1.0
+
+
+## Tramos (índices de PARTS) de un cuento, en orden.
+func parts_of_story(number: int) -> Array:
+	var result: Array = []
+	for index in PARTS.size():
+		if story_of_part(index) == number:
+			result.append(index)
+	return result
+
+
+## Empieza un cuento desde su primera escena (conserva lo ya desbloqueado: banderas y objetos de la mochila).
+func start_story(number: int) -> void:
+	var parts := parts_of_story(number)
+	if parts.is_empty():
+		return
+	_data.clear();_defeated.clear();_carry_health.clear();resume_requested=false;_last_checkpoint=Vector2.INF
+	part_start_override = INF
+	part_arrival_dir = 1.0
+	current_part = int(parts[0])
+	last_story = number
+	ScenePages.travel(PARTS[current_part].level)
 
 func quit_game(exit_code: int = 0) -> void:
 	if _quitting:return

@@ -39,6 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://drlittrjn26le" path="res://scenes/characters/enemies/Wolf1.tscn" id="wave_wolf1"]
 [ext_resource type="PackedScene" uid="uid://b5hulsa2v6cik" path="res://scenes/characters/enemies/Wolf2.tscn" id="wave_wolf2"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/WolfWhite.tscn" id="wave_wolfwhite"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambiente/aullido_02.wav" id="snd_aullido"]
 
 [sub_resource type="RectangleShape2D" id="WallH3"]
 size = Vector2(13432, 40)
@@ -313,6 +314,7 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("13_story")
 conversation_lines = Array[String](["Un aullido, y enseguida un grito desgarrador, no muy lejos.", "Jhon-Viene de más adelante. ¡Vamos!"])
+sound = ExtResource("snd_aullido")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="S3_Aullido" unique_id=1199215463]
 shape = SubResource("TrigShape3")

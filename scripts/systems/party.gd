@@ -45,6 +45,7 @@ func setup(scene_root: Node2D) -> void:
 		if child is CharacterBody2D and child != elliot and child.get("is_companion") == true:
 			if members.size() < MAX_MEMBERS:
 				members.append(child)
+			_remove_spare_camera(child)
 	_build_ui()
 	_add_card(elliot)
 	_refresh_ui()
@@ -53,6 +54,26 @@ func setup(scene_root: Node2D) -> void:
 func _process(_delta: float) -> void:
 	_check_joins()
 	_refresh_ui()
+	# Red de seguridad: si la vista se queda sin cámara (p. ej. se liberó la cámara de un encuentro sin devolver la del
+	# juego), vuelve la cámara del equipo. Sin cámara, Godot dibuja el mundo desde (0, 0) y aparece la zona gris.
+	if _camera != null and is_instance_valid(_camera) and _camera.is_inside_tree() and get_viewport().get_camera_2d() == null:
+		_camera.make_current()
+
+
+# Jhon y Thomas traen en su escena una Camera2D suelta (zoom 1, sin límites del tramo). Solo debe existir UNA cámara
+# de juego (la de Elliot, que party.gd mueve al personaje activo): si Godot activara la suelta (al liberarse otra
+# cámara) se vería fuera del fondo. Además, al mover la cámara del juego a ese cuerpo, el nombre "Camera2D" quedaba
+# ocupado y la nuestra pasaba a llamarse distinto, así que get_node("Camera2D") encontraba la equivocada.
+func _remove_spare_camera(body: Node) -> void:
+	var spare := body.get_node_or_null("Camera2D") as Camera2D
+	if spare == null or spare == _camera:
+		return
+	if _camera == null:
+		return  # sin cámara de juego no se quita nada: la suelta es la única que hay
+	if spare.is_current():
+		_camera.make_current()
+	body.remove_child(spare)
+	spare.queue_free()
 
 
 func _unhandled_input(event: InputEvent) -> void:

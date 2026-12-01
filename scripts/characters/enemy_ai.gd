@@ -29,6 +29,19 @@ extends CharacterBody2D
 @export_range(0.0, 1.0, 0.05) var knockdown_chance: float = 0.0
 ## true = no persigue ni ataca hasta que una escena lo despierte (engage). Para encuentros con diálogo antes de la pelea.
 @export var dormant: bool = false
+## true = cada golpe alcanza a UNA sola víctima (el objetivo actual si está en la zona; si no, el primero que toque).
+## Así, en un 3 contra 1, el mismo zarpazo no les pega a Elliot, Jhon y Thomas a la vez.
+@export var single_target_attacks: bool = true
+## true = tras cada ataque elige a OTRO miembro del grupo (el más cercano, sin repetir) para repartir los golpes uno por uno.
+@export var rotate_targets: bool = true
+## PATRULLA antes de ver al grupo: camina de un lado a otro hasta patrol_range px de donde lo pusiste, se detiene
+## patrol_pause segundos (reposo) y sigue. 0 = se queda quieto en reposo. Al detectar al grupo, va a atacar.
+@export var patrol_range: float = 150.0
+@export_range(0.1, 1.0, 0.05) var patrol_speed_factor: float = 0.45
+@export var patrol_pause: float = 1.6
+var _patrol_home: float = NAN
+var _patrol_target: float = NAN
+var _patrol_wait: float = 0.0
 
 @onready var visual: AnimatedSprite2D = $Visual
 @onready var hitbox_shape: CollisionShape2D = $Hitbox/CollisionShape2D
@@ -160,11 +173,21 @@ func _physics_process(delta: float) -> void:
 		if _guard_left <= 0.0 and not is_attacking:
 			_play_locomotion("idle")
 	if dormant:
+		# Dormido (esperando su diálogo): mira al grupo, nunca de espaldas. Usa el mismo giro que en combate,
+		# así respeta faces_right_by_default de cada dibujo.
+		var watched: Node2D = _next_target(null, INF)
+		if watched != null:
+			var to_party: float = watched.ground_position().x - ground_position().x
+			if absf(to_party) > 2.0:
+				_face(to_party)
 		_play_locomotion("idle")
 		move_and_slide()
 		_stick_to_path()
 		knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
 		return
+	# Su objetivo cayó (un aliado muerto): pasa a otro miembro del grupo que tenga cerca.
+	if is_instance_valid(player) and _is_unavailable(player):
+		player = _next_target(player, detection_radius)
 	if not is_attacking and _stagger_left <= 0.0 and _guard_left <= 0.0:
 		if is_instance_valid(player):
 			var destination: Vector2 = player.ground_position()
@@ -182,10 +205,36 @@ func _physics_process(delta: float) -> void:
 			else:
 				_play_locomotion("idle")
 		else:
-			_play_locomotion("idle")
+			_patrol(delta)
 	move_and_slide()
 	_stick_to_path()
 	knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+
+# Sin objetivo: patrulla (o reposo si patrol_range es 0).
+func _patrol(delta: float) -> void:
+	if patrol_range <= 0.0:
+		_play_locomotion("idle")
+		return
+	var here: float = ground_position().x
+	if is_nan(_patrol_home):
+		_patrol_home = here
+		_patrol_wait = randf_range(0.2, patrol_pause)
+	if _patrol_wait > 0.0:
+		_patrol_wait -= delta
+		_play_locomotion("idle")
+		return
+	if is_nan(_patrol_target):
+		_patrol_target = _patrol_home + (patrol_range if here <= _patrol_home else -patrol_range) * randf_range(0.6, 1.0)
+	var gap: float = _patrol_target - here
+	if absf(gap) < 8.0:
+		_patrol_target = NAN
+		_patrol_wait = patrol_pause * randf_range(0.7, 1.3)
+		_play_locomotion("idle")
+		return
+	_face(gap)
+	velocity.x += signf(gap) * speed * patrol_speed_factor
+	_play_locomotion("walk")
+
 
 func _stick_to_path() -> void:
 	if is_instance_valid(_walkable_path):
@@ -288,6 +337,11 @@ func _attack() -> void:
 	is_attacking = false
 	_attack_is_heavy = false
 	_play_animation("idle")
+	# Reparte los golpes: el siguiente ataque va contra otro del grupo (si hay alguien más a su alcance de detección).
+	if rotate_targets:
+		var next_target: Node2D = _next_target(player, detection_radius)
+		if next_target != null:
+			player = next_target
 	await get_tree().create_timer(attack_cooldown, false).timeout
 	if not _dead and generation == _attack_generation and is_inside_tree():
 		can_attack = true
@@ -295,12 +349,56 @@ func _attack() -> void:
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if _dead or not is_attacking or hitbox_shape.disabled or area in _attack_targets:
 		return
+	# Un golpe, una víctima: si ya alcanzó a alguien en este ataque, el resto del grupo no recibe daño.
+	if single_target_attacks and not _attack_targets.is_empty():
+		return
 	if area.is_in_group("player_hurtbox") and area.has_method("take_damage"):
-		_attack_targets.append(area)
+		var victim: Area2D = _preferred_victim(area) if single_target_attacks else area
+		_attack_targets.append(victim)
 		var damage: int = int(round(attack_damage * (heavy_attack_multiplier if _attack_is_heavy else 1.0)))
-		area.take_damage(damage, ground_position(), _attack_is_heavy)
+		victim.take_damage(damage, ground_position(), _attack_is_heavy)
 		AudioLandscape.cue(&"impact_heavy" if damage>=20 else &"impact",hitbox_shape.global_position)
 		CombatFX.hit_impact(hitbox_shape.global_position, damage / 15.0)
+
+# Si el golpe toca a varios a la vez, prefiere al objetivo que eligió (el que está atacando), no a quien pasaba por ahí.
+func _preferred_victim(area: Area2D) -> Area2D:
+	if not is_instance_valid(player) or area.get_parent() == player:
+		return area
+	var own := player.get_node_or_null("Hurtbox") as Area2D
+	if own != null and own.is_in_group("player_hurtbox") and $Hitbox.overlaps_area(own):
+		return own
+	return area
+
+# true si ese miembro del grupo ya no puede pelear (muerto o fuera del árbol).
+func _is_unavailable(actor: Node) -> bool:
+	if not is_instance_valid(actor) or not actor.is_inside_tree():
+		return true
+	var dead_flag = actor.get("_dead")  # puede ser null: se lee sin bool()
+	return dead_flag is bool and dead_flag
+
+# Miembro del grupo (Elliot o un aliado) más cercano dentro de max_distance, sin repetir a "exclude" si hay otro.
+# Los que están en el suelo (derribados) solo se eligen si no queda nadie más. null = nadie a su alcance.
+func _next_target(exclude: Node2D, max_distance: float) -> Node2D:
+	var best: Node2D = null
+	var best_distance: float = INF
+	var fallback: Node2D = null
+	for group_name in ["player", "companion"]:
+		for member in get_tree().get_nodes_in_group(group_name):
+			var actor := member as Node2D
+			if actor == null or not actor.has_method("ground_position") or _is_unavailable(actor):
+				continue
+			var distance: float = ground_position().distance_to(actor.ground_position())
+			if distance > max_distance:
+				continue
+			var knocked: bool = actor.has_method("is_knocked_down") and bool(actor.call("is_knocked_down"))
+			if actor == exclude or knocked:
+				if fallback == null or actor == exclude:
+					fallback = actor
+				continue
+			if distance < best_distance:
+				best_distance = distance
+				best = actor
+	return best if best != null else fallback
 
 func receive_combat_hit(amount: int, from_position: Vector2, finisher: bool = false) -> void:
 	if _down_phase > 0:
@@ -433,7 +531,9 @@ func _on_player_detected(body: Node2D) -> void:
 
 func _on_player_lost(body: Node2D) -> void:
 	if body == player:
-		player = null
+		# Si el que se alejó era un aliado, sigue con otro del grupo que tenga cerca (no se queda quieto).
+		var next_target: Node2D = _next_target(body, detection_radius)
+		player = next_target if next_target != body else null
 
 func _on_died() -> void:
 	if _dead:

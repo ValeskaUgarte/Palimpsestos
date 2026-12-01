@@ -1,0 +1,239 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="3_elliot"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="4_jhon"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="5_thomas"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="12_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
+[ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="14_exit"]
+[ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="15_story"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="16_presentation"]
+[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="17_path"]
+[ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="18_ambience"]
+[ext_resource type="Script" path="res://scripts/systems/dialogue_focus.gd" id="focus_gd"]
+[ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
+[ext_resource type="Script" path="res://scripts/systems/breakable_prop.gd" id="prop_gd"]
+[ext_resource type="Texture2D" path="res://assets/escenas/cuento2/mazmorra.png" id="bg0"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/mesa.png" id="p_mesa"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/pastel.png" id="p_pastel"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/pastel_pisos.png" id="p_pisos"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/tarta.png" id="p_tarta"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/torre_bollos.png" id="p_torre"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/cupcakes.png" id="p_cupcakes"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/cerezas.png" id="p_cerezas"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/saco_harina.png" id="p_saco"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/frasco.png" id="p_frasco"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/tarro.png" id="p_tarro"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/frascos.png" id="p_frascos"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/bol_cuchillo.png" id="p_bol"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/carne.png" id="p_carne"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/cocina/costillar.png" id="p_costillar"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca01.tscn" id="m01"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca03.tscn" id="m03"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca04.tscn" id="m04"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/muneca_encaje.png" id="d_encaje"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/muneca_gorra.png" id="d_gorra"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/muneca_trenzas.png" id="d_trenzas"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/muneca_bufon.png" id="d_bufon"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/muneca_melena.png" id="d_melena"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="n_stephy"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Mara.tscn" id="n_mara"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Gretel.tscn" id="n_gretel"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Hansel.tscn" id="n_hansel"]
+[ext_resource type="Script" path="res://scripts/systems/flag_gate.gd" id="gate_gd"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Bruja.tscn" id="e_bruja"]
+[ext_resource type="Script" path="res://scripts/systems/defeat_dialogue.gd" id="defeat_gd"]
+[ext_resource type="Script" path="res://scripts/systems/combination_lock.gd" id="lock_gd"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/jaula_cerrada.png" id="jaula_c"]
+[ext_resource type="Texture2D" path="res://assets/props/hyg/jaula_abierta.png" id="jaula_a"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/MonstruoBosque.tscn" id="e_monstruo"]
+[ext_resource type="Script" path="res://scripts/systems/scripted_sequence.gd" id="seq_gd"]
+[ext_resource type="Script" path="res://scripts/systems/sequence_step.gd" id="step_gd"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/pasteles_caseros.png" id="t_receta"]
+
+[sub_resource type="RectangleShape2D" id="WallH"]
+size = Vector2(2789, 40)
+
+[sub_resource type="RectangleShape2D" id="WallV"]
+size = Vector2(40, 1100)
+
+[sub_resource type="RectangleShape2D" id="ExitShape"]
+size = Vector2(60, 1000)
+
+[sub_resource type="RectangleShape2D" id="DoorShape"]
+size = Vector2(160, 1000)
+
+[sub_resource type="RectangleShape2D" id="TrigShape"]
+size = Vector2(140, 400)
+
+[sub_resource type="CircleShape2D" id="LockShape"]
+radius = 190.0
+
+[node name="Cuento2_Mazmorra" type="Node2D"]
+script = ExtResource("1_level")
+camera_bounds = Rect2(0, -400, 2389, 796)
+ambience_profile = ExtResource("18_ambience")
+interior = true
+keep_chapter_exit_position = true
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -420.0
+offset_right = 2589.0
+offset_bottom = 440.0
+color = Color(0.09, 0.06, 0.05, 1)
+
+[node name="Fondo0" type="Sprite2D" parent="Ground"]
+position = Vector2(200, 20)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("bg0")
+centered = false
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, -400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop"]
+position = Vector2(1194, 0)
+shape = SubResource("WallH")
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom"]
+position = Vector2(1194, 0)
+shape = SubResource("WallH")
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls"]
+position = Vector2(-20, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft"]
+shape = SubResource("WallV")
+
+[node name="WallRight" type="StaticBody2D" parent="Walls"]
+position = Vector2(2409, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight"]
+shape = SubResource("WallV")
+
+[node name="WalkablePath" type="StaticBody2D" parent="."]
+collision_mask = 0
+script = ExtResource("17_path")
+upper_edge = PackedVector2Array(-250, 250, 2639, 250)
+lower_edge = PackedVector2Array(-250, 352, 2639, 352)
+
+[node name="ChapterExit" type="Area2D" parent="."]
+position = Vector2(40, 20)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("14_exit")
+next_scene_path = "res://scenes/levels/cuento2_escena4.tscn"
+arrive_at = "DesdeMazmorra"
+arrive_facing = -1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit"]
+shape = SubResource("ExitShape")
+[node name="Muneca04_m" parent="." instance=ExtResource("m04")]
+position = Vector2(900, 300)
+[node name="MonstruoGuardia" parent="." instance=ExtResource("e_monstruo")]
+position = Vector2(1150, 320)
+[node name="Pocion_mazmorra" type="Area2D" parent="."]
+position = Vector2(700, 330)
+script = ExtResource("pickup_gd")
+item_id = "pocion_verde"
+key = "Pocion_mazmorra"
+[node name="Pan_mazmorra" type="Area2D" parent="."]
+position = Vector2(1000, 330)
+script = ExtResource("pickup_gd")
+item_id = "pan"
+key = "Pan_mazmorra"
+[node name="Leche_mazmorra" type="Area2D" parent="."]
+position = Vector2(2100, 330)
+script = ExtResource("pickup_gd")
+item_id = "leche"
+key = "Leche_mazmorra"
+[node name="Hansel" parent="." instance=ExtResource("n_hansel")]
+position = Vector2(1560, 258)
+dialogue_lines = Array[String](["Hansel-Gretel está en la cocina. ¡La vieja la obliga a cocinar para ella!"])
+
+[node name="Motion" parent="Hansel" index="0"]
+idle_face_direction = -1.0
+wander_range = 0.0
+[node name="Jaula" type="Area2D" parent="."]
+position = Vector2(1560, 272)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Motion" type="Sprite2D" parent="Jaula"]
+position = Vector2(0, -142)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("jaula_c")
+
+[node name="Abierta" type="Sprite2D" parent="Jaula"]
+visible = false
+position = Vector2(0, -142)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("jaula_a")
+
+[node name="E3_Mazmorra" type="Area2D" parent="."]
+position = Vector2(1250, 230)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_story")
+conversation_lines = Array[String](["Un sótano de piedra. En el centro, una jaula de hierro oxidado.", "Dentro, un niño muy quieto, con un hueso de pollo en la mano.", "Hansel-¿Ya es de mañana? ¿Tengo que sacar el dedo?", "Elliot-Tranquilo. Venimos a sacarte.", "Mara-El candado tiene cuatro caras de trapo. Hay que ponerlas en el orden en que llegaron los niños."])
+lock_player = true
+face_node = NodePath("../Hansel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E3_Mazmorra"]
+shape = SubResource("TrigShape")
+[node name="CandadoJaula" type="Area2D" parent="."]
+position = Vector2(1400, 300)
+script = ExtResource("lock_gd")
+solved_flag = "hyg_jaula"
+title = "El candado de las caras"
+instructions = "Cuatro ruletas, cada una con una cara de trapo cosida. Una placa dice: «Cada uno en su lugar, como llegaron a la mesa.»
+Ordénalas de la primera a la última."
+symbol_textures = Array[Texture2D]([ExtResource("d_encaje"), ExtResource("d_gorra"), ExtResource("d_trenzas"), ExtResource("d_bufon"), ExtResource("d_melena")])
+symbol_names = Array[String](["Encaje", "Gorra", "Trenzas", "Cascabeles", "Melena"])
+solution = PackedInt32Array(2, 1, 0, 3)
+fail_text = "El candado no se abre. Una de las caras parece sonreír."
+success_lines = Array[String](["El candado se abre con un chasquido. Detrás de las caras cosidas, algo suspira.", "Hansel-¿Quiénes son ustedes? ¿Los mandó mi papá?", "Elliot-Nadie nos mandó. Vinimos solos.", "Hansel-Entonces no le digan que salí. Ella todavía cree que estoy flaco: le mostraba un hueso.", "Hansel-¡Gretel está en la cocina! La vieja la obliga a cocinar para ella.", "Hansel sale corriendo escaleras arriba, hacia la cocina, antes de que nadie pueda detenerlo."])
+near_hint = "E · examinar el candado de la jaula"
+reveal_nodes = Array[NodePath]([NodePath("../Jaula/Abierta")])
+hide_nodes = Array[NodePath]([NodePath("../Jaula/Motion"), NodePath("../Hansel")])
+panel_texture = ExtResource("jaula_c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CandadoJaula"]
+position = Vector2(100, -60)
+shape = SubResource("LockShape")
+
+[node name="Elliot" parent="." instance=ExtResource("3_elliot")]
+position = Vector2(300, 300)
+
+[node name="Jhon" parent="." instance=ExtResource("4_jhon")]
+position = Vector2(150, 330)
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+
+[node name="Thomas" parent="." instance=ExtResource("5_thomas")]
+position = Vector2(210, 315)
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+
+[node name="HUD" parent="." instance=ExtResource("12_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("13_pause")]
+
+[node name="ChapterPresentation" parent="." instance=ExtResource("16_presentation")]
+chapter_title = "La jaula"
+chapter_subtitle = "Saca el dedito, niño."
+
+[editable path="Hansel"]

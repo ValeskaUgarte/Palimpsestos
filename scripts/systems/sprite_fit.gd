@@ -78,9 +78,72 @@ static func reference_frame(frames: SpriteFrames, animation: StringName) -> Dict
 	return best
 
 
+## Animación que fija el tamaño del personaje: la "size_reference" del CharacterFrames (por defecto walk);
+## si está vacía se prueba walk, luego idle y por último la animación pedida.
+static func size_reference_clip(frames: SpriteFrames, fallback: StringName) -> StringName:
+	var candidates: Array[StringName] = [&"walk", &"idle", fallback]
+	for clip in candidates:
+		if has_clip(frames, clip) and not reference_frame_raw(frames, clip).is_empty():
+			return clip
+	return fallback
+
+
+## Alto (px de textura) del dibujo que define el tamaño: el primer cuadro de la animación de referencia.
+## TODAS las animaciones se escalan con este mismo número, así se ven en el juego en la misma proporción que en el
+## panel SpriteFrames del editor (una hoja dibujada más grande o más chica se corrige con animation_scale).
+## Excepción: una animación hecha con una imagen de otra resolución (ej. un retrato de 1024x1536 usado como idle,
+## mientras las hojas son de 256x256) no puede compartir escala; esa se mide sola con su primer cuadro.
+static func size_reference_height(frames: SpriteFrames, animation: StringName) -> float:
+	var ref: Dictionary = reference_frame_raw(frames, size_reference_clip(frames, animation))
+	var own: Dictionary = reference_frame_raw(frames, animation) if frames.has_animation(animation) else {}
+	if not own.is_empty() and not ref.is_empty():
+		var ratio: float = float(own["h"]) / maxf(float(ref["h"]), 1.0)
+		if ratio > 1.5 or ratio < 0.67:
+			ref = own
+	if ref.is_empty():
+		ref = own
+	if ref.is_empty():
+		return 0.0
+	return float(int(ref["bottom"]) - int(ref["top"]))
+
+
+## Como reference_frame, pero sin cambiar "jump" por "idle".
+static func reference_frame_raw(frames: SpriteFrames, animation: StringName) -> Dictionary:
+	var key := "raw|%d|%s|%d" % [frames.get_instance_id(), animation, frames.get_frame_count(animation)]
+	if _reference_cache.has(key):
+		return _reference_cache[key]
+	var best: Dictionary = {}
+	for index in frames.get_frame_count(animation):
+		var m: Dictionary = metrics(frames.get_frame_texture(animation, index))
+		if not m.is_empty() and int(m["bottom"]) - int(m["top"]) > 0:
+			best = m
+			break
+	_reference_cache[key] = best
+	return best
+
+
 ## true si el SpriteFrames trae un alto de personaje (CharacterFrames con character_height > 0).
 static func uses_height(frames: SpriteFrames) -> bool:
-	return frames is CharacterFrames and (frames as CharacterFrames).character_height > 0.0
+	return frames is CharacterFrames and ((frames as CharacterFrames).character_height > 0.0 or (frames as CharacterFrames).uses_editor_pose())
+
+
+## Tamaño y pies escritos en el Inspector (CharacterFrames.sprite_scale > 0): se aplican tal cual, iguales en todos los
+## cuadros de la animación. No se mide ningún dibujo. Mismo formato que height_fit.
+static func editor_pose(frames: SpriteFrames, animation: StringName, frame: int) -> Dictionary:
+	if not (frames is CharacterFrames) or not (frames as CharacterFrames).uses_editor_pose() or not frames.has_animation(animation):
+		return {}
+	var texture: Texture2D = frames.get_frame_texture(animation, frame)
+	if texture == null:
+		return {}
+	var cf := frames as CharacterFrames
+	var size: Vector2 = texture.get_size()
+	var feet: Vector2 = cf.feet_of(animation, size, frame)
+	return {
+		"scale": cf.pose_scale(animation),
+		"baseline": feet.y - size.y * 0.5,
+		"offset_x": -(feet.x - size.x * 0.5),
+		"shift": cf.offset_of(animation),
+	}
 
 
 ## Ajuste común de tamaño y apoyo para un cuadro (todos los personajes usan esto cuando su SpriteFrames tiene
@@ -89,6 +152,9 @@ static func uses_height(frames: SpriteFrames) -> bool:
 ##   offset_x: corrimiento para centrar la figura (px de textura) · shift: corrimiento extra en px de pantalla.
 ## Vacío si el SpriteFrames no usa el sistema o el cuadro no tiene dibujo.
 static func height_fit(frames: SpriteFrames, animation: StringName, frame: int) -> Dictionary:
+	var pose: Dictionary = editor_pose(frames, animation, frame)
+	if not pose.is_empty():
+		return pose
 	if not uses_height(frames) or not frames.has_animation(animation):
 		return {}
 	var texture: Texture2D = frames.get_frame_texture(animation, frame)
@@ -96,7 +162,9 @@ static func height_fit(frames: SpriteFrames, animation: StringName, frame: int) 
 	var ref: Dictionary = reference_frame(frames, animation)
 	if measured.is_empty() or ref.is_empty():
 		return {}
-	var ref_height: float = float(int(ref["bottom"]) - int(ref["top"]))
+	# Tamaño: UNA sola escala para todas las animaciones (la de la animación de referencia, ver size_reference).
+	# Antes cada animación se medía por separado y el personaje cambiaba de tamaño al golpear, patear o correr.
+	var ref_height: float = size_reference_height(frames, animation)
 	if ref_height <= 0.0:
 		return {}
 	var cf := frames as CharacterFrames

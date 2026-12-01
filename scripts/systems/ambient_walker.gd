@@ -33,6 +33,10 @@ var _hi: float = 400.0
 @export var auto_fit: bool = true
 ## true = el script NO toca la posición ni la escala del nodo Sprite (ni en el editor ni en el juego): colócalo y escálalo a mano.
 @export var manual_placement: bool = false
+## JUGAR CON OTRO (p. ej. el perro con el niño): si se asigna, este personaje persigue al otro en vez de pasear.
+## Corre hacia él cuando se aleja más de follow_gap y se queda a su lado cuando lo alcanza. Vacío = pasea normal.
+@export var follow_node: NodePath
+@export var follow_gap: float = 80.0
 
 var _sprite: AnimatedSprite2D
 var _target_x: float = 0.0
@@ -139,6 +143,10 @@ func _process(delta: float) -> void:
 			_reacting = false
 			_pause = 0.6
 			_play_clip(&"idle")
+	var leader := get_node_or_null(follow_node) as Node2D if not follow_node.is_empty() else null
+	if leader != null:
+		_follow(leader, delta)
+		return
 	if _pause > 0.0:
 		_pause -= delta
 		if _pause <= 0.0:
@@ -154,6 +162,27 @@ func _process(delta: float) -> void:
 		rng2.randomize()
 		_pause = rng2.randf_range(pause_min, pause_max)
 		_play_clip(&"idle")
+	_sprite.flip_h = _dir < 0.0
+	_fit()
+
+
+# Persigue al líder (juego de correr detrás): corre si está lejos, se queda quieto a su lado si lo alcanzó.
+func _follow(leader: Node2D, delta: float) -> void:
+	var gap: float = leader.global_position.x - global_position.x
+	if absf(gap) > follow_gap:
+		_dir = signf(gap)
+		var step: float = speed * run_speed_multiplier * delta
+		global_position.x += _dir * minf(step, absf(gap) - follow_gap * 0.6)
+		if not _running or _sprite.animation == &"idle":
+			_running = true
+			_play_clip(&"run")
+	elif _running or _sprite.animation == move_animation:
+		_running = false
+		_play_clip(&"idle")
+	else:
+		# Quieto: mira hacia el líder.
+		if absf(gap) > 4.0:
+			_dir = signf(gap)
 	_sprite.flip_h = _dir < 0.0
 	_fit()
 

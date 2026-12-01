@@ -33,21 +33,22 @@ func run() -> void:
 	var p = level.get_node("Elliot")
 	var e = level.get_node("RangerWood")
 
-	# Tamaño parejo: todas las animaciones del Ranger miden lo mismo (su primer cuadro = character_height).
+	# Tamaño parejo: todas las animaciones del Ranger usan la MISMA escala (se ven como en el panel SpriteFrames,
+	# sin agrandarse ni achicarse al cambiar de acción). El primer cuadro de walk mide character_height.
 	var cf: CharacterFrames = e.visual.sprite_frames as CharacterFrames
 	check(cf != null and cf.character_height > 0.0, "El Ranger no usa CharacterFrames")
-	var heights: Array = []
+	var scales: Array = []
 	for clip in [&"idle", &"walk", &"attack", &"hurt"]:
 		e._play_animation(clip)
 		e.visual.pause()
 		e.visual.frame = 0
 		e._apply_frame_alignment()
-		heights.append(visible_height(e.visual))
-	for h in heights:
-		pass
-	for k in heights.size():
-		var expected: float = cf.character_height * cf.scale_of([&"idle", &"walk", &"attack", &"hurt"][k])
-		check(absf(heights[k] - expected) < 2.0, "Ranger: animación con alto distinto (%.1f, esperado %.1f)" % [heights[k], expected])
+		scales.append(e.visual.scale.y / cf.scale_of(clip))
+		if clip == &"walk":
+			var expected: float = cf.sprite_scale * cf.scale_of(clip) * e.size_multiplier
+			check(absf(e.visual.scale.y - expected) < 0.001, "Ranger: walk no usa sprite_scale del Inspector (%.4f, esperado %.4f)" % [e.visual.scale.y, expected])
+	for k in scales.size():
+		check(absf(scales[k] - scales[0]) < 0.001, "Ranger: animación con escala distinta (%.4f, esperado %.4f)" % [scales[k], scales[0]])
 
 	# Bloqueo: de frente pasa solo una parte del daño y no derriba.
 	p.facing = Vector2.RIGHT

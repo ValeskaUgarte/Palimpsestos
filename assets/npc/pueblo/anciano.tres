@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://c0qi6fup2onyq"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
 [ext_resource type="Texture2D" path="res://assets/npc/pueblo/Anciano01.png" id="1_idle"]
 [ext_resource type="Texture2D" path="res://assets/npc/pueblo/Anciano01-walk-trimmed.png" id="2_walk"]
@@ -137,4 +137,12 @@ animations = [{
 "speed": 10.0
 }]
 script = ExtResource("3_3pfcu")
+sprite_scale = 1.4754
+animation_scale = {
+"idle": 0.5680000000000001
+}
+animation_feet = {
+"idle": Vector2(88, 329),
+"walk": Vector2(119, 215)
+}
 character_height = 270.0

@@ -1,9 +1,10 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://de7xrptgukyf1"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
-[ext_resource type="Texture2D" uid="uid://cvfys2mxsin0r" path="res://assets/characters/ethan/Ethan-walk.png" id="1_walk"]
-[ext_resource type="Texture2D" uid="uid://nwy5lrb7gtti" path="res://assets/characters/ethan/Ethan.png" id="2_idle"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="4_we2b1"]
-[ext_resource type="Texture2D" uid="uid://b23t7dflwe20e" path="res://assets/characters/ethan/Ethan-talk.png" id="ET_sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan-walk.png" id="1_walk"]
+[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan.png" id="2_idle"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="4_we2b1"]
+[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan-run.png" id="ethan_run_sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan-talk.png" id="ET_sheet"]
 
 [sub_resource type="AtlasTexture" id="IDLE"]
 atlas = ExtResource("2_idle")
@@ -11,6 +12,131 @@ region = Rect2(0, 0, 1024, 1536)
 metadata/fit_scale = 0.26
 metadata/fit_baseline = 767
 metadata/fit_offset_x = -57.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_0"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_1"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_2"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_3"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_4"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(1024, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_5"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_6"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(256, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_7"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(512, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_8"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(768, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_9"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(1024, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_10"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_11"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(256, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_12"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(512, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_13"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(768, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_14"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(1024, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_15"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_16"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(256, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_17"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(512, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_18"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(768, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_19"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(1024, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_20"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(0, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_21"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(256, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_22"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(512, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_23"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(768, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ethan_run_24"]
+atlas = ExtResource("ethan_run_sheet")
+region = Rect2(1024, 1024, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="ET_0"]
 atlas = ExtResource("ET_sheet")
@@ -327,10 +453,85 @@ animations = [{
 "name": &"react",
 "speed": 10.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ethan_run_24")
+}],
 "loop": 1,
 "name": &"run",
-"speed": 12.0
+"speed": 18.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -493,4 +694,16 @@ animations = [{
 "speed": 12.0
 }]
 script = ExtResource("4_we2b1")
+sprite_scale = 1.7358
+animation_scale = {
+"idle": 0.13,
+"run": 0.932,
+"talk": 0.893
+}
+animation_feet = {
+"idle": Vector2(569, 1480),
+"run": Vector2(116, 226),
+"talk": Vector2(130, 236),
+"walk": Vector2(123, 222)
+}
 character_height = 335.0

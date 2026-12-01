@@ -25,12 +25,35 @@ const LINES := [
 	["s", ""],
 ]
 
+## Texto del final del Cuento II (Hansel y Gretel). Mismo formato que LINES.
+const LINES_2 := [
+	["q", "Fin del Capítulo 2"],
+	["s", ""],
+	["t", "El horno se apagó con la vieja adentro.\nLa casa de dulces se derrumbó como se derrumba el azúcar: sin hacer ruido."],
+	["s", ""],
+	["t", "Hansel y Gretel volvieron a casa con los bolsillos llenos.\nEl padre los esperaba en la puerta. La madre, no."],
+	["s", ""],
+	["q", "Nadie preguntó adónde se había ido."],
+	["t", "Nadie preguntó por qué la vieja tenía su misma voz."],
+	["s", ""],
+	["t", "Mara guardó una página más: la primera versión, la que dice «madre»\ny no «madrastra». La que alguien raspó para que el cuento doliera menos."],
+	["s", ""],
+	["h", "Lo borrado no desaparece. Solo espera."],
+	["t", "Una página se cierra. Otra espera."],
+	["s", ""],
+	["s", ""],
+]
+
+## Cuento que acaba de terminar (lo dice GameSession.last_story) y si hay uno siguiente con escenas.
+var _story: int = 1
+
 var _scroll: ScrollContainer
 var _position: float = 0.0
 var _idle: float = 0.0
 
 
 func _ready() -> void:
+	_story = GameSession.last_story
 	GameSession.complete_chapter()
 	AudioLandscape.hush(.1, 2)
 	# El pergamino de los créditos (mismo módulo de interfaz), con fondo y velo del menú (nodos de la escena).
@@ -50,13 +73,14 @@ func _ready() -> void:
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	_scroll.focus_mode = Control.FOCUS_ALL
+	# El texto no toma el foco: el mando queda siempre sobre los botones.
+	_scroll.focus_mode = Control.FOCUS_NONE
 	box.add_child(_scroll)
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 4)
 	_scroll.add_child(column)
-	for line in LINES:
+	for line in (LINES_2 if _story == 2 else LINES):
 		column.add_child(_make_line(line[0], line[1]))
 
 	# Botones: menú, empezar de nuevo, mapa.
@@ -64,11 +88,23 @@ func _ready() -> void:
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 16)
 	box.add_child(buttons)
+	# Si hay un cuento siguiente con escenas, el primer botón lo empieza (Cuento I → Cuento II).
+	var next_button: Button = null
+	if not GameSession.parts_of_story(_story + 1).is_empty():
+		next_button = _make_button("Continuar · Cuento %d" % (_story + 1), "", _on_next_story_pressed)
+		buttons.add_child(next_button)
 	var to_menu := _make_button("Volver al menú", "btn_salir_menu", _on_menu_pressed)
 	buttons.add_child(to_menu)
 	buttons.add_child(_make_button("Nueva partida", "btn_nueva_partida", _on_restart_pressed))
 	buttons.add_child(_make_button("Ir al mapa", "", _on_map_pressed))
-	to_menu.grab_focus()
+	_buttons = buttons
+	if next_button != null:
+		next_button.call_deferred("grab_focus")
+	else:
+		to_menu.call_deferred("grab_focus")
+
+
+var _buttons: HBoxContainer
 
 
 # Botón con la imagen del juego si existe; si no (p. ej. "Ir al mapa"), un botón de pergamino liso.
@@ -127,6 +163,18 @@ func _input(event: InputEvent) -> void:
 			var step: float = 60.0 if event.keycode in [KEY_UP, KEY_DOWN] else 240.0
 			var direction: float = -1.0 if event.keycode in [KEY_UP, KEY_PAGEUP] else 1.0
 			_scroll.scroll_vertical = maxi(0, _scroll.scroll_vertical + int(step * direction))
+	# Mando: arriba/abajo mueven el texto; A / Interactuar pulsa el botón elegido (aunque el foco se haya perdido).
+	if not event is InputEventKey and (event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down")):
+		_idle = IDLE_BEFORE_RESUME
+		_scroll.scroll_vertical = maxi(0, _scroll.scroll_vertical + (-60 if event.is_action_pressed("ui_up") else 60))
+		get_viewport().set_input_as_handled()
+		return
+	if (event.is_action_pressed("ui_accept") or event.is_action_pressed("interact")) and not event is InputEventMouseButton and _buttons != null:
+		var focused := get_viewport().gui_get_focus_owner() as Button
+		if focused == null or not _buttons.is_ancestor_of(focused):
+			focused = _buttons.get_child(0) as Button
+		get_viewport().set_input_as_handled()
+		focused.pressed.emit()
 
 
 func _on_menu_pressed() -> void:
@@ -136,6 +184,10 @@ func _on_menu_pressed() -> void:
 # "Nueva partida" empieza el Cuento I otra vez desde la primera escena.
 func _on_restart_pressed() -> void:
 	GameSession.new_game()
+
+
+func _on_next_story_pressed() -> void:
+	GameSession.start_story(_story + 1)
 
 
 func _on_map_pressed() -> void:

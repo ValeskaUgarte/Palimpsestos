@@ -1,14 +1,14 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://c6a5ge5h2mfo1"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
-[ext_resource type="Texture2D" uid="uid://cckuifn0vv5ro" path="res://assets/characters/John/Jhon-death.png" id="2_sww1q"]
-[ext_resource type="Texture2D" uid="uid://d12k7l71vkdud" path="res://assets/characters/John/Jhon-block-v1.png" id="2_vxjfg"]
-[ext_resource type="Texture2D" uid="uid://b1nxlrt2kmnlm" path="res://assets/characters/John/Jhon-kick.png" id="3_d1log"]
-[ext_resource type="Texture2D" uid="uid://dottaebo56mjw" path="res://assets/characters/John/Jhon-run-v1.png" id="8_2yqf3"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="9_2db7h"]
-[ext_resource type="Texture2D" uid="uid://ctt537uhmsgor" path="res://assets/characters/John/Jhon-hurt.png" id="H_hurt"]
-[ext_resource type="Texture2D" uid="uid://ctu8dgbk7i4pj" path="res://assets/characters/John/Jhon-walk-trimmed.png" id="S2"]
-[ext_resource type="Texture2D" uid="uid://c8c1sstyndtdo" path="res://assets/characters/John/Jhon-attack.png" id="S3"]
-[ext_resource type="Texture2D" uid="uid://y0thocmsuq3m" path="res://assets/characters/John/Jhon-jump-fit.png" id="S_jumpfit"]
+[ext_resource type="Texture2D" path="res://assets/characters/John/Jhon-death.png" id="2_sww1q"]
+[ext_resource type="Texture2D" path="res://assets/characters/John/Jhon-block-v1.png" id="2_vxjfg"]
+[ext_resource type="Texture2D" path="res://assets/characters/John/Jhon-kick.png" id="3_d1log"]
+[ext_resource type="Texture2D" path="res://assets/characters/John/Jhon-run-v1.png" id="8_2yqf3"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="9_2db7h"]
+[ext_resource type="Texture2D" path="res://assets/characters/John/Jhon-hurt.png" id="H_hurt"]
+[ext_resource type="Texture2D" path="res://assets/characters/John/Jhon-walk-trimmed.png" id="S2"]
+[ext_resource type="Texture2D" path="res://assets/characters/John/Jhon-attack.png" id="S3"]
+[ext_resource type="Texture2D" path="res://assets/characters/John/Jhon-jump-fit.png" id="S_jumpfit"]
 
 [sub_resource type="AtlasTexture" id="F28"]
 atlas = ExtResource("S3")
@@ -1279,3 +1279,25 @@ animations = [{
 "speed": 16.0
 }]
 script = ExtResource("9_2db7h")
+sprite_scale = 1.5764
+animation_scale = {
+"attack": 1.08,
+"block": 1.089,
+"death": 1.048,
+"hurt": 1.078,
+"jump": 1.072,
+"kick": 1.231,
+"run": 1.089
+}
+animation_feet = {
+"attack": Vector2(133, 220),
+"block": Vector2(123, 222),
+"death": Vector2(142, 230),
+"hurt": Vector2(119, 224),
+"idle": Vector2(109, 230),
+"jump": Vector2(137, 249),
+"kick": Vector2(106, 215),
+"run": Vector2(116, 215),
+"walk": Vector2(117, 228)
+}
+character_height = 315.0

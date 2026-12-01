@@ -26,6 +26,12 @@ var _auto_party: bool = true
 @export var rain_zones: PackedVector2Array = PackedVector2Array()
 @export var rain_fade: float = 600.0
 @export_range(0.0, 1.0, 0.05) var rain_density: float = 0.5
+## Profundidad en combate: px que se suman a los pies del grupo (Elliot y aliados) al ordenar quién se dibuja delante.
+## Así un enemigo grande (el Lobo) no tapa a quien está casi en su misma línea. Los aliados usan 3/4 de esto (Elliot va delante de ellos).
+@export var party_depth_bias: float = 40.0
+## true = la salida "ChapterExit" se queda donde la pusiste (p. ej. a la izquierda, para volver atrás); false = el juego la
+## pone en el borde derecho del tramo.
+@export var keep_chapter_exit_position: bool = false
 
 const GROUND_SHADOW: Script = preload("res://scripts/characters/ground_shadow.gd")
 
@@ -40,12 +46,19 @@ func _ready() -> void:
 	var part := GameSession.part_for_scene(self)
 	if part >= 0:
 		_apply_part(part)
+	_apply_arrival_marker()
 	_prepare_path_collisions()
 	_place_companions()
 	_setup_depth_sorting()
 	_prepare_atmosphere()
 	AudioLandscape.set_profile(ambience_profile)
+	# Jefe de la escena: el Lobo (cuento I) o cualquier enemigo con story_boss.gd (la Vieja del cuento II).
 	var boss := get_node_or_null("Lobo")
+	if boss == null:
+		for child in get_children():
+			if child.is_in_group("story_boss"):
+				boss = child
+				break
 	if boss != null and boss.is_in_group("enemy"):
 		var boss_ui := CanvasLayer.new()
 		boss_ui.set_script(preload("res://scripts/ui/boss_health.gd"))
@@ -56,6 +69,7 @@ func _ready() -> void:
 	footsteps.set_script(load("res://scripts/audio/footsteps.gd"))
 	player.add_child(footsteps)
 	hud.bind_to_health_component(player.get_node("HealthComponent"))
+	_clamp_bounds_to_art()
 	var camera := player.get_node("Camera2D") as Camera2D
 	if camera.has_method("configure_bounds"):
 		camera.call("configure_bounds", camera_bounds, camera_zoom, camera_horizon_y)
@@ -83,6 +97,47 @@ func _ready() -> void:
 	var reached_part := part if part >= 0 else GameSession.first_part_of(scene_file_path)
 	GameSession.mark_reached_part(reached_part)
 	GameSession.enter_level(self)
+
+
+# La cámara nunca muestra fuera de la pintura del fondo: los límites (también los de cada tramo, que se abren 40 px
+# a cada lado) se recortan a lo que cubren los fondos grandes de la escena. Antes, al entrar a un tramo se veía una
+# franja del relleno (verde/gris) en el borde de la imagen.
+func _clamp_bounds_to_art() -> void:
+	var arts: Array[Rect2] = []
+	_collect_art(self, arts)
+	if arts.is_empty():
+		return
+	var left: float = INF
+	var right: float = -INF
+	var top: float = -INF
+	var bottom: float = INF
+	for rect in arts:
+		left = minf(left, rect.position.x)
+		right = maxf(right, rect.end.x)
+		top = maxf(top, rect.position.y)
+		bottom = minf(bottom, rect.end.y)
+	var new_left: float = maxf(camera_bounds.position.x, ceilf(left))
+	var new_right: float = minf(camera_bounds.end.x, floorf(right))
+	var new_top: float = camera_bounds.position.y
+	var new_bottom: float = camera_bounds.end.y
+	if bottom - top > 200.0:
+		new_top = maxf(new_top, ceilf(top))
+		new_bottom = minf(new_bottom, floorf(bottom))
+	if new_right - new_left > 400.0 and new_bottom - new_top > 200.0:
+		camera_bounds = Rect2(new_left, new_top, new_right - new_left, new_bottom - new_top)
+
+
+func _collect_art(node: Node, out: Array[Rect2]) -> void:
+	for child in node.get_children():
+		if child is CharacterBody2D or child is CanvasLayer or child.is_in_group("player"):
+			continue
+		if child is Sprite2D and (child as Sprite2D).texture != null and (child as Sprite2D).visible:
+			var sprite := child as Sprite2D
+			var local: Rect2 = sprite.get_rect()
+			var rect := Rect2(sprite.to_global(local.position), local.size * sprite.global_scale.abs()).abs()
+			if rect.size.x > 900.0 and rect.size.y > 500.0:
+				out.append(rect)
+		_collect_art(child, out)
 
 
 # --- Escenas jugables (tramos) -------------------------------------------------------------
@@ -141,12 +196,39 @@ const COMPANION_GAP := 110.0
 const COMPANION_SPACING := 45.0
 const COMPANION_WALL_MARGIN := 50.0
 
-func _place_companions() -> void:
-	if _part_index < 0 or GameSession.resume_requested or player == null or not _auto_party:
+# Llegada por una puerta o salida con punto de llegada (GameSession.arrival_marker): Elliot aparece en la X de ese nodo,
+# mirando hacia donde avanza, y los compañeros se colocan detrás de él.
+var _arrival_used: bool = false
+
+func _apply_arrival_marker() -> void:
+	var marker_name: String = GameSession.arrival_marker
+	GameSession.arrival_marker = ""
+	if marker_name == "" or GameSession.resume_requested or player == null:
 		return
-	var part: Dictionary = GameSession.PARTS[_part_index]
-	var left: float = part.from
-	var right: float = part.to
+	var marker := get_node_or_null(NodePath(marker_name)) as Node2D
+	if marker == null:
+		push_warning("%s: no existe el punto de llegada '%s'" % [scene_file_path, marker_name])
+		return
+	player.global_position.x = marker.global_position.x
+	_arrival_dir = GameSession.arrival_facing
+	GameSession.arrival_facing = 1.0
+	if "facing" in player:
+		player.set("facing", Vector2.LEFT if _arrival_dir < 0.0 else Vector2.RIGHT)
+	_auto_party = true
+	_arrival_used = true
+
+
+func _place_companions() -> void:
+	if GameSession.resume_requested or player == null or not _auto_party:
+		return
+	if _part_index < 0 and not _arrival_used:
+		return
+	var left: float = camera_bounds.position.x
+	var right: float = camera_bounds.end.x
+	if _part_index >= 0:
+		var part: Dictionary = GameSession.PARTS[_part_index]
+		left = part.from
+		right = part.to
 	var path := get_node_or_null("WalkablePath")
 	var base: Vector2 = player.ground_position()
 	var spot := 0
@@ -250,7 +332,8 @@ func _setup_exits(index: int, right: float) -> void:
 		if has_next_here:
 			_disable_subtree(chapter)
 		else:
-			chapter.position.x = right - 40.0
+			if not keep_chapter_exit_position:
+				chapter.position.x = right - 40.0
 			chapter.next_part = GameSession.first_part_of(String(chapter.next_scene_path))
 	if has_next_here:
 		var segment_exit := Area2D.new()
@@ -524,8 +607,13 @@ func _setup_depth_sorting() -> void:
 
 func _depth_foot_y(node: Node2D) -> float:
 	if node.has_method("ground_position"):
-		# El personaje que controlas se dibuja delante de quien está casi en su misma línea (un enemigo grande no lo tapa).
-		return node.ground_position().y + (40.0 if node.is_in_group("player") else 0.0)
+		# El personaje que controlas (y sus aliados) se dibuja delante de quien está casi en su misma línea (un enemigo grande no lo tapa).
+		var bias: float = 0.0
+		if node.is_in_group("player"):
+			bias = party_depth_bias
+		elif node.is_in_group("companion"):
+			bias = party_depth_bias * 0.75
+		return node.ground_position().y + bias
 	var motion := node.get_node_or_null("Motion")
 	if motion != null and motion.get("foot_position") is Vector2:
 		return node.global_position.y + (motion.get("foot_position") as Vector2).y

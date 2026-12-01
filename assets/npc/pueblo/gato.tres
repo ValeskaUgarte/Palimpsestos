@@ -185,4 +185,12 @@ animations = [{
 "speed": 12.0
 }]
 script = ExtResource("2_sv5j0")
+sprite_scale = 1.0968
+animation_scale = {
+"idle": 1.0110000000000001
+}
+animation_feet = {
+"idle": Vector2(123, 186),
+"walk": Vector2(124, 186)
+}
 character_height = 102.0

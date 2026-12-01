@@ -1,9 +1,9 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://be3updmvfrjdj"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="4_kligx"]
-[ext_resource type="Texture2D" uid="uid://bhadbxgx4xh6b" path="res://assets/enemies/Wolf1/Wolf1-hurt.png" id="HURT_SHEET"]
-[ext_resource type="Texture2D" uid="uid://puvn6ipsgyye" path="res://assets/enemies/Wolf1/Wolf1-actions.png" id="S1"]
-[ext_resource type="Texture2D" uid="uid://djjkph7xmfq51" path="res://assets/enemies/Wolf1/Wolf1-walk.png" id="S2"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="4_kligx"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Wolf1/Wolf1-hurt.png" id="HURT_SHEET"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Wolf1/Wolf1-actions.png" id="S1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Wolf1/Wolf1-walk.png" id="S2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xxpdx"]
 atlas = ExtResource("S1")
@@ -445,5 +445,24 @@ animations = [{
 "speed": 8.0
 }]
 script = ExtResource("4_kligx")
+sprite_scale = 1.0157
+animation_scale = {
+"attack": 0.985,
+"death": 0.941,
+"hurt": 1.705,
+"idle": 0.985
+}
+animation_feet = {
+"attack": Vector2(186, 237),
+"death": Vector2(153, 203),
+"hurt": Vector2(123, 183),
+"idle": Vector2(178, 194),
+"walk": Vector2(186, 191)
+}
+frame_feet = {
+"death": [Vector2(153, 203), Vector2(186, 162), Vector2(192, 133), Vector2(185, 109)],
+"idle": [Vector2(178, 194), Vector2(185, 192), Vector2(185, 187), Vector2(179, 194)],
+"walk": [Vector2(186, 191), Vector2(186, 197), Vector2(185, 187), Vector2(186, 192), Vector2(182, 191), Vector2(189, 188), Vector2(191, 189), Vector2(186, 194)]
+}
 character_height = 194.0
 metadata/flip_death = true

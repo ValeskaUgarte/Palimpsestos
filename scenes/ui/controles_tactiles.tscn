@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/controles_tactiles.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/tactil/boton.png" id="2_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/tactil/boton_pulsado.png" id="3_pulsado"]
+
+[node name="ControlesTactiles" type="CanvasLayer"]
+layer = 60
+script = ExtResource("1_script")
+
+[node name="Izquierda" type="Node2D" parent="."]
+
+[node name="Derecha" type="Node2D" parent="."]
+
+[node name="Superior" type="Node2D" parent="."]
+
+[node name="Arriba" type="TouchScreenButton" parent="Izquierda"]
+position = Vector2(120, -400)
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = true
+action = &"move_up"
+
+[node name="Texto" type="Label" parent="Izquierda/Arriba"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "▲"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Abajo" type="TouchScreenButton" parent="Izquierda"]
+position = Vector2(120, -170)
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = true
+action = &"move_down"
+
+[node name="Texto" type="Label" parent="Izquierda/Abajo"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "▼"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Izq" type="TouchScreenButton" parent="Izquierda"]
+position = Vector2(10, -285)
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = true
+action = &"move_left"
+
+[node name="Texto" type="Label" parent="Izquierda/Izq"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "◀"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Der" type="TouchScreenButton" parent="Izquierda"]
+position = Vector2(230, -285)
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = true
+action = &"move_right"
+
+[node name="Texto" type="Label" parent="Izquierda/Der"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "▶"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Golpe" type="TouchScreenButton" parent="Derecha"]
+position = Vector2(-190, -200)
+scale = Vector2(1.3, 1.3)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = false
+action = &"attack"
+
+[node name="Texto" type="Label" parent="Derecha/Golpe"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Golpe"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Patada" type="TouchScreenButton" parent="Derecha"]
+position = Vector2(-350, -150)
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = false
+action = &"kick"
+
+[node name="Texto" type="Label" parent="Derecha/Patada"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Patada"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Salto" type="TouchScreenButton" parent="Derecha"]
+position = Vector2(-175, -370)
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = false
+action = &"jump"
+
+[node name="Texto" type="Label" parent="Derecha/Salto"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Salto"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Correr" type="TouchScreenButton" parent="Derecha"]
+position = Vector2(-490, -150)
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = false
+action = &"run"
+
+[node name="Texto" type="Label" parent="Derecha/Correr"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Correr"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bloquear" type="TouchScreenButton" parent="Derecha"]
+position = Vector2(-330, -300)
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = false
+action = &"block"
+
+[node name="Texto" type="Label" parent="Derecha/Bloquear"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Bloq."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hablar" type="TouchScreenButton" parent="Derecha"]
+position = Vector2(-175, -520)
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = false
+action = &"interact"
+
+[node name="Texto" type="Label" parent="Derecha/Hablar"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pausa" type="TouchScreenButton" parent="Superior"]
+position = Vector2(-51, 16)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("2_normal")
+texture_pressed = ExtResource("3_pulsado")
+passby_press = false
+action = &"pause"
+
+[node name="Texto" type="Label" parent="Superior/Pausa"]
+offset_right = 128.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "II"
+horizontal_alignment = 1
+vertical_alignment = 1
+

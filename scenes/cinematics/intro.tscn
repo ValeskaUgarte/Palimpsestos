@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/cinematics/cinematic_player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/systems/cinematic_shot.gd" id="2_shot"]
+[ext_resource type="Texture2D" path="res://assets/art/presentation/forest-arena.png" id="3_bosque"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/caperucita_mirando_atras/caperucita_mirando_atras.tres" id="4_caperucita"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/lobo_acechante/lobo_acechante.tres" id="5_lobo"]
+[ext_resource type="Texture2D" path="res://assets/art/presentation/ruins.png" id="6_ruinas"]
+[ext_resource type="AudioStream" path="res://assets/audio/original/music_forest.wav" id="7_musica"]
+
+[sub_resource type="Resource" id="Shot_bosque"]
+script = ExtResource("2_shot")
+still = ExtResource("3_bosque")
+duration = 8.0
+fade_in = 1.4
+text = "Hay cuentos que se han contado tantas veces que la tinta ya no llega a secarse.
+Este es uno de ellos."
+ken_burns = true
+zoom_from = 1.0
+zoom_to = 1.1
+pan_from = Vector2(30, 0)
+pan_to = Vector2(-30, 0)
+
+[sub_resource type="Resource" id="Shot_caperucita"]
+script = ExtResource("2_shot")
+frames = ExtResource("4_caperucita")
+fit = 1
+duration = 8.0
+text = "Una niña de capa roja cruza el bosque con una cesta para su abuela.
+Todos saben cómo sigue."
+ken_burns = true
+zoom_from = 1.0
+zoom_to = 1.06
+
+[sub_resource type="Resource" id="Shot_lobo"]
+script = ExtResource("2_shot")
+frames = ExtResource("5_lobo")
+fit = 1
+duration = 8.0
+text = "Todos saben también quién la espera entre los árboles.
+Lo que nadie recuerda es cómo termina de verdad."
+ken_burns = true
+zoom_from = 1.08
+zoom_to = 1.0
+
+[sub_resource type="Resource" id="Shot_margen"]
+script = ExtResource("2_shot")
+still = ExtResource("6_ruinas")
+duration = 8.5
+fade_out = 1.4
+text = "Alguien está volviendo a escribir esta página.
+Y en su margen, alguien acaba de despertar."
+text_position = 1
+ken_burns = true
+zoom_from = 1.12
+zoom_to = 1.0
+
+[node name="Intro" instance=ExtResource("1_player")]
+shots = Array[ExtResource("2_shot")]([SubResource("Shot_bosque"), SubResource("Shot_caperucita"), SubResource("Shot_lobo"), SubResource("Shot_margen")])
+next_scene = "res://scenes/levels/cuento1_escena1.tscn"
+music = ExtResource("7_musica")

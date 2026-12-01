@@ -31,7 +31,8 @@ func run() -> void:
 		var lo: float = part.from
 		var hi: float = part.to
 		var bounds: Rect2 = level.camera_bounds
-		check(absf(bounds.position.x - (lo - 40.0)) < 1.0 and absf(bounds.end.x - (hi + 40.0)) < 1.0, "Escena %d: cámara fuera de su tramo" % (index + 1))
+		# Límites del tramo (±40 px), recortados a la pintura del fondo en los bordes de la escena (level._clamp_bounds_to_art).
+		check(bounds.position.x >= lo - 41.0 and bounds.end.x <= hi + 41.0 and bounds.size.x >= (hi - lo) * 0.9, "Escena %d: cámara fuera de su tramo" % (index + 1))
 		var elliot = level.get_node("Elliot")
 		check(absf(elliot.global_position.x - float(part.start)) < 40.0 or session.resume_requested, "Escena %d: Elliot no empieza en su inicio (x=%.0f)" % [index + 1, elliot.global_position.x])
 		check(elliot.global_position.x >= lo and elliot.global_position.x <= hi, "Escena %d: Elliot fuera del tramo" % (index + 1))
@@ -59,7 +60,11 @@ func run() -> void:
 	root.add_child(map)
 	current_scene = map
 	await settle()
-	check(map._points.size() == parts.size(), "El mapa no tiene un punto por escena")
+	# El mapa de un cuento muestra solo sus escenas (el cuento I por defecto; el II tiene su propio mapa).
+	check(map._points.size() == session.parts_of_story(1).size(), "El mapa no tiene un punto por escena")
+	map._open_story(2)
+	await settle()
+	check(map._points.size() == session.parts_of_story(2).size(), "El mapa del cuento II no tiene un punto por escena")
 	var saved = load("res://scenes/ui/saved_plays_menu.tscn").instantiate()
 	root.add_child(saved)
 	current_scene = saved

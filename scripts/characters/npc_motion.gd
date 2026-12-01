@@ -174,7 +174,51 @@ func _is_current_speaker() -> bool:
 	return current in keys
 
 
+# --- MOVIMIENTO GUIADO (lo usa ScriptedSequence: "el padre se lleva a los niños al bosque") -------------------------
+## Se emite al llegar al destino de walk_to().
+signal arrived
+var _guided: bool = false
+var _guided_x: float = 0.0
+var _guided_speed: float = 90.0
+var _face_override: float = 0.0
+
+
+## Camina (o corre) hasta la X del mundo indicada; al llegar emite "arrived" y vuelve a quedarse quieto.
+func walk_to(world_x: float, speed: float = 90.0, run: bool = false) -> void:
+	_guided = true
+	_guided_x = world_x
+	_guided_speed = speed
+	_running = run
+	wander_range = 0.0
+	_face_override = 0.0
+
+
+## Mira hacia un lado (1 derecha, -1 izquierda) hasta la próxima orden. 0 = vuelve a su comportamiento normal.
+func face_towards(direction: float) -> void:
+	_face_override = signf(direction)
+
+
+func is_walking() -> bool:
+	return _guided
+
+
+func _update_guided(delta: float) -> void:
+	var here: float = _npc.global_position.x
+	_dir = signf(_guided_x - here) if not is_equal_approx(_guided_x, here) else _dir
+	var step: float = _guided_speed * delta
+	_npc.global_position.x = move_toward(here, _guided_x, step)
+	_moving = true
+	if is_equal_approx(_npc.global_position.x, _guided_x):
+		_guided = false
+		_moving = false
+		_running = false
+		arrived.emit()
+
+
 func _update_wander(delta: float) -> void:
+	if _guided:
+		_update_guided(delta)
+		return
 	if wander_range <= 0.0 or _talking or _dialogue_nearby():
 		_moving = false
 		return
@@ -200,7 +244,9 @@ func _update_wander(delta: float) -> void:
 # Elige la animación según lo que hace el NPC y muestra Motion o el dibujo fijo.
 func _refresh() -> void:
 	var wanted: StringName = &"idle"
-	if _dialogue_nearby():
+	if _guided:
+		wanted = &"run" if _running else &"walk"
+	elif _dialogue_nearby():
 		# Conversación en pantalla: habla (talk) solo cuando la línea es suya; si no, escucha quieto.
 		if _is_current_speaker() or (always_talk and DialogueManager.current_speaker_key == ""):
 			wanted = &"talk"
@@ -246,6 +292,10 @@ func _player_is_near() -> bool:
 
 
 func _face() -> void:
+	if _guided or _face_override != 0.0:
+		var forced: float = _dir if _guided else _face_override
+		flip_h = (forced < 0.0) if faces_right_by_default else (forced > 0.0)
+		return
 	var direction: float = _dir if _moving else 0.0
 	# Mientras camina por su recorrido mira hacia donde va; solo se gira al jugador cuando está quieto o hablando con él.
 	var in_range: Variant = _npc.get("player_in_range")
@@ -288,19 +338,34 @@ func _fit() -> void:
 	var texture: Texture2D = sprite_frames.get_frame_texture(animation, frame)
 	if texture == null:
 		return
+	# Tamaño y pies escritos en el Inspector del SpriteFrames (sprite_scale / animation_scale / animation_feet): se aplican
+	# tal cual, iguales en todos los cuadros. No se mide ningún dibujo.
+	var pose: Dictionary = SpriteFit.editor_pose(sprite_frames, animation, frame)
+	if not pose.is_empty():
+		var pose_scale: float = float(pose["scale"]) * _breath_scale
+		var pose_side: float = -1.0 if flip_h else 1.0
+		var pose_shift: Vector2 = pose["shift"]
+		scale = Vector2.ONE * pose_scale
+		scale.y *= _breath_stretch
+		position = Vector2(_center_x + float(pose["offset_x"]) * pose_scale * pose_side + pose_shift.x * pose_side, _foot_y - float(pose["baseline"]) * scale.y + pose_shift.y)
+		return
 	var measured: Dictionary = SpriteFit.metrics(texture)
 	var first: Dictionary = _reference(animation)
 	if measured.is_empty() or first.is_empty():
 		return
-	var visible_height: float = float(int(first["bottom"]) - int(first["top"]))
+	# Una sola escala para todas las animaciones (la de la animación de referencia, normalmente walk): el NPC se ve en
+	# la misma proporción que en el panel SpriteFrames y no cambia de tamaño al pasar de caminar a hablar.
+	var visible_height: float = SpriteFit.size_reference_height(sprite_frames, animation)
 	if visible_height <= 0.0:
 		return
 	var fit_scale: float = _target_height / visible_height
 	var shift := Vector2.ZERO
-	# Tamaño parejo editable en el propio SpriteFrames (CharacterFrames: character_height / animation_scale).
-	if SpriteFit.uses_height(sprite_frames) and standing_height <= 0.0:
+	# Tamaño editable en el propio SpriteFrames (CharacterFrames: character_height / animation_scale).
+	if sprite_frames is CharacterFrames:
 		var cf := sprite_frames as CharacterFrames
-		fit_scale = cf.character_height * cf.scale_of(animation) / visible_height
+		if SpriteFit.uses_height(sprite_frames) and standing_height <= 0.0:
+			fit_scale = cf.character_height / visible_height
+		fit_scale *= cf.scale_of(animation)
 		shift = cf.offset_of(animation)
 	fit_scale *= _breath_scale
 	var baseline: float = float(measured["bottom"]) - float(measured["h"]) * 0.5

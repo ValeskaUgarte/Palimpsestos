@@ -11,7 +11,8 @@ func _ready() -> void:
 	_panel.offset_top=-80;_panel.offset_bottom=-30
 	add_child(_panel)
 	var name_label:=Label.new()
-	name_label.text="EL LOBO · Guardián de la historia"
+	var custom_title = boss.get("boss_title") if boss != null else null
+	name_label.text=String(custom_title) if custom_title is String and custom_title!="" else "EL LOBO · Guardián de la historia"
 	name_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	name_label.add_theme_font_size_override("font_size",17)
 	_panel.add_child(name_label)
@@ -55,7 +56,8 @@ func _ready() -> void:
 	_bar.max_value=boss.health.max_health;_bar.value=boss.health.current_health
 	hide()
 func _process(_delta: float) -> void:
-	if not is_instance_valid(boss) or boss._dead:
+	# Jefe muerto u oculto (p. ej. la vieja antes de que aparezca en la cocina): sin barra.
+	if not is_instance_valid(boss) or boss._dead or not boss.is_visible_in_tree():
 		hide();return
 	var player=get_tree().get_first_node_in_group("player")
 	if player:visible=not DialogueManager.visible and player.ground_position().distance_to(boss.ground_position())<850

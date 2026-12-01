@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://brvvg0fqfrkdo"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
 [ext_resource type="Texture2D" path="res://assets/npc/pueblo/Aldeano01.png" id="1_idle"]
 [ext_resource type="Texture2D" path="res://assets/npc/pueblo/Aldeano01-walk-trimmed.png" id="2_walk"]
@@ -137,4 +137,12 @@ animations = [{
 "speed": 10.0
 }]
 script = ExtResource("3_n8vjx")
+sprite_scale = 1.6043
+animation_scale = {
+"idle": 0.405
+}
+animation_feet = {
+"idle": Vector2(98, 466),
+"walk": Vector2(131, 218)
+}
 character_height = 300.0

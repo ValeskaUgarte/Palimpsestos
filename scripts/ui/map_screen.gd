@@ -14,7 +14,11 @@ extends Control
 ## El dibujo del trayecto está en scripts/ui/story_tile.gd.
 
 const STORY_TITLE := "Cuento I · Caperucita Roja"
+## Título de cada cuento que ya tiene escenas (GameSession.PARTS con "story").
+const STORY_TITLES := {1: "Cuento I · Caperucita Roja", 2: "Cuento II · Hansel y Gretel"}
 const STORY_COUNT := 9
+## Cuento que muestra la vista de cuento (dentro del juego: el que se está jugando).
+var _story: int = 1
 const ACTIVE_TILE := "res://assets/ui/kit/mapa_cuento1.png"
 const OPEN_TILE := "res://assets/ui/kit/mapa_cuento%d.png"  # %d = 1..9 (cuento desbloqueado)
 const LOCKED_TILE := "res://assets/ui/kit/mapa_bloq%d.png"  # %d = 2..9 (cuento bloqueado)
@@ -97,22 +101,44 @@ func _set_header_text(text: String) -> void:
 
 # VISTA DE CUENTO: el mapa del cuento activo (grande) y un punto por cada escena.
 func _build_story_view() -> void:
+	if overlay:
+		_story = GameSession.last_story
 	_big = StoryTile.new()
-	_big.texture = load(ACTIVE_TILE) as Texture2D
-	_big.progress = StoryTile.overall_progress()
-	var big_marks: Array[float] = []
-	for part in GameSession.PARTS:
-		big_marks.append(float(part.mark))
-	_big.marks = big_marks
 	add_child(_big)
-	for index in GameSession.PARTS.size():
+	_fill_story_view()
+
+
+# Mapa y puntos de escena del cuento _story (se rehace al elegir otro cuento en la cuadrícula).
+func _fill_story_view() -> void:
+	for entry in _points:
+		(entry["marker"] as Control).queue_free()
+	_points.clear()
+	var tile_path: String = OPEN_TILE % _story
+	_big.texture = load(tile_path if ResourceLoader.exists(tile_path) else ACTIVE_TILE) as Texture2D
+	_big.story = _story
+	_big.progress = StoryTile.overall_progress(_story)
+	var big_marks: Array[float] = []
+	var indexes: Array = GameSession.parts_of_story(_story)
+	for index in indexes:
+		big_marks.append(float(GameSession.PARTS[index].mark))
+	_big.marks = big_marks
+	for index in indexes:
 		_points.append(_make_point(index, GameSession.OPEN_ALL_PARTS or index <= GameSession.reached_index()))
+
+
+func _story_title() -> String:
+	return STORY_TITLES.get(_story, "Cuento %d" % _story)
+
+
+# Número de la escena dentro de su cuento (1, 2, 3...).
+func _scene_number(index: int) -> int:
+	return GameSession.parts_of_story(GameSession.story_of_part(index)).find(index) + 1
 
 
 # VISTA DE TODOS LOS CUENTOS: nueve tarjetas. Las desbloqueadas muestran su mapa; las bloqueadas, su candado.
 func _build_overview() -> void:
 	for number in range(1, STORY_COUNT + 1):
-		var unlocked: bool = GameSession.story_unlocked(number)
+		var unlocked: bool = GameSession.story_unlocked(number) or (GameSession.OPEN_ALL_PARTS and not GameSession.parts_of_story(number).is_empty())
 		var tile: Control
 		if number == 1:
 			# El cuento I lleva dibujado el trayecto recorrido (sin los puntos de escena: esos están en su vista de cuento).
@@ -202,16 +228,18 @@ func _show_point(index: int) -> void:
 	if _header == null:
 		return
 	var unlocked: bool = GameSession.OPEN_ALL_PARTS or index <= GameSession.reached_index()
-	var scene_line := "Escena %d · %s" % [index + 1, GameSession.PARTS[index].title] if unlocked else "Escena %d · Aún no alcanzada" % (index + 1)
-	_set_header_text("%s\n%s" % [STORY_TITLE, scene_line])
+	var number: int = _scene_number(index)
+	var scene_line := "Escena %d · %s" % [number, GameSession.PARTS[index].title] if unlocked else "Escena %d · Aún no alcanzada" % number
+	_set_header_text("%s\n%s" % [_story_title(), scene_line])
 
 
 # Arriba, en la vista de todos los cuentos: el cuento sobre el que está el cursor.
 func _show_story(number: int) -> void:
 	if _header == null:
 		return
-	if number == 1:
-		_set_header_text("%s\nDesbloqueado · pulsa para ver sus escenas" % STORY_TITLE)
+	var playable: bool = not GameSession.parts_of_story(number).is_empty() and (number == 1 or GameSession.story_unlocked(number) or GameSession.OPEN_ALL_PARTS)
+	if playable:
+		_set_header_text("%s\nDesbloqueado · pulsa para ver sus escenas" % STORY_TITLES.get(number, "Cuento %d" % number))
 	elif GameSession.story_unlocked(number):
 		_set_header_text("Cuento %d\nDesbloqueado: su historia aún se está escribiendo" % number)
 	else:
@@ -220,7 +248,7 @@ func _show_story(number: int) -> void:
 
 func _show_default() -> void:
 	if _header != null:
-		_set_header_text("%s\nElige una escena del mapa" % STORY_TITLE)
+		_set_header_text("%s\nElige una escena del mapa" % _story_title())
 
 
 func _show_overview() -> void:
@@ -230,7 +258,10 @@ func _show_overview() -> void:
 
 # Elegir un cuento en la vista de todos los cuentos: el I abre su mapa con las escenas; los demás aún no tienen historia.
 func _open_story(number: int) -> void:
-	if number == 1:
+	var playable: bool = not GameSession.parts_of_story(number).is_empty() and (number == 1 or GameSession.story_unlocked(number) or GameSession.OPEN_ALL_PARTS)
+	if playable:
+		_story = number
+		_fill_story_view()
 		_mode = MODE_STORY
 		_apply_mode()
 	else:

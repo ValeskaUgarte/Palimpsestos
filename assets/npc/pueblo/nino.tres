@@ -1,8 +1,8 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://bf0jin7eb3bl1"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
-[ext_resource type="Texture2D" uid="uid://d3h6hkyepqp6j" path="res://assets/npc/pueblo/Niño01.png" id="1_idle"]
-[ext_resource type="Texture2D" uid="uid://b327pwwkbu3ba" path="res://assets/npc/pueblo/Niño01-run-trimmed.png" id="2_walk"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_rdfr6"]
+[ext_resource type="Texture2D" path="res://assets/npc/pueblo/Niño01.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://assets/npc/pueblo/Niño01-run-trimmed.png" id="2_walk"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_rdfr6"]
 
 [sub_resource type="AtlasTexture" id="I0"]
 atlas = ExtResource("1_idle")
@@ -130,4 +130,12 @@ animations = [{
 "speed": 10.0
 }]
 script = ExtResource("3_rdfr6")
+sprite_scale = 1.2717
+animation_scale = {
+"idle": 0.532
+}
+animation_feet = {
+"idle": Vector2(65, 329),
+"walk": Vector2(122, 201)
+}
 character_height = 220.0

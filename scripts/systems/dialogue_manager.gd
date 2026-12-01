@@ -43,6 +43,10 @@ const PORTRAITS := {
 	"niño": "res://assets/npc/Hansel.png",
 	"niña": "res://assets/npc/Gretel.png",
 	"vieja": "res://assets/npc/Vieja.png",
+	# Cuento II (Hansel y Gretel).
+	"hansel": "res://assets/npc/Hansel.png",
+	"gretel": "res://assets/npc/Gretel.png",
+	"bruja": "res://assets/npc/Vieja.png",
 	"hombre del bosque": "res://assets/enemies/RangerWood/Renger.png",
 	# Guardabosque: retrato por generar (assets/characters/RangerWood/RangerWood.png). Mientras no exista, la línea sale sin foto.
 	"ranger": "res://assets/characters/RangerWood/RangerWood.png",

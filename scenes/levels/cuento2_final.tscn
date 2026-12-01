@@ -1,0 +1,305 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://assets/escenas/cuento2/bosque02_casa_dulces.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="3_elliot"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="4_jhon"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="5_thomas"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="6_stephy"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Mara.tscn" id="7_mara"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/Ethan.tscn" id="8_ethan"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Padre.tscn" id="9_padre"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Hansel.tscn" id="10_hansel"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Gretel.tscn" id="11_gretel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="12_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="16_presentation"]
+[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="17_path"]
+[ext_resource type="Resource" path="res://resources/audio/hyg_forest.tres" id="18_ambience"]
+[ext_resource type="Script" path="res://scripts/systems/scripted_sequence.gd" id="19_sequence"]
+[ext_resource type="Script" path="res://scripts/systems/sequence_step.gd" id="20_step"]
+
+[sub_resource type="RectangleShape2D" id="WallH"]
+size = Vector2(5300, 40)
+
+[sub_resource type="RectangleShape2D" id="WallV"]
+size = Vector2(40, 1100)
+
+[sub_resource type="Resource" id="F01"]
+script = ExtResource("20_step")
+action = 4
+actor = NodePath("../Elliot")
+x = -1.0
+
+[sub_resource type="Resource" id="F02"]
+script = ExtResource("20_step")
+action = 8
+target = NodePath("../Gretel")
+seconds = 1.0
+zoom = 1.1
+
+[sub_resource type="Resource" id="F03"]
+script = ExtResource("20_step")
+lines = Array[String](["La puerta de la casa de dulces se abre por última vez. Afuera ya es de día.", "Gretel-Hansel... ¿escuchas?", "A lo lejos, entre los árboles, alguien grita sus nombres."])
+
+[sub_resource type="Resource" id="F04"]
+script = ExtResource("20_step")
+action = 7
+actor = NodePath("../Padre")
+seconds = 0.6
+
+[sub_resource type="Resource" id="F05"]
+script = ExtResource("20_step")
+action = 1
+actor = NodePath("../Padre")
+x = 3300.0
+speed = 170.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="F06"]
+script = ExtResource("20_step")
+action = 8
+x = 3650.0
+seconds = 2.2
+
+[sub_resource type="Resource" id="F07"]
+script = ExtResource("20_step")
+lines = Array[String](["Padre-¡Hansel! ¡Gretel!"])
+
+[sub_resource type="Resource" id="F08"]
+script = ExtResource("20_step")
+action = 2
+actor = NodePath("../Hansel")
+x = 3440.0
+speed = 320.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="F09"]
+script = ExtResource("20_step")
+action = 2
+actor = NodePath("../Gretel")
+x = 3390.0
+speed = 320.0
+
+[sub_resource type="Resource" id="F10"]
+script = ExtResource("20_step")
+action = 3
+actor = NodePath("../Padre")
+
+[sub_resource type="Resource" id="F11"]
+script = ExtResource("20_step")
+action = 4
+actor = NodePath("../Hansel")
+target = NodePath("../Padre")
+
+[sub_resource type="Resource" id="F12"]
+script = ExtResource("20_step")
+action = 4
+actor = NodePath("../Gretel")
+target = NodePath("../Padre")
+
+[sub_resource type="Resource" id="F13"]
+script = ExtResource("20_step")
+action = 4
+actor = NodePath("../Padre")
+target = NodePath("../Gretel")
+
+[sub_resource type="Resource" id="F14"]
+script = ExtResource("20_step")
+lines = Array[String](["Los niños corren hacia su padre. Él cae de rodillas y los abraza a los dos a la vez.", "Padre-Los busqué cada noche. Cada noche volví al bosque.", "Gretel-¿Y mamá?", "El padre baja la mirada.", "Padre-Ya no está. Se fue el mismo día en que ustedes se perdieron. Nadie sabe adónde.", "Hansel-Yo sí sé.", "Mara-Lo borrado no desaparece... solo espera."])
+
+[sub_resource type="Resource" id="F15"]
+script = ExtResource("20_step")
+action = 8
+target = NodePath("../Elliot")
+seconds = 1.4
+
+[sub_resource type="Resource" id="F16"]
+script = ExtResource("20_step")
+lines = Array[String](["Elliot-Se terminó. Esta vez sí, ¿verdad?", "Thomas-Nunca digas eso en voz alta dentro de un libro."])
+
+[sub_resource type="Resource" id="F17"]
+script = ExtResource("20_step")
+action = 15
+seconds = 2.2
+zoom = 16.0
+
+[sub_resource type="Resource" id="F18"]
+script = ExtResource("20_step")
+lines = Array[String](["La tierra ruge. Los árboles se doblan como páginas mal cosidas.", "Stephy-¡¿Qué está pasando?!", "Ethan-¡No, no, no! ¡A mí no me metan en esto!", "Jhon-¡Agárrense de algo!"])
+
+[sub_resource type="Resource" id="F19"]
+script = ExtResource("20_step")
+action = 16
+actor = NodePath("../Stephy")
+
+[sub_resource type="Resource" id="F20"]
+script = ExtResource("20_step")
+action = 16
+actor = NodePath("../Jhon")
+
+[sub_resource type="Resource" id="F21"]
+script = ExtResource("20_step")
+action = 16
+actor = NodePath("../Thomas")
+
+[sub_resource type="Resource" id="F22"]
+script = ExtResource("20_step")
+action = 16
+actor = NodePath("../Mara")
+
+[sub_resource type="Resource" id="F23"]
+script = ExtResource("20_step")
+action = 16
+actor = NodePath("../Elliot")
+
+[sub_resource type="Resource" id="F23b"]
+script = ExtResource("20_step")
+action = 16
+actor = NodePath("../Ethan")
+
+[sub_resource type="Resource" id="F24"]
+script = ExtResource("20_step")
+action = 15
+seconds = 3.0
+zoom = 26.0
+
+[sub_resource type="Resource" id="F25"]
+script = ExtResource("20_step")
+action = 17
+seconds = 2.0
+
+[sub_resource type="Resource" id="F26"]
+script = ExtResource("20_step")
+lines = Array[String](["Y todo se volvió negro.", "En algún lugar, una página se dio vuelta sola."])
+
+[sub_resource type="Resource" id="F27"]
+script = ExtResource("20_step")
+action = 18
+scene_path = "res://scenes/levels/chapter_end.tscn"
+
+[node name="Cuento2_Final" type="Node2D"]
+script = ExtResource("1_level")
+camera_bounds = Rect2(0, -400, 4887, 806)
+ambience_profile = ExtResource("18_ambience")
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -420.0
+offset_right = 5100.0
+offset_bottom = 440.0
+color = Color(0.1, 0.08, 0.06, 1)
+
+[node name="CasaDulces" type="Sprite2D" parent="Ground"]
+position = Vector2(200, 20)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, -400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop"]
+position = Vector2(2443, 0)
+shape = SubResource("WallH")
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 410)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom"]
+position = Vector2(2443, 0)
+shape = SubResource("WallH")
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls"]
+position = Vector2(-20, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft"]
+shape = SubResource("WallV")
+
+[node name="WallRight" type="StaticBody2D" parent="Walls"]
+position = Vector2(4907, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight"]
+shape = SubResource("WallV")
+
+[node name="WalkablePath" type="StaticBody2D" parent="."]
+collision_mask = 0
+script = ExtResource("17_path")
+upper_edge = PackedVector2Array(-250, 245, 5150, 245)
+lower_edge = PackedVector2Array(-250, 345, 5150, 345)
+
+[node name="Padre" parent="." instance=ExtResource("9_padre")]
+visible = false
+position = Vector2(2300, 266)
+
+[node name="Hansel" parent="." instance=ExtResource("10_hansel")]
+position = Vector2(4120, 262)
+
+[node name="Motion" parent="Hansel" index="0"]
+idle_face_direction = -1.0
+
+[node name="Gretel" parent="." instance=ExtResource("11_gretel")]
+position = Vector2(4030, 256)
+
+[node name="Motion" parent="Gretel" index="0"]
+idle_face_direction = -1.0
+
+[node name="Stephy" parent="." instance=ExtResource("6_stephy")]
+position = Vector2(4330, 300)
+dialogue_lines = Array[String]([])
+
+[node name="Motion" parent="Stephy" index="0"]
+wander_range = 0.0
+run_chance = 0.0
+
+[node name="Mara" parent="." instance=ExtResource("7_mara")]
+position = Vector2(4480, 268)
+
+[node name="Motion" parent="Mara" index="0"]
+idle_face_direction = -1.0
+
+[node name="Ethan" parent="." instance=ExtResource("8_ethan")]
+position = Vector2(4570, 290)
+dialogue_lines = Array[String]([])
+
+[node name="Motion" parent="Ethan" index="0"]
+idle_face_direction = -1.0
+wander_range = 0.0
+
+[node name="Elliot" parent="." instance=ExtResource("3_elliot")]
+position = Vector2(4240, 300)
+
+[node name="Jhon" parent="." instance=ExtResource("4_jhon")]
+position = Vector2(4420, 330)
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+
+[node name="Thomas" parent="." instance=ExtResource("5_thomas")]
+position = Vector2(4370, 315)
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+
+[node name="HUD" parent="." instance=ExtResource("12_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("13_pause")]
+
+[node name="ChapterPresentation" parent="." instance=ExtResource("16_presentation")]
+chapter_title = "La salida"
+chapter_subtitle = "Afuera ya es de día."
+
+[node name="Salida" type="Node" parent="."]
+script = ExtResource("19_sequence")
+steps = Array[ExtResource("20_step")]([SubResource("F01"), SubResource("F02"), SubResource("F03"), SubResource("F04"), SubResource("F05"), SubResource("F06"), SubResource("F07"), SubResource("F08"), SubResource("F09"), SubResource("F10"), SubResource("F11"), SubResource("F12"), SubResource("F13"), SubResource("F14"), SubResource("F15"), SubResource("F16"), SubResource("F17"), SubResource("F18"), SubResource("F19"), SubResource("F20"), SubResource("F21"), SubResource("F22"), SubResource("F23"), SubResource("F23b"), SubResource("F24"), SubResource("F25"), SubResource("F26"), SubResource("F27")])
+skippable = false
+
+[editable path="Hansel"]
+[editable path="Gretel"]
+[editable path="Stephy"]
+[editable path="Mara"]
+[editable path="Ethan"]

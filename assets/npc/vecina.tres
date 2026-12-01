@@ -1,8 +1,8 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://b1xy26txvkt0m"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
-[ext_resource type="Texture2D" uid="uid://c73p7bnqghecg" path="res://assets/npc/VecinaCaperusita.png" id="1_vecina"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_ivr8h"]
-[ext_resource type="Texture2D" uid="uid://dqv4ypm4p6axa" path="res://assets/npc/Vecina-talk.png" id="H_talk"]
+[ext_resource type="Texture2D" path="res://assets/npc/VecinaCaperusita.png" id="1_vecina"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_ivr8h"]
+[ext_resource type="Texture2D" path="res://assets/npc/Vecina-talk.png" id="H_talk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vecina_idle"]
 atlas = ExtResource("1_vecina")
@@ -214,4 +214,12 @@ animations = [{
 "speed": 10.0
 }]
 script = ExtResource("3_ivr8h")
+sprite_scale = 0.2109
+animation_scale = {
+"talk": 6.634
+}
+animation_feet = {
+"idle": Vector2(545, 1454),
+"talk": Vector2(140, 235)
+}
 character_height = 305.0

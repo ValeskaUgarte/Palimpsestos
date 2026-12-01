@@ -9,6 +9,7 @@ const BACKPACK_ICON_REGION := Rect2(0, 0, 190, 195)
 var _fatigue_bar: ProgressBar = null
 var _fear_bar: ProgressBar = null
 var _minimap: StoryTile = null
+var _minimap_story: int = 1
 var _route_clock: float = 0.0
 
 
@@ -59,10 +60,15 @@ func _build_shortcuts() -> void:
 # Mapa pequeño de Caperucita (clic = abrir el mapa grande).
 func _build_minimap(row: Control) -> void:
 	_minimap = StoryTile.new()
-	_minimap.texture = load("res://assets/ui/kit/mapa_cuento1.png") as Texture2D
-	var minimap_marks: Array[float] = []  # un punto por escena jugable (GameSession.PARTS)
-	for part in GameSession.PARTS:
-		minimap_marks.append(float(part.mark))
+	# Tarjeta y escenas del cuento que se está jugando (cuento I, cuento II...).
+	var level_path: String = get_parent().scene_file_path if get_parent() != null else ""
+	_minimap_story = GameSession.story_of_level(level_path)
+	var tile_path: String = "res://assets/ui/kit/mapa_cuento%d.png" % _minimap_story
+	_minimap.texture = load(tile_path if ResourceLoader.exists(tile_path) else "res://assets/ui/kit/mapa_cuento1.png") as Texture2D
+	_minimap.story = _minimap_story
+	var minimap_marks: Array[float] = []  # un punto por escena jugable del cuento
+	for index in GameSession.parts_of_story(_minimap_story):
+		minimap_marks.append(float(GameSession.PARTS[index].mark))
 	_minimap.marks = minimap_marks
 	_minimap.custom_minimum_size = MINIMAP_SIZE
 	_minimap.size = MINIMAP_SIZE
@@ -156,7 +162,7 @@ func _update_route() -> void:
 	if index >= 0 and hero != null and bounds is Rect2:
 		StoryTile.record(index, (hero.global_position.x - bounds.position.x) / maxf(bounds.size.x, 1.0))
 	if _minimap != null:
-		_minimap.progress = StoryTile.overall_progress()
+		_minimap.progress = StoryTile.overall_progress(_minimap_story)
 
 
 func _shortcut(text: String, action: Callable) -> Button:

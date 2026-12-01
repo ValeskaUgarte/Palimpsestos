@@ -1,0 +1,426 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://assets/escenas/cuento2/bosque01.png" id="2_bg1"]
+[ext_resource type="Texture2D" path="res://assets/escenas/cuento2/bosque02_casa_dulces.png" id="2_bg2"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="3_elliot"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="4_jhon"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="5_thomas"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="6_stephy"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Mara.tscn" id="7_mara"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Hansel.tscn" id="10_hansel"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Gretel.tscn" id="11_gretel"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Vieja.tscn" id="11_vieja"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Cuervo.tscn" id="21_cuervo"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/MonstruoBosque.tscn" id="22_monstruo"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="12_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
+[ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="14_exit"]
+[ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="15_story"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="16_presentation"]
+[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="17_path"]
+[ext_resource type="Resource" path="res://resources/audio/hyg_forest.tres" id="18_ambience"]
+[ext_resource type="Script" path="res://scripts/systems/scripted_sequence.gd" id="19_sequence"]
+[ext_resource type="Script" path="res://scripts/systems/sequence_step.gd" id="20_step"]
+[ext_resource type="Script" path="res://scripts/systems/combination_lock.gd" id="23_lock"]
+[ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/dulce_harina.png" id="s_harina"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/dulce_pastel.png" id="s_pastel"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/dulce_cerezas.png" id="s_cerezas"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/dulce_carne.png" id="s_carne"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/dulce_frasco.png" id="s_frasco"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/dulce_huesos.png" id="s_huesos"]
+
+[sub_resource type="RectangleShape2D" id="WallH"]
+size = Vector2(10000, 40)
+
+[sub_resource type="RectangleShape2D" id="WallV"]
+size = Vector2(40, 1100)
+
+[sub_resource type="RectangleShape2D" id="ExitShape"]
+size = Vector2(60, 1000)
+
+[sub_resource type="RectangleShape2D" id="TrigShape"]
+size = Vector2(140, 400)
+
+[sub_resource type="CircleShape2D" id="LockShape"]
+radius = 170.0
+
+[sub_resource type="Resource" id="C01"]
+script = ExtResource("20_step")
+action = 8
+target = NodePath("../Hansel")
+seconds = 2.0
+zoom = 1.2
+
+[sub_resource type="Resource" id="C02"]
+script = ExtResource("20_step")
+action = 0
+lines = Array[String](["Hansel y Gretel arrancan trozos de la cerca y se los llevan a la boca. Las tejas son de pan dulce; las ventanas, de azúcar.", "Desde dentro de la casa llega una voz suave:", "Vieja-Rueda, rueda, ratoncito... ¿quién roe mi casita?", "Hansel-El viento, el viento, el niño del cielo.", "Gretel-Hansel, no contestes."])
+
+[sub_resource type="Resource" id="C03"]
+script = ExtResource("20_step")
+action = 7
+actor = NodePath("../Vieja")
+seconds = 1.0
+
+[sub_resource type="Resource" id="C04"]
+script = ExtResource("20_step")
+action = 0
+lines = Array[String](["La puerta se abre. Una vieja apoyada en un bastón, con una linterna encendida en pleno día.", "Vieja-Pobrecitos, qué flacos están. Pasen, pasen. Adentro hay leche, panqueques con azúcar, manzanas y nueces.", "Vieja-Y camas limpias. Nadie les va a hacer daño aquí.", "Gretel-Tiene la voz de mamá...", "Hansel-Mamá no tiene panqueques."])
+
+[sub_resource type="Resource" id="C05"]
+script = ExtResource("20_step")
+action = 1
+actor = NodePath("../Hansel")
+x = 9300.0
+speed = 80.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="C06"]
+script = ExtResource("20_step")
+action = 1
+actor = NodePath("../Gretel")
+x = 9290.0
+speed = 80.0
+
+[sub_resource type="Resource" id="C07"]
+script = ExtResource("20_step")
+action = 6
+actor = NodePath("../Hansel")
+seconds = 0.6
+
+[sub_resource type="Resource" id="C08"]
+script = ExtResource("20_step")
+action = 6
+actor = NodePath("../Gretel")
+seconds = 0.6
+
+[sub_resource type="Resource" id="C09"]
+script = ExtResource("20_step")
+action = 6
+actor = NodePath("../Vieja")
+seconds = 0.8
+
+[sub_resource type="Resource" id="C10"]
+script = ExtResource("20_step")
+action = 0
+lines = Array[String](["La puerta se cierra. Desde fuera se oye correr un cerrojo... y después otro, y otro más.", "Elliot-¡Esperen!", "Thomas-Tarde. En este cuento siempre llegamos tarde.", "Mara-Mira la puerta. Los cerrojos no son de hierro: son de azúcar. Y tienen dibujos."])
+
+[sub_resource type="Resource" id="C11"]
+script = ExtResource("20_step")
+action = 9
+seconds = 1.2
+
+[sub_resource type="Resource" id="C12"]
+script = ExtResource("20_step")
+action = 13
+lines = Array[String](["La puerta de dulces está cerrada. Examínala (E)."])
+
+[node name="Cuento2_Escena2" type="Node2D"]
+script = ExtResource("1_level")
+camera_bounds = Rect2(0, -400, 9774, 806)
+ambience_profile = ExtResource("18_ambience")
+fog_zones = PackedVector2Array(0, 4887, 5800, 8400)
+fog_zone_densities = PackedFloat32Array(0.55, 0.4)
+rain_zones = PackedVector2Array(2600, 4600)
+rain_density = 0.35
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -420.0
+offset_right = 10000.0
+offset_bottom = 440.0
+color = Color(0.1, 0.08, 0.06, 1)
+
+[node name="Bosque01" type="Sprite2D" parent="Ground"]
+position = Vector2(200, 20)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("2_bg1")
+centered = false
+
+[node name="Bosque02" type="Sprite2D" parent="Ground"]
+position = Vector2(5087, 20)
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("2_bg2")
+centered = false
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, -400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop"]
+position = Vector2(4887, 0)
+shape = SubResource("WallH")
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 410)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom"]
+position = Vector2(4887, 0)
+shape = SubResource("WallH")
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls"]
+position = Vector2(-20, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft"]
+shape = SubResource("WallV")
+
+[node name="WallRight" type="StaticBody2D" parent="Walls"]
+position = Vector2(9500, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight"]
+shape = SubResource("WallV")
+
+[node name="WalkablePath" type="StaticBody2D" parent="."]
+collision_mask = 0
+script = ExtResource("17_path")
+upper_edge = PackedVector2Array(-250, 245, 10050, 245)
+lower_edge = PackedVector2Array(-250, 345, 10050, 345)
+
+[node name="PuertaCerrada" type="StaticBody2D" parent="."]
+position = Vector2(9380, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaCerrada"]
+shape = SubResource("WallV")
+
+[node name="Cuervo1" parent="." instance=ExtResource("21_cuervo")]
+position = Vector2(1350, 290)
+
+[node name="Cuervo2" parent="." instance=ExtResource("21_cuervo")]
+position = Vector2(2400, 280)
+
+[node name="Cuervo3" parent="." instance=ExtResource("21_cuervo")]
+position = Vector2(2560, 320)
+
+[node name="MonstruoBosque1" parent="." instance=ExtResource("22_monstruo")]
+position = Vector2(3950, 300)
+
+[node name="Cuervo4" parent="." instance=ExtResource("21_cuervo")]
+position = Vector2(5800, 290)
+
+[node name="Cuervo5" parent="." instance=ExtResource("21_cuervo")]
+position = Vector2(7450, 300)
+
+[node name="MonstruoBosque2" parent="." instance=ExtResource("22_monstruo")]
+position = Vector2(8050, 300)
+
+[node name="Cuervo6" parent="." instance=ExtResource("21_cuervo")]
+position = Vector2(8200, 280)
+
+[node name="Stephy" parent="." instance=ExtResource("6_stephy")]
+position = Vector2(6640, 300)
+dialogue_lines = Array[String](["Stephy-Esperaron aquí hasta que se apagó el fuego. Igual que Caperucita esperaba en el camino."])
+
+[node name="Motion" parent="Stephy" index="0"]
+wander_range = 0.0
+run_chance = 0.0
+
+[node name="Mara" parent="." instance=ExtResource("7_mara")]
+position = Vector2(7000, 270)
+dialogue_lines = Array[String](["Mara-En el cuento escrito, el padre les dice que volverá a buscarlos. Nunca dice cuándo."])
+
+[node name="Motion" parent="Mara" index="0"]
+idle_face_direction = -1.0
+
+[node name="Hansel" parent="." instance=ExtResource("10_hansel")]
+position = Vector2(9030, 262)
+
+[node name="Motion" parent="Hansel" index="0"]
+idle_face_direction = 1.0
+
+[node name="Gretel" parent="." instance=ExtResource("11_gretel")]
+position = Vector2(9130, 255)
+
+[node name="Motion" parent="Gretel" index="0"]
+idle_face_direction = 1.0
+
+[node name="Vieja" parent="." instance=ExtResource("11_vieja")]
+visible = false
+position = Vector2(9330, 250)
+
+[node name="Motion" parent="Vieja" index="0"]
+idle_face_direction = -1.0
+
+[node name="MonstruoBosque3" parent="." instance=ExtResource("22_monstruo")]
+position = Vector2(2050, 310)
+
+[node name="MonstruoBosque4" parent="." instance=ExtResource("22_monstruo")]
+position = Vector2(3100, 300)
+
+[node name="MonstruoBosque5" parent="." instance=ExtResource("22_monstruo")]
+position = Vector2(6050, 310)
+
+[node name="MonstruoBosque6" parent="." instance=ExtResource("22_monstruo")]
+position = Vector2(8400, 300)
+
+[node name="Pocion_b1" type="Area2D" parent="."]
+position = Vector2(1700, 330)
+script = ExtResource("pickup_gd")
+item_id = "pocion"
+key = "hyg_pocion_b1"
+
+[node name="Pan_b1" type="Area2D" parent="."]
+position = Vector2(2800, 330)
+script = ExtResource("pickup_gd")
+item_id = "pan"
+key = "hyg_pan_b1"
+
+[node name="Empanada_b1" type="Area2D" parent="."]
+position = Vector2(3450, 330)
+script = ExtResource("pickup_gd")
+item_id = "empanada"
+key = "hyg_empanada_b1"
+
+[node name="PocionVerde_b1" type="Area2D" parent="."]
+position = Vector2(4500, 330)
+script = ExtResource("pickup_gd")
+item_id = "pocion_verde"
+key = "hyg_pocionverde_b1"
+
+[node name="Pocion_b2" type="Area2D" parent="."]
+position = Vector2(5500, 330)
+script = ExtResource("pickup_gd")
+item_id = "pocion"
+key = "hyg_pocion_b2"
+
+[node name="Leche_b2" type="Area2D" parent="."]
+position = Vector2(6900, 330)
+script = ExtResource("pickup_gd")
+item_id = "leche"
+key = "hyg_leche_b2"
+
+[node name="Pastel_b2" type="Area2D" parent="."]
+position = Vector2(7800, 330)
+script = ExtResource("pickup_gd")
+item_id = "pastel_frutas"
+key = "hyg_pastel_b2"
+
+[node name="PocionAzul_b2" type="Area2D" parent="."]
+position = Vector2(8550, 330)
+script = ExtResource("pickup_gd")
+item_id = "pocion_azul"
+key = "hyg_pocionazul_b2"
+
+[node name="Elliot" parent="." instance=ExtResource("3_elliot")]
+position = Vector2(260, 300)
+
+[node name="Jhon" parent="." instance=ExtResource("4_jhon")]
+position = Vector2(110, 330)
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+
+[node name="Thomas" parent="." instance=ExtResource("5_thomas")]
+position = Vector2(170, 315)
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+
+[node name="HUD" parent="." instance=ExtResource("12_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("13_pause")]
+
+[node name="ChapterPresentation" parent="." instance=ExtResource("16_presentation")]
+chapter_title = "El bosque sin migas"
+chapter_subtitle = "Los pájaros también tienen hambre."
+
+[node name="E2_Entrada" type="Area2D" parent="."]
+position = Vector2(520, 230)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_story")
+conversation_lines = Array[String](["El bosque se cierra detrás de ellos como una puerta.", "Elliot-Las migas... deberían estar aquí.", "En el camino no queda ni una. Solo plumas negras y marcas de picos en la tierra."])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E2_Entrada"]
+shape = SubResource("TrigShape")
+
+[node name="E2_Cuervos" type="Area2D" parent="."]
+position = Vector2(1100, 230)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_story")
+conversation_lines = Array[String](["Un cuervo levanta la cabeza. Tiene una miga en el pico.", "Jhon-Ahí están los que se comieron el camino de vuelta.", "Thomas-Y por cómo nos miran, todavía tienen hambre."])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E2_Cuervos"]
+shape = SubResource("TrigShape")
+
+[node name="E2_Raices" type="Area2D" parent="."]
+position = Vector2(3600, 230)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_story")
+conversation_lines = Array[String](["Las raíces del camino se mueven. Algo se levanta de entre ellas, con ramas por brazos.", "Mara-En algunas versiones el bosque mismo cuida la casa. Nadie que entra sale por donde vino."])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E2_Raices"]
+shape = SubResource("TrigShape")
+
+[node name="E2_Fogata" type="Area2D" parent="."]
+position = Vector2(6500, 230)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_story")
+conversation_lines = Array[String](["Una fogata casi apagada y un trozo de pan duro junto a las brasas.", "Aquí los dejó su padre. Les dijo que volvería a buscarlos cuando terminara de cortar leña.", "Stephy-Y ellos esperaron.", "Mara-Hasta que se apagó el fuego. Y entonces olieron el azúcar."])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E2_Fogata"]
+shape = SubResource("TrigShape")
+
+[node name="E2_Cerca" type="Area2D" parent="."]
+position = Vector2(8500, 230)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_story")
+conversation_lines = Array[String](["La cerca es de bizcocho y los postes, de caramelo. Huele a canela... y por debajo, a algo que se pudre.", "Elliot-Una casa hecha de comida, en medio de un bosque donde todos se mueren de hambre.", "Mara-No es una casa. Es un anzuelo."])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E2_Cerca"]
+shape = SubResource("TrigShape")
+
+[node name="LlegadaCasa" type="Node" parent="."]
+script = ExtResource("19_sequence")
+steps = Array[ExtResource("20_step")]([SubResource("C01"), SubResource("C02"), SubResource("C03"), SubResource("C04"), SubResource("C05"), SubResource("C06"), SubResource("C07"), SubResource("C08"), SubResource("C09"), SubResource("C10"), SubResource("C11"), SubResource("C12")])
+start_on_ready = false
+start_at_x = 8650.0
+done_flag = "hyg_casa_dulces"
+
+[node name="PuertaDulces" type="Area2D" parent="."]
+position = Vector2(9300, 300)
+script = ExtResource("23_lock")
+solved_flag = "hyg_puerta_dulces"
+title = "La puerta de dulces"
+instructions = "Cuatro cerrojos de azúcar, cada uno con una ruleta de dulces. Sobre la puerta, escrito con glaseado:
+
+«Primero lo blanco que en casa faltó,
+después lo dulce que a la puerta llamó,
+luego lo rojo que el cesto guardó,
+y al fin lo que come quien nunca ayunó.»"
+symbol_textures = Array[Texture2D]([ExtResource("s_harina"), ExtResource("s_pastel"), ExtResource("s_cerezas"), ExtResource("s_carne"), ExtResource("s_frasco"), ExtResource("s_huesos")])
+symbol_names = Array[String](["Harina", "Pastel", "Cerezas", "Carne", "Frasco rojo", "Huesos"])
+solution = PackedInt32Array(0, 1, 2, 3)
+fail_text = "Un cerrojo cruje, pero no cede. Vuelve a leer el glaseado."
+success_lines = Array[String](["Los cerrojos de azúcar se quiebran uno por uno. La puerta se abre hacia dentro, sin un solo crujido.", "Mara-Harina, pastel, fruta... y carne. La receta de la casa.", "Elliot-No me gusta cómo termina esa receta."])
+near_hint = "E · examinar la puerta de dulces"
+exit_path = NodePath("../ChapterExit")
+blocker_path = NodePath("../PuertaCerrada")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaDulces"]
+position = Vector2(-60, -60)
+shape = SubResource("LockShape")
+
+[node name="ChapterExit" type="Area2D" parent="."]
+position = Vector2(9440, 20)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("14_exit")
+next_scene_path = "res://scenes/levels/cuento2_escena3.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit"]
+shape = SubResource("ExitShape")
+
+[editable path="Stephy"]
+[editable path="Mara"]
+[editable path="Hansel"]
+[editable path="Gretel"]
+[editable path="Vieja"]

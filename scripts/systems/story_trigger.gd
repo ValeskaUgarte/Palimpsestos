@@ -48,6 +48,11 @@ extends Area2D
 @export var focus_speakers: Array[String] = []
 @export var focus_first_lines: int = 0
 @export var lock_player: bool = false
+## Con lock_player: el grupo se da vuelta para mirar a este nodo mientras dura la conversación (ej. Caperucita).
+@export var face_node: NodePath
+## Sonido que suena al empezar esta conversación (ej. un aullido). Vacío = ninguno.
+@export var sound: AudioStream
+@export_range(-40.0, 6.0, 0.5) var sound_volume_db: float = -4.0
 
 var _triggered: bool = false
 var _pending: bool = false  # Elliot entró a la zona pero el cuadro de diálogo estaba ocupado
@@ -98,8 +103,11 @@ func _physics_process(_delta: float) -> void:
 		else:
 			return
 	if not _player_inside():
-		_pending = false
-		return
+		# Las conversaciones que detienen al grupo (lock_player / encuentros) no se pierden si el jugador pasó de largo
+		# mientras otro diálogo estaba en pantalla: se muestran apenas ese diálogo se cierra.
+		if not (lock_player or String(encounter_enemy) != ""):
+			_pending = false
+			return
 	if not DialogueManager.can_start_dialogue():
 		return  # hay otro diálogo abierto: se reintenta en el siguiente cuadro
 	_pending = false
@@ -143,6 +151,14 @@ func _geometric_inside() -> bool:
 	return false
 
 func _show() -> void:
+	if sound != null:
+		var voice := AudioStreamPlayer.new()
+		voice.stream = sound
+		voice.volume_db = sound_volume_db
+		voice.bus = "Ambient"
+		add_child(voice)
+		voice.finished.connect(voice.queue_free)
+		voice.play()
 	if poster != null:
 		Mochila.show_poster_texture(poster)
 	var encounter := String(encounter_enemy) != ""
@@ -156,6 +172,22 @@ func _show() -> void:
 				if "input_locked" in actor:
 					actor.input_locked = true
 					_locked.append(actor)
+			# Encuentro: el personaje que juegas queda de frente al enemigo mientras hablan (el enemigo dormido
+			# ya mira al grupo por su cuenta, ver enemy_ai.gd; los aliados lo miran en su IA).
+			var foe := get_node_or_null(encounter_enemy) as Node2D
+			if foe == null:
+				foe = get_node_or_null(face_node) as Node2D
+			if foe != null:
+				var foe_x: float = foe.ground_position().x if foe.has_method("ground_position") else foe.global_position.x
+				for actor in _locked:
+					if not ("facing" in actor) or not actor.has_method("ground_position"):
+						continue
+					var to_foe: float = foe_x - actor.ground_position().x
+					if absf(to_foe) > 2.0:
+						actor.facing = Vector2.LEFT if to_foe < 0.0 else Vector2.RIGHT
+						var sprite := actor.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+						if sprite != null:
+							sprite.flip_h = to_foe < 0.0
 	if conversation_lines.size() > 0:
 		var entries: Array = []
 		var last_portrait: Texture2D = null
@@ -215,7 +247,10 @@ func _update_focus() -> void:
 	if _focus_cam == null:
 		if not wanted:
 			return
-		var current := get_viewport().get_camera_2d()
+		# Se copia la cámara DEL JUEGO (zoom y límites del tramo), no la que esté activa por casualidad.
+		var current := _game_camera()
+		if current == null:
+			current = get_viewport().get_camera_2d()
 		_focus_cam = Camera2D.new()
 		_focus_cam.name = "EncounterCamera"
 		if current != null:
@@ -248,8 +283,28 @@ func _release_focus() -> void:
 		return
 	var cam := _focus_cam
 	_focus_cam = null
-	var player := get_tree().get_first_node_in_group("player") as Node2D
-	var own := player.get_node_or_null("Camera2D") as Camera2D if player != null else null
+	# Antes se buscaba el hijo "Camera2D" del jugador: tras cambiar de personaje (party.gd) ese nodo era la Camera2D
+	# suelta de Jhon/Thomas (zoom 1, sin límites, centrada en los pies) o no existía. Resultado: media pantalla gris bajo
+	# el fondo de la cueva hasta el siguiente tramo. Ahora vuelve siempre la cámara del juego, con su encuadre al día.
+	var own := _game_camera()
 	if own != null:
 		own.make_current()
+		own.reset_smoothing()
+		own.force_update_scroll()
 	cam.queue_free()
+
+
+# Cámara del juego (cinematic_camera.gd): la que sigue al personaje activo con los límites del tramo. Tras un cambio
+# de personaje cuelga de otro cuerpo, así que se pide primero al equipo (Party) y no por nombre de nodo.
+func _game_camera() -> Camera2D:
+	var party := get_tree().get_first_node_in_group("party")
+	if party != null:
+		var party_cam = party.get("_camera")
+		if is_instance_valid(party_cam) and party_cam is Camera2D and (party_cam as Camera2D).is_inside_tree():
+			return party_cam as Camera2D
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player != null:
+		for child in player.get_children():
+			if child is Camera2D and child.has_method("configure_bounds"):
+				return child as Camera2D
+	return null

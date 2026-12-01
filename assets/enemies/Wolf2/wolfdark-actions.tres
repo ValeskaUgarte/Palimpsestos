@@ -1,8 +1,8 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://oroio6gjmy0y"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_j16py"]
 [ext_resource type="Texture2D" path="res://assets/enemies/Wolf2/WolfDark-hurt.png" id="HURT_SHEET"]
-[ext_resource type="Texture2D" uid="uid://dor0lgivycxic" path="res://assets/enemies/Wolf2/Wolf2-movement.png" id="S1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Wolf2/Wolf2-movement.png" id="S1"]
 
 [sub_resource type="AtlasTexture" id="F14"]
 atlas = ExtResource("S1")
@@ -401,4 +401,18 @@ animations = [{
 "speed": 12.0
 }]
 script = ExtResource("3_j16py")
+sprite_scale = 2.9167
+animation_scale = {
+"attack": 0.554,
+"death": 0.554,
+"hurt": 0.503,
+"idle": 0.5760000000000001
+}
+animation_feet = {
+"attack": Vector2(103, 130),
+"death": Vector2(110, 130),
+"hurt": Vector2(126, 198),
+"idle": Vector2(70, 135),
+"walk": Vector2(83, 135)
+}
 character_height = 210.0

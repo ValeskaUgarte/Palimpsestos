@@ -48,6 +48,17 @@ const ITEMS := {
 		"efecto": {"miedo": 40, "heal": 100}, "desc": "Leche tibia. Calma el miedo (40) y recupera 100 de vida."},
 	"pastel_frutas": {"name": "Pastel de frutas", "kind": "comida", "icon": "res://assets/ui/items/pastel.png",
 		"efecto": {"combo_temp": 90, "cansancio": 15}, "desc": "Dulce y pesado. Durante 90 segundos los remates del combo pegan el doble de fuerte."},
+	# DULCES DE LA CASA DE LA VIEJA (cuento II): se comen en el lugar o se guardan en la mochila.
+	"pastel_cerezas": {"name": "Pastel de cerezas", "kind": "comida", "icon": "res://assets/props/hyg/cocina/pastel.png",
+		"efecto": {"heal": 150, "cansancio": 20}, "desc": "Bizcocho con glaseado y cerezas. Recupera 150 de vida y quita 20 de cansancio."},
+	"tarta_horno": {"name": "Tarta de horno", "kind": "comida", "icon": "res://assets/props/hyg/cocina/tarta.png",
+		"efecto": {"heal": 100, "miedo": 25}, "desc": "Tarta tibia de masa crujiente. Recupera 100 de vida y calma 25 de miedo."},
+	"bocaditos": {"name": "Bocaditos de azúcar", "kind": "comida", "icon": "res://assets/props/hyg/cocina/cupcakes.png",
+		"efecto": {"cansancio": 35, "miedo": 15}, "desc": "Pequeños y empalagosos. Quitan 35 de cansancio y 15 de miedo."},
+	"bollos": {"name": "Torre de bollos", "kind": "comida", "icon": "res://assets/props/hyg/cocina/torre_bollos.png",
+		"efecto": {"heal": 220, "cansancio": 10}, "desc": "Bollos rellenos apilados en torre. Recuperan 220 de vida."},
+	"cerezas": {"name": "Cesta de cerezas", "kind": "comida", "icon": "res://assets/props/hyg/cocina/cerezas.png",
+		"efecto": {"miedo": 40, "heal": 60}, "desc": "Cerezas oscuras y frías. Calman 40 de miedo y recuperan 60 de vida."},
 	# SELLOS (las cuatro fichas): mejoras permanentes.
 	"sello_verde": {"name": "Sello de habilidad", "kind": "sello", "icon": "res://assets/ui/items/sello_verde.png",
 		"efecto": {"habilidad": 1}, "desc": "Sube la habilidad de Elliot: +10% de daño en todos sus golpes (máximo 5 sellos)."},

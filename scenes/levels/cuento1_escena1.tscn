@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://gmqvkyt0tabi"]
 
 [ext_resource type="Script" uid="uid://uh8pe5vq1oc" path="res://scripts/systems/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/systems/wake_up_intro.gd" id="wake_intro"]
 [ext_resource type="PackedScene" uid="uid://3p36cjprpd2q" path="res://scenes/characters/player/Elliot.tscn" id="2_elliot"]
 [ext_resource type="PackedScene" uid="uid://bxsw6g3gikck0" path="res://scenes/characters/enemies/RangerWood.tscn" id="3_ranger"]
 [ext_resource type="PackedScene" uid="uid://b5hulsa2v6cik" path="res://scenes/characters/enemies/Wolf2.tscn" id="4b_wolf2"]
@@ -86,6 +87,11 @@ script/source = "extends CanvasLayer
 ## Posición (x) del cruce de caminos donde arranca la parte C.
 @export var cruce_x: float = 8000.0
 @export var panel_width: float = 500.0
+## false = la narración lateral no aparece nunca (se apaga desde el Inspector, sin tocar código).
+@export var narration_enabled: bool = true
+## true = mientras se presenta un objeto recogido (tarjeta de la Mochila, en este mismo costado) la narración se oculta al
+## instante y su reloj se detiene; sigue donde iba cuando la tarjeta desaparece. Así nunca se tapan.
+@export var hide_during_pickups: bool = true
 
 const PART_A: Array[String] = [
 	\"Durante siglos, distintas obras literarias fueron transformándose a medida que pasaban de una generación a otra, relatos que originalmente no fueron concebidos como simples cuentos infantiles terminaron convirtiéndose, con el paso del tiempo, en versiones mucho más inocentes de sí mismos.\",
@@ -146,10 +152,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if ScenePages.busy:
 		return
-	# Con un diálogo abierto el pergamino se esconde y el reloj se congela.
-	var talking: bool = DialogueManager.visible
-	_panel.visible = not talking
-	if talking:
+	if not narration_enabled:
+		_panel.visible = false
+		return
+	# Con un diálogo abierto, o mientras se presenta un objeto recogido, el texto se esconde y el reloj se congela.
+	var blocked: bool = DialogueManager.visible or (hide_during_pickups and Mochila.pickup_showing())
+	_panel.visible = not blocked
+	if blocked:
 		return
 	match _stage:
 		0:
@@ -267,7 +276,7 @@ size = Vector2(340, 520)
 [node name="Cuento1_Escena1" type="Node2D" unique_id=1488940594]
 script = ExtResource("1_level")
 camera_bounds = Rect2(-970, -560, 20426, 1120)
-camera_horizon_y = -35.0
+camera_horizon_y = -38.0
 fog_zones = PackedVector2Array(10500, 15500)
 fog_fade = 900.0
 fog_density = 0.8
@@ -276,6 +285,7 @@ rain_fade = 700.0
 
 [node name="NarracionHistoria" type="CanvasLayer" parent="." unique_id=72313448]
 script = SubResource("GDScript_p6o4y")
+narration_enabled = false
 
 [node name="Ground" type="ColorRect" parent="." unique_id=42172030]
 offset_left = -1065.0
@@ -302,10 +312,13 @@ scale = Vector2(3.3338501, 4.275314)
 texture = ExtResource("scene_a13")
 
 [node name="Aldeano_Nino" parent="." unique_id=1135289572 instance=ExtResource("amb_nino")]
-position = Vector2(100, 238)
-x_min = -400.0
-x_max = 400.0
+position = Vector2(420, 226)
+x_min = -200.0
+x_max = 220.0
 speed = 110.0
+run_chance = 0.7
+pause_min = 0.6
+pause_max = 1.8
 
 [node name="Sprite" parent="Aldeano_Nino" index="0"]
 position = Vector2(0.33846155, -109.323074)
@@ -366,9 +379,11 @@ clear_height = 10.0
 half_width = 10.0
 
 [node name="Perro" parent="." unique_id=2127423587 instance=ExtResource("amb_perro")]
-position = Vector2(-100, 312)
+position = Vector2(330, 232)
 x_min = -400.0
 x_max = 400.0
+follow_node = NodePath("../Aldeano_Nino")
+follow_gap = 90.0
 
 [node name="Sprite" parent="Perro" index="0"]
 position = Vector2(18.87584, -62.919464)
@@ -1026,6 +1041,10 @@ modulate = Color(0.95, 0.95, 1, 0.95)
 position = Vector2(11479, 236)
 dialogue_lines = Array[String]([])
 auto_start = false
+
+[node name="DespertarElliot" type="Node" parent="."]
+script = ExtResource("wake_intro")
+look_targets = Array[NodePath]([NodePath("../NPC_Vecina"), NodePath("../NPC_Mama"), NodePath("../Perro"), NodePath("../Aldeano_Nino")])
 
 [editable path="Aldeano_Nino"]
 [editable path="Perro"]

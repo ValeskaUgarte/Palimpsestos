@@ -21,6 +21,8 @@ var _warn: Node2D
 func _ready() -> void:
 	super._ready()
 	add_to_group("story_boss")
+	# El jefe espera en su sitio (no patrulla).
+	patrol_range=0.0
 	attack_range=melee_range
 	detection_radius=760
 	if detection_shape.shape is CircleShape2D:detection_shape.shape.radius=760

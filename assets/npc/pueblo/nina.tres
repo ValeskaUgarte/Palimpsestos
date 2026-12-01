@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://cyp672jt776yn"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
 [ext_resource type="Texture2D" path="res://assets/npc/pueblo/Niña01.png" id="1_idle"]
 [ext_resource type="Texture2D" path="res://assets/npc/pueblo/Niña01-run-trimmed.png" id="2_walk"]
@@ -172,4 +172,12 @@ animations = [{
 "speed": 10.0
 }]
 script = ExtResource("3_238c6")
+sprite_scale = 1.2994
+animation_scale = {
+"idle": 0.562
+}
+animation_feet = {
+"idle": Vector2(65, 325),
+"walk": Vector2(122, 207)
+}
 character_height = 217.0

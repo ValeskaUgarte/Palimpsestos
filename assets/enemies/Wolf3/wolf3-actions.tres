@@ -1,8 +1,8 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://diamhyakoh762"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_3fbho"]
-[ext_resource type="Texture2D" uid="uid://dsbuwrqg0al8s" path="res://assets/enemies/Wolf3/wolf3-hurt.png" id="HURT_SHEET"]
-[ext_resource type="Texture2D" uid="uid://tkxahly85w77" path="res://assets/enemies/Wolf3/wolf3_alineado_original_transparente.png" id="S1"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_3fbho"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Wolf3/wolf3-hurt.png" id="HURT_SHEET"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Wolf3/wolf3_alineado_original_transparente.png" id="S1"]
 
 [sub_resource type="AtlasTexture" id="F14"]
 atlas = ExtResource("S1")
@@ -423,4 +423,20 @@ animations = [{
 "speed": 11.0
 }]
 script = ExtResource("3_3fbho")
+sprite_scale = 2.5823
+animation_scale = {
+"attack": 1.0,
+"death": 1.0,
+"hurt": 0.56
+}
+animation_feet = {
+"attack": Vector2(62, 93),
+"death": Vector2(58, 109),
+"hurt": Vector2(125, 189),
+"idle": Vector2(67, 86),
+"walk": Vector2(67, 86)
+}
+frame_feet = {
+"death": [Vector2(58, 109), Vector2(68, 108), Vector2(53, 113), Vector2(75, 113), Vector2(65, 110), Vector2(51, 114)]
+}
 character_height = 204.0

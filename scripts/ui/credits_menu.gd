@@ -14,7 +14,6 @@ const LINES := [
 	["s", ""],
 	["h", "Equipo del proyecto"],
 	["n", "Valeska Ugarte"],
-	["n", "Antony Bracho"],
 	["s", ""],
 	["t", "Diseño, arte, guion y programación:\nel equipo del proyecto."],
 	["s", ""],
@@ -27,6 +26,10 @@ const LINES := [
 	["t", "Más allá del camino"],
 	["t", "Las historias olvidadas"],
 	["s", ""],
+	["h", "Cuento II"],
+	["t", "Hansel y Gretel"],
+	["t", "La casa del leñador · El bosque sin migas · La casa de dulces"],
+	["s", ""],
 	["h", "El inframundo"],
 	["t", "La versión borrada"],
 	["t", "Lo que el relato descartó y aún recuerda."],
@@ -36,6 +39,7 @@ const LINES := [
 	["t", "Caperucita · Stephy · Ethan"],
 	["t", "La Mamá y la Vecina · Ranger Wood"],
 	["t", "El Lobo, guardián de la historia"],
+	["t", "Hansel · Gretel · Mara · La Vieja de la casa de dulces"],
 	["s", ""],
 	["h", "Música y paisaje sonoro"],
 	["t", "Música, ambientes y efectos\ncreados para este proyecto."],
@@ -51,6 +55,8 @@ const LINES := [
 	["t", "La página puede volver a escribirse."],
 	["s", ""],
 	["h", "Gracias por jugar"],
+	["s", ""],
+	["x", "Demo: Antony Bracho"],
 	["s", ""],
 ]
 
@@ -75,7 +81,8 @@ func _ready() -> void:
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	_scroll.focus_mode = Control.FOCUS_ALL
+	# El texto no toma el foco: así el mando nunca saca el foco del botón "Volver" (antes A no hacía nada).
+	_scroll.focus_mode = Control.FOCUS_NONE
 	box.add_child(_scroll)
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -90,7 +97,10 @@ func _ready() -> void:
 	if not UIKit.skin_button(back, "btn_volver", 54):
 		UIKit.style_plain_button(back)
 	back.pressed.connect(_on_back_pressed)
-	back.grab_focus()
+	_back_button = back
+	back.call_deferred("grab_focus")
+
+var _back_button: Button
 
 func _make_line(kind: String, text: String) -> Control:
 	if kind == "s":
@@ -108,6 +118,10 @@ func _make_line(kind: String, text: String) -> Control:
 		"q":
 			font_size = 28
 			color = UIKit.INK_RED
+		"x":
+			# Nota muy pequeña al final.
+			font_size = 12
+			color = Color(UIKit.INK, 0.7)
 	var label := UIKit.ink_label(text, font_size, color)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -131,7 +145,17 @@ func _input(event: InputEvent) -> void:
 			var step: float = 60.0 if event.keycode in [KEY_UP, KEY_DOWN] else 240.0
 			var direction: float = -1.0 if event.keycode in [KEY_UP, KEY_PAGEUP] else 1.0
 			_scroll.scroll_vertical = maxi(0, _scroll.scroll_vertical + int(step * direction))
+	# Mando: el stick / la cruceta arriba-abajo mueven el texto (no el foco).
+	if not event is InputEventKey and (event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down")):
+		_idle = IDLE_BEFORE_RESUME
+		_scroll.scroll_vertical = maxi(0, _scroll.scroll_vertical + (-60 if event.is_action_pressed("ui_up") else 60))
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+		_on_back_pressed()
+	elif (event.is_action_pressed("ui_accept") or event.is_action_pressed("interact")) and not event is InputEventMouseButton:
+		# A / Interactuar: pulsa "Volver" aunque el foco se haya perdido.
+		get_viewport().set_input_as_handled()
 		_on_back_pressed()
 
 func _on_back_pressed() -> void:

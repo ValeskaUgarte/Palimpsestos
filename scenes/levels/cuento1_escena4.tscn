@@ -119,6 +119,7 @@ collision_mask = 2
 script = ExtResource("13_story")
 conversation_lines = Array[String](["La verdad les cae encima de golpe: lo que quedaba en la mesa era la abuela. El lobo la cocinó, la sirvió con cuidado, y la niña comió sin saber a quién.", "Stephy-No fue culpa tuya. Él te puso la mesa.", "Caperucita-Él sigue aquí... Habla cuando yo hablo. Tiene hambre cuando yo tengo hambre.", "Por un instante, la voz de la joven no es la suya: es más grave, y huele a tierra mojada.", "Elliot-Pero lo vencimos. Lo vimos caer.", "Thomas-Cayó una página. El lobo no.", "Jhon-En el cuento de verdad no hay cazador. Nadie le abre la panza al lobo. Nadie sale vivo.", "Esta historia nunca tuvo un final feliz. Y a quien nunca fue derrotado en el cuento no se le puede matar a golpes.", "Elliot-Entonces habrá que escribirle uno."])
 lock_player = true
+face_node = NodePath("../Caperucita")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="S4_Cierre"]
 shape = SubResource("CierreShape4")
@@ -128,6 +129,8 @@ position = Vector2(2400, 20)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("12_exit")
+next_scene_path = "res://scenes/cinematics/final.tscn"
+required_trigger = NodePath("../S4_Cierre")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit" unique_id=560191041]
 shape = SubResource("ExitShape4")

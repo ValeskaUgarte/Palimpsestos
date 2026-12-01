@@ -49,6 +49,21 @@ func _on_enemy_died() -> void:
 		await _say(lines)
 	if potion_texture != null and is_inside_tree():
 		await _potion(drop)
+	if finish_flag != "" and GameSession.enabled:
+		GameSession.set_flag(finish_flag)
+	# Fin del cuento: tras el diálogo se pasa a la escena indicada (p. ej. el fin de capítulo).
+	if next_scene_path != "" and is_inside_tree():
+		await get_tree().create_timer(0.6).timeout
+		if is_inside_tree():
+			GameSession.capture_party_health(get_tree().current_scene)
+			GameSession.current_part = -1
+			ScenePages.travel(next_scene_path)
+
+
+## Bandera que se marca al terminar el diálogo (vacío = ninguna).
+@export var finish_flag: String = ""
+## Escena a la que se pasa al terminar el diálogo (vacío = ninguna). Ej. res://scenes/levels/chapter_end.tscn.
+@export_file("*.tscn") var next_scene_path: String = ""
 
 
 # Muestra una conversación y espera a que termine (si hay otra abierta, espera su turno).

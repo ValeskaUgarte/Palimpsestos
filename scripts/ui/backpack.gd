@@ -118,6 +118,12 @@ func show_found(id: String, first_time: bool = true, total: int = 1) -> void:
 		get_tree().create_timer(2.2, true).timeout.connect(_hide_repeat)
 
 
+## true mientras se presenta un objeto recogido (la tarjeta o el aviso "+1"), incluido su desvanecido.
+## La narración lateral de la historia ocupa el mismo costado: la consulta para esconderse y no taparla.
+func pickup_showing() -> bool:
+	return (_toast != null and _toast.visible) or (_repeat != null and _repeat.visible)
+
+
 func _hide_toast() -> void:
 	if _toast == null or not _toast.visible:
 		return

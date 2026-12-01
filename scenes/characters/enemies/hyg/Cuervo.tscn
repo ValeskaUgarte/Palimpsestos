@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/enemy_ai.gd" id="1_ai"]
+[ext_resource type="Script" path="res://scenes/characters/player/hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Script" path="res://scripts/systems/health_component.gd" id="3_health"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/Cuervo/cuervo-actions.tres" id="4_frames"]
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(64, 24)
+
+[sub_resource type="RectangleShape2D" id="HurtShape"]
+size = Vector2(110, 220)
+
+[sub_resource type="RectangleShape2D" id="HitShape"]
+size = Vector2(130, 120)
+
+[sub_resource type="CircleShape2D" id="DetectShape"]
+radius = 420.0
+
+[node name="Cuervo" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_ai")
+faces_right_by_default = true
+patrol_range = 170.0
+patrol_pause = 1.2
+speed = 150.0
+attack_damage = 6
+attack_range = 95.0
+detection_radius = 380.0
+attack_cooldown = 0.8
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("4_frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("BodyShape")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("2_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -110)
+shape = SubResource("HurtShape")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(60, -80)
+shape = SubResource("HitShape")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 18
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("DetectShape")

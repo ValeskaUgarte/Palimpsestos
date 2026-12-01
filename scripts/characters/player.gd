@@ -25,6 +25,18 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 @export var follow_target_path: NodePath      # normalmente el nodo "Elliot" del nivel
 @export var companion_follow_offset: Vector2 = Vector2(-160, 30)
 @export var companion_attack_range: float = 70.0
+## --- Puesto de pelea del aliado (para que no se meta encima del enemigo y se vea la pelea) ---
+## Distancia mínima (px) entre el aliado y el enemigo al pelear. Con enemigos grandes (size_multiplier, el Lobo)
+## crece sola según el ancho de su cuerpo, sin pasar del alcance del golpe.
+@export var companion_min_engage_distance: float = 120.0
+## Espacio (px) que deja entre el borde del cuerpo del enemigo y él al pelear.
+@export var companion_engage_gap: float = 70.0
+## Desplazamiento vertical (px) de su puesto respecto a la línea del enemigo: un aliado un poco delante y el otro un poco
+## detrás, para que no se tapen entre ellos.
+@export var companion_engage_y_offset: float = 22.0
+## true = el primer aliado pelea del lado CONTRARIO al de Elliot (lo rodean) y el segundo del lado de Elliot.
+## false = cada uno pelea del lado en que ya está.
+@export var companion_flank: bool = true
 ## Hasta qué distancia (en px) el compañero "ve" a un enemigo. Más lejos que esto no avanza solo.
 @export var companion_detect_range: float = 520.0
 ## Si el personaje que juegas se aleja más que esto, el compañero se acerca aunque estés quieto.
@@ -68,6 +80,10 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 var input_locked: bool = false
 var is_blocking: bool = false
 var _run_latched: bool = false
+const LOCOMOTION_CLIPS: Array[StringName] = [&"walk", &"run"]
+## Compañero: true mientras se apura para alcanzar al personaje que juegas (se apaga recién al acercarse bien,
+## así no alterna caminar/correr cuadro a cuadro justo en el límite de distancia).
+var _companion_catching_up: bool = false
 var _knockdown_phase: int = 0  # 0 de pie · 1 cayendo · 2 en el suelo · 3 levantándose
 var _knockdown_timer: float = 0.0
 var _knockdown_frame: int = 0
@@ -88,15 +104,18 @@ var _ai_target_id: int = 0                   # enemigo que está atacando ahora
 var _ai_target_hp: int = -1                  # su vida en el último golpe (para saber si el golpe sirvió)
 var _ai_idle_swings: int = 0                 # golpes seguidos que no le quitaron vida
 var _ai_ignore: Dictionary = {}              # enemigos que ignora un rato (id -> ms): no los alcanza
+var _ai_watch: Node2D = null                 # enemigo dormido cercano (esperando su diálogo): se le mira, no se le ataca
+var _engage_target_id: int = 0               # enemigo para el que se eligió el lado de pelea
+var _engage_side: float = 0.0                # lado del enemigo donde pelea (-1 izquierda, 1 derecha)
+var _engage_wait: float = 0.0                # segundos intentando llegar a su lado sin conseguirlo (si se traba, cambia de lado)
 var _hurt_presentation_time: float = 0.0
 var _damage_flash_id: int = 0
 var jump_height: float = 0.0
 var _render_pass: bool = false   # true solo dentro de _process: ahí la altura del salto se suaviza entre ticks de física
-## Alto (en pantalla) de la figura de pie. Se usa para ajustar solo los frames sin medidas guardadas.
+## Alto (en pantalla) de la figura de pie, solo para SpriteFrames sin character_height.
+## El tamaño y los pies se editan en el recurso de animaciones (CharacterFrames: sprite_scale, animation_scale y
+## animation_feet), no aquí ni en el código: el juego aplica esos números tal cual, iguales en todos los cuadros.
 @export var standing_height: float = 310.0
-## Escala fija de CADA animación (todas miden lo mismo en pantalla). Se edita en el Inspector.
-## Si una animación no está aquí, usa la de "idle".
-@export var clip_scale: Dictionary = {}
 ## Animaciones en las que los pies se apoyan como en su primer cuadro (en vez de medirlos en cada cuadro).
 ## Útil cuando una hoja tiene cuadros mal medidos y el personaje parece hundirse o flotar (ej. la patada de Jhon).
 @export var fixed_feet_clips: Array[StringName] = []
@@ -164,8 +183,40 @@ func _ready() -> void:
 		_play_ground_animation("idle")
 
 
+## Animación de escena (despertar, mirar alrededor...): mientras dura, el personaje no se mueve y nada la cambia.
+var _cutscene_clip: StringName = &""
+
+
+## Reproduce una animación de escena desde su primer cuadro (tamaño y pies del Inspector, como todas). false si no existe.
+func play_cutscene_animation(clip: StringName) -> bool:
+	if anim == null or not SpriteFit.has_clip(anim.sprite_frames, clip):
+		return false
+	_cutscene_clip = clip
+	_locomotion = Vector2.ZERO
+	velocity = Vector2.ZERO
+	anim.speed_scale = 1.0
+	anim.play(clip)
+	anim.set_frame_and_progress(0, 0.0)
+	_fit_pose()
+	return true
+
+
+## Termina la animación de escena y vuelve al reposo.
+func end_cutscene_animation() -> void:
+	_cutscene_clip = &""
+	_play_ground_animation("idle")
+
+
+func is_in_cutscene_animation() -> bool:
+	return _cutscene_clip != &""
+
+
 func _physics_process(delta: float) -> void:
 	if _dead:return
+	if _cutscene_clip != &"":
+		velocity = Vector2.ZERO
+		_locomotion = Vector2.ZERO
+		return
 	_damage_recoil = move_toward(_damage_recoil, 0.0, delta * 0.8)
 	anim.rotation = _damage_recoil
 	if _await_action_release and not (Input.is_action_pressed("jump") or Input.is_action_pressed("attack") or Input.is_action_pressed("kick")):
@@ -341,15 +392,31 @@ func _play_ground_animation(animation: StringName) -> void:
 	else:
 		anim.scale = _visual_ground_scale
 		anim.position = _visual_ground_position
-	anim.speed_scale = clampf(velocity.length() / maxf(speed,1.0),0.55,1.15) if animation == &"walk" else 1.0
-	if requested == &"run":
-		# Correr sin hoja propia: la caminata se reproduce más rápido para que se note el cambio de ritmo.
-		anim.speed_scale = 1.7 if animation == &"walk" else clampf(velocity.length() / maxf(speed * run_speed_multiplier, 1.0), 0.8, 1.25)
+	# Velocidad de la animación: la que pusiste en el panel SpriteFrames (FPS), sin cambios por código.
+	anim.speed_scale = 1.0
+	if requested == &"run" and animation == &"walk":
+		# Solo si el personaje NO tiene hoja de correr: la caminata se reproduce más rápido para que se note.
+		anim.speed_scale = 1.7
 	if animation == &"hurt" and _hurt_presentation_time > 0.0:
 		# La reacción al golpe se acelera para caber en el tiempo de aturdimiento (se lee como impacto seco).
 		var natural: float = float(anim.sprite_frames.get_frame_count(animation)) / maxf(anim.sprite_frames.get_animation_speed(animation), 0.01)
 		anim.speed_scale = clampf(natural / _hurt_presentation_time, 1.0, 4.0)
+	# Al pasar de caminar a correr (o al revés) se conserva el punto del paso en que iba: si se reinicia en el
+	# cuadro 0 en cada cambio, el personaje (sobre todo el compañero que se apura) se ve cortado y a saltos.
+	var step_phase: float = -1.0
+	if anim.animation != animation and anim.animation in LOCOMOTION_CLIPS and animation in LOCOMOTION_CLIPS:
+		var previous_count: int = anim.sprite_frames.get_frame_count(anim.animation)
+		if previous_count > 0:
+			step_phase = (float(anim.frame) + anim.frame_progress) / float(previous_count)
 	anim.play(animation)
+	if step_phase >= 0.0:
+		var count: int = anim.sprite_frames.get_frame_count(animation)
+		if count > 0:
+			anim.frame = int(step_phase * count) % count
+	# Caminar y correr nunca quedan detenidos en un cuadro (p. ej. tras un salto o una caída, que pausan el sprite).
+	# Que la animación se repita o no se decide en el panel SpriteFrames (botón de bucle), no aquí.
+	if animation in LOCOMOTION_CLIPS and not anim.is_playing():
+		anim.play(animation)
 	_apply_companion_pose()
 	_fit_pose()
 
@@ -408,48 +475,26 @@ func _fit_pose() -> void:
 		var hside: float = -1.0 if anim.flip_h else 1.0
 		var hscale: float = float(hf["scale"])
 		var shift: Vector2 = hf["shift"]
+		var baseline: float = float(hf["baseline"])
 		anim.scale = Vector2.ONE * hscale
 		anim.position.x = _visual_ground_position.x + (float(hf["offset_x"]) * hscale + shift.x) * hside
-		anim.position.y = _foot_line() - float(hf["baseline"]) * hscale + shift.y - _visual_jump_height()
+		anim.position.y = _foot_line() - baseline * hscale + shift.y - _visual_jump_height()
 		return
-	var fit_scale: float = 1.0
-	var fit_baseline: float = 0.0
-	var fit_offset_x: float = 0.0
-	if texture.has_meta("fit_scale"):
-		fit_scale = float(texture.get_meta("fit_scale"))
-		fit_baseline = float(texture.get_meta("fit_baseline", 0.0))
-		fit_offset_x = float(texture.get_meta("fit_offset_x", 0.0))
-	else:
-		# Frame sin medidas guardadas (agregado a mano): se mide solo. La figura del primer frame de la
-		# animación queda con la altura 'standing_height' y los pies apoyan en el suelo.
-		var measured: Dictionary = SpriteFit.metrics(texture)
-		var first: Dictionary = SpriteFit.metrics(anim.sprite_frames.get_frame_texture(anim.animation, 0))
-		if measured.is_empty() or first.is_empty() or int(first["bottom"]) - int(first["top"]) <= 0:
-			return
-		fit_scale = standing_height / float(int(first["bottom"]) - int(first["top"]))
-		fit_baseline = float(measured["bottom"]) - float(measured["h"]) * 0.5
-		# Animaciones de fixed_feet_clips: los pies del PRIMER cuadro para toda la animación (si se miden cuadro a
-		# cuadro el personaje sube y baja; en la patada de Jhon se hundía en el suelo).
-		if anim.animation in fixed_feet_clips:
-			fit_baseline = float(first["bottom"]) - float(first["h"]) * 0.5
-		fit_offset_x = -(float(first["cx"]) - float(first["w"]) * 0.5)
+	# SpriteFrames sin character_height: UNA escala para todas las animaciones ('standing_height' sobre el alto del
+	# primer cuadro de walk/idle). Solo la posición (pies y centrado) se ajusta por animación.
+	var measured: Dictionary = SpriteFit.metrics(texture)
+	var first: Dictionary = SpriteFit.metrics(anim.sprite_frames.get_frame_texture(anim.animation, 0))
+	var size_height: float = SpriteFit.size_reference_height(anim.sprite_frames, anim.animation)
+	if measured.is_empty() or first.is_empty() or size_height <= 0.0:
+		return
+	var fit_scale: float = standing_height / size_height
+	var fit_baseline: float = float(measured["bottom"]) - float(measured["h"]) * 0.5
+	# Animaciones de fixed_feet_clips: los pies del PRIMER cuadro para toda la animación (si se miden cuadro a
+	# cuadro el personaje sube y baja; en la patada de Jhon se hundía en el suelo).
+	if anim.animation in fixed_feet_clips:
+		fit_baseline = float(first["bottom"]) - float(first["h"]) * 0.5
+	var fit_offset_x: float = -(float(first["cx"]) - float(first["w"]) * 0.5)
 	var side: float = -1.0 if anim.flip_h else 1.0
-	# Tamaño fijo por animación (Inspector: clip_scale). Mismo alto en caminar, golpear, patear y saltar.
-	var key: String = String(anim.animation)
-	if clip_scale.has(key):
-		fit_scale = float(clip_scale[key])
-	elif clip_scale.has("idle"):
-		fit_scale = float(clip_scale["idle"])
-	# El salto cambia de altura dentro del propio clip (la figura se estira al subir).
-	# Cada fotograma se escala para medir siempre 'standing_height', igual que el resto de movimientos.
-	if key == "jump":
-		# Escala constante del salto = la del reposo. La figura se agacha y se estira dentro del salto,
-		# pero no cambia de tamaño. Solo el punto de apoyo (pies) sigue al fotograma.
-		# Si el salto tiene su propio valor en clip_scale (hoja dibujada a otra escala), se usa ese; si no, el del reposo.
-		fit_scale = float(clip_scale.get("jump", clip_scale.get("idle", fit_scale)))
-		var frame_metrics: Dictionary = SpriteFit.metrics(texture)
-		if not frame_metrics.is_empty():
-			fit_baseline = float(frame_metrics["bottom"]) - float(frame_metrics["h"]) * 0.5
 	anim.scale = Vector2.ONE * fit_scale
 	anim.position.x = _visual_ground_position.x + fit_offset_x * fit_scale * side
 	var foot_y: float = _foot_line() - fit_baseline * fit_scale
@@ -480,9 +525,11 @@ func _begin_jump() -> void:
 		var ground_shape := $CollisionShape2D as CollisionShape2D
 		_jump_anchor_y = ground_shape.position.y + 12.0 - jump_art_baseline * anim.scale.y
 		anim.position.y = _jump_anchor_y
+		# El salto se reproduce de corrido, con los FPS y el bucle que tiene en el panel SpriteFrames (no se elige el
+		# cuadro por código: así se ve fluido, como en el editor).
+		anim.speed_scale = 1.0
 		anim.play("jump")
-		anim.pause()
-		anim.frame = 0
+		anim.set_frame_and_progress(0, 0.0)
 		_fit_pose()
 	else:
 		# Sin clip de salto propio (0 frames): pose de respaldo (idle) durante todo el vuelo; nunca T-pose ni oculto.
@@ -509,22 +556,7 @@ func _update_jump(delta: float) -> void:
 		_play_ground_animation("idle")
 	else:
 		hurtbox.position = _hurtbox_ground_position + Vector2(0, -jump_height)
-		if SpriteFit.has_clip(anim.sprite_frames, "jump"):
-			# Mismo reparto que el salto del demo (lateral_player.gd):
-			#  - SUBIDA: primera mitad del clip, repartida en el tiempo que tarda en subir.
-			#  - BAJADA: segunda mitad, según la velocidad de caída (llega a su último fotograma al tocar suelo).
-			# Antes los 20 fotogramas se repartían parejo por TODO el vuelo, y los de "levantarse tras aterrizar"
-			# (agachado -> de pie) se veían en el aire: la figura se encogía y estiraba varias veces = parpadeo.
-			var count: int = anim.sprite_frames.get_frame_count("jump")
-			var half: int = maxi(count / 2, 1)
-			var target_frame: int
-			if _jump_velocity > 0.0:
-				var rise_time: float = jump_impulse / maxf(jump_gravity, 1.0)
-				target_frame = mini(int(_jump_elapsed / rise_time * half), half - 1)
-			else:
-				target_frame = mini(half + int(clampf(-_jump_velocity / (JUMP_FALL_FRAME_SPEED * jump_impulse / 500.0), 0.0, 1.0) * half), count - 1)
-			if anim.frame != target_frame:
-				anim.frame = target_frame
+		# La animación "jump" avanza sola con los FPS y el bucle del panel SpriteFrames (sin elegir cuadros por código).
 		# _fit_pose() es la ÚNICA que coloca el sprite (escala, pies y altura). Antes _update_jump (física) y
 		# _fit_pose (dibujo) le daban posiciones distintas al mismo sprite en cada cuadro.
 		_fit_pose()
@@ -661,7 +693,8 @@ func _end_attack() -> void:
 	attack_phase = &"recovery"
 	anim.speed_scale = 1.0
 	combo_timer = minf(combo_window, _attack_duration * 1.2) if combo_step > 0 else 0.0
-	hitbox_shape.disabled = true
+	# Diferido: a veces termina dentro de un aviso de física (al empezar un diálogo) y Godot no deja cambiarlo ahí.
+	hitbox_shape.set_deferred("disabled", true)
 	hitbox.position = Vector2.ZERO
 
 	# Si el jugador pulsó "attack" o "kick" mientras terminaba la animación,
@@ -882,7 +915,21 @@ func _companion_ai_step(delta: float) -> void:
 		var tp: Vector2 = target.ground_position()
 		var dx := tp.x - me.x
 		var dy := tp.y - me.y
-		if absf(dx) <= companion_attack_range and absf(dy) <= 45.0 and not is_jumping:
+		# Puesto de pelea propio: a una distancia según el tamaño visible del enemigo (no encima de su dibujo),
+		# de un lado del enemigo y un poco delante o detrás de su línea, distinto para cada aliado.
+		var engage_slot := _companion_slot()
+		var reach := _companion_reach_to(target)
+		var standoff: float = minf(maxf(companion_min_engage_distance, _enemy_half_width(target) + companion_engage_gap), reach - 20.0)
+		var engage_side := _companion_engage_side(target, engage_slot, leader)
+		var on_side: bool = signf(me.x - tp.x) == engage_side
+		# No logra rodearlo (pared, borde del tramo): tras 2,5 s pelea del lado en que está.
+		_engage_wait = 0.0 if (on_side or absf(dx) > standoff * 2.0) else _engage_wait + delta
+		if _engage_wait > 2.5:
+			_engage_side = signf(me.x - tp.x) if me.x != tp.x else -engage_side
+			engage_side = _engage_side
+			on_side = true
+			_engage_wait = 0.0
+		if absf(dx) <= minf(standoff + 25.0, reach - 5.0) and absf(dy) <= 45.0 and on_side and not is_jumping:
 			# Al alcance y alineado: se queda y ataca.
 			facing = Vector2(signf(dx) if dx != 0.0 else facing.x, 0.0)
 			anim.flip_h = facing.x < 0
@@ -895,10 +942,11 @@ func _companion_ai_step(delta: float) -> void:
 				_companion_register_swing(target)
 				_do_hit("attack")
 			return
-		# Todavía no lo alcanza: avanza solo hasta quedar a su lado (no encima).
-		move_target_pos = Vector2(tp.x - signf(dx) * companion_attack_range * 0.7, tp.y)
+		# Todavía no está en su puesto: va hasta él (a su lado, nunca encima del enemigo).
+		var engage_y: float = companion_engage_y_offset if engage_slot % 2 == 0 else -companion_engage_y_offset
+		move_target_pos = Vector2(tp.x + engage_side * standoff, tp.y + engage_y)
 		should_move = me.distance_to(move_target_pos) > 8.0
-		hurry = absf(dx) > companion_attack_range * 4.0
+		hurry = me.distance_to(move_target_pos) > maxf(standoff * 2.0, companion_attack_range * 4.0)
 	elif leader:
 		if leader_moving and absf(leader_dir_x) > 0.2:
 			_follow_side = -signf(leader_dir_x)  # se coloca detrás de hacia donde camina
@@ -913,14 +961,26 @@ func _companion_ai_step(delta: float) -> void:
 		var off_slot: bool = ground_position().distance_to(move_target_pos) > 24.0
 		# Se mueve si el personaje camina, si quedó lejos o si lo está pisando (para dejarle su espacio).
 		should_move = off_slot and (leader_moving or too_far or too_close)
-		hurry = too_far
+		# Se apura al quedar lejos y sigue apurado hasta acercarse bien (histéresis): sin esto cambia
+		# entre caminar y correr en cada cuadro justo en el límite y la animación se ve cortada.
+		if too_far:
+			_companion_catching_up = true
+		elif gap < lerpf(companion_min_distance, companion_max_distance, 0.5) or not should_move:
+			_companion_catching_up = false
+		# Si el personaje que juegas corre, el compañero también corre (no camina detrás hasta quedar lejos).
+		var leader_running: bool = _leader_speed > speed * 1.25
+		hurry = _companion_catching_up or (leader_running and should_move)
 
 	if not should_move:
 		velocity = knockback
 		if not is_jumping:
 			_play_ground_animation("idle")
+			# Quieto frente a un enemigo que espera su diálogo (Ranger, Lobo): lo mira de frente.
+			if target == null and is_instance_valid(_ai_watch) and absf(_ai_watch.ground_position().x - ground_position().x) > 40.0:
+				facing = Vector2.LEFT if _ai_watch.ground_position().x < ground_position().x else Vector2.RIGHT
+				anim.flip_h = facing.x < 0
 			# Quieto y sin enemigos: mira hacia el personaje que juegas.
-			if target == null and leader != null and absf(leader.global_position.x - global_position.x) > 40.0:
+			elif target == null and leader != null and absf(leader.global_position.x - global_position.x) > 40.0:
 				facing = Vector2.LEFT if leader.global_position.x < global_position.x else Vector2.RIGHT
 				anim.flip_h = facing.x < 0
 	else:
@@ -928,7 +988,9 @@ func _companion_ai_step(delta: float) -> void:
 		# Obstáculo (piedra, tronco) justo delante: salta antes de chocar.
 		if _companion_obstacle_ahead(dir.x):
 			_begin_jump()
-		velocity = dir * speed * (companion_hurry_multiplier if hurry else 1.0) + knockback
+		# Apurado corre al menos tan rápido como corre el jugador; si no, nunca lo alcanza y vuelve a quedar atrás.
+		var hurry_multiplier: float = maxf(companion_hurry_multiplier, run_speed_multiplier * (1.1 if _companion_catching_up else 1.0))
+		velocity = dir * speed * (hurry_multiplier if hurry else 1.0) + knockback
 		# El giro solo cambia con una dirección clara (evita parpadeo al ajustar la posición).
 		if absf(dir.x) > 0.25:
 			facing = Vector2.LEFT if dir.x < 0.0 else Vector2.RIGHT
@@ -979,6 +1041,55 @@ func _companion_register_swing(target: Node2D) -> void:
 		_ai_target_id = 0
 
 
+# Medio ancho (px) del cuerpo golpeable del enemigo (su Hurtbox, que level.gd agranda con size_multiplier y en el Lobo),
+# descontando cuánto está corrida respecto a sus pies. Sin Hurtbox rectangular se usa un valor normal.
+func _enemy_half_width(enemy: Node2D) -> float:
+	var shape_node := enemy.get_node_or_null("Hurtbox/CollisionShape2D") as CollisionShape2D
+	if shape_node == null or not (shape_node.shape is RectangleShape2D):
+		return 55.0
+	var half: float = (shape_node.shape as RectangleShape2D).size.x * 0.5 * absf(shape_node.global_scale.x)
+	var shift: float = absf(shape_node.global_position.x - enemy.ground_position().x)
+	return maxf(20.0, half - shift)
+
+
+# Distancia horizontal (px) desde sus pies a la que su golpe todavía toca el cuerpo del enemigo:
+# hitbox del aliado (sale 40 px hacia delante, ver _do_hit) + medio ancho del enemigo. Conservador.
+func _companion_reach_to(enemy: Node2D) -> float:
+	var hit_half: float = 60.0
+	if hitbox_shape.shape is RectangleShape2D:
+		hit_half = (hitbox_shape.shape as RectangleShape2D).size.x * 0.5
+	var foot_shift: float = absf(global_position.x - ground_position().x)
+	return maxf(60.0, 40.0 + hit_half - foot_shift + _enemy_half_width(enemy))
+
+
+# Lado del enemigo (-1 izquierda, 1 derecha) donde pelea este aliado. Se decide una vez por enemigo (no cambia a mitad
+# de la pelea): con companion_flank el aliado 0 rodea al enemigo hacia el lado contrario al de Elliot y el 1 se queda
+# del lado de Elliot, así no se amontonan los tres en el mismo sitio.
+func _companion_engage_side(enemy: Node2D, slot: int, leader: Node2D) -> float:
+	var id := enemy.get_instance_id()
+	if id == _engage_target_id and _engage_side != 0.0:
+		return _engage_side
+	_engage_target_id = id
+	var enemy_x: float = enemy.ground_position().x
+	var side: float = signf(ground_position().x - enemy_x)
+	if side == 0.0:
+		side = -facing.x if facing.x != 0.0 else -1.0
+	if companion_flank and leader != null:
+		var leader_side: float = signf(leader.ground_position().x - enemy_x)
+		if leader_side != 0.0:
+			side = -leader_side if slot % 2 == 0 else leader_side
+	# Ese lado queda fuera del camino (el enemigo está contra el borde): pelea del otro lado.
+	var path := get_parent().get_node_or_null("WalkablePath")
+	if path != null and path.has_method("constrain_foot"):
+		var wanted := Vector2(enemy_x + side * companion_min_engage_distance, enemy.ground_position().y)
+		var placed: Vector2 = path.call("constrain_foot", wanted, 26.0)
+		if absf(placed.x - wanted.x) > 30.0:
+			side = -side
+	_engage_side = side
+	_engage_wait = 0.0
+	return _engage_side
+
+
 # Número de compañero (0, 1, 2...) para repartir las posiciones detrás del personaje.
 func _companion_slot() -> int:
 	var slot := 0
@@ -994,6 +1105,8 @@ func _find_nearest_enemy() -> Node2D:
 	var now := Time.get_ticks_msec()
 	var nearest: Node2D = null
 	var nearest_dist: float = INF
+	_ai_watch = null
+	var watch_dist: float = INF
 	for e in get_tree().get_nodes_in_group("enemy"):
 		if not is_instance_valid(e):
 			continue
@@ -1004,6 +1117,17 @@ func _find_nearest_enemy() -> Node2D:
 		if e is CanvasItem and not (e as CanvasItem).is_visible_in_tree():
 			continue
 		if not e.can_process():
+			continue
+		# Enemigo dormido que espera su diálogo (encuentro con el Ranger o el Lobo): no se le ataca (lo despertaría
+		# antes de tiempo), solo se le mira mientras hablan.
+		var dormant_flag = e.get("dormant")
+		if dormant_flag is bool and dormant_flag:
+			var dw: float = ground_position().distance_to(e.ground_position())
+			if leader:
+				dw = minf(dw, leader.ground_position().distance_to(e.ground_position()))
+			if dw <= companion_detect_range * 2.0 and dw < watch_dist:
+				watch_dist = dw
+				_ai_watch = e
 			continue
 		if int(_ai_ignore.get(e.get_instance_id(), 0)) > now:
 			continue

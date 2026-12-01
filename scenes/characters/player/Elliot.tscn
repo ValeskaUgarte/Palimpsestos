@@ -20,19 +20,6 @@ collision_layer = 2
 script = ExtResource("6_player")
 jump_art_scale = 0.57536765
 jump_art_baseline = 200.0
-clip_scale = {
-"attack": 1.7564,
-"attack_1": 1.6316,
-"attack_2": 1.8902,
-"finisher": 1.7514,
-"hurt": 1.51,
-"idle": 1.6146,
-"interact": 1.6146,
-"jump": 1.6146,
-"kick": 1.7033,
-"walk": 1.4155,
-"block": 1.5049
-}
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2041307235]
 position = Vector2(-4.999999, 68)

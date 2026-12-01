@@ -1,8 +1,9 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://bfp2m30ka3m2n"]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
 
-[ext_resource type="Texture2D" uid="uid://q1omadhdk5wv" path="res://assets/characters/Stephy/Stephy-walk-trimmed.png" id="1_a8ewt"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_0jr20"]
-[ext_resource type="Texture2D" uid="uid://c85qk0hgq3kxc" path="res://assets/characters/Stephy/Stephy-idle.png" id="S_idle"]
+[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy-walk-trimmed.png" id="1_a8ewt"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_0jr20"]
+[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy-run.png" id="stephy_run_sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy-idle.png" id="S_idle"]
 
 [sub_resource type="AtlasTexture" id="SI_0"]
 atlas = ExtResource("S_idle")
@@ -103,6 +104,131 @@ region = Rect2(768, 1024, 256, 256)
 [sub_resource type="AtlasTexture" id="SI_24"]
 atlas = ExtResource("S_idle")
 region = Rect2(1024, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_0"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_1"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_2"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_3"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_4"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(1024, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_5"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_6"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(256, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_7"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(512, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_8"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(768, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_9"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(1024, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_10"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_11"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(256, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_12"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(512, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_13"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(768, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_14"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(1024, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_15"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_16"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(256, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_17"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(512, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_18"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(768, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_19"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(1024, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_20"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(0, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_21"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(256, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_22"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(512, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_23"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(768, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stephy_run_24"]
+atlas = ExtResource("stephy_run_sheet")
+region = Rect2(1024, 1024, 256, 256)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_68ktd"]
 atlas = ExtResource("1_a8ewt")
@@ -287,10 +413,85 @@ animations = [{
 "name": &"react",
 "speed": 10.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stephy_run_24")
+}],
 "loop": 1,
 "name": &"run",
-"speed": 12.0
+"speed": 18.0
 }, {
 "frames": [],
 "loop": 1,
@@ -375,4 +576,14 @@ animations = [{
 "speed": 10.0
 }]
 script = ExtResource("3_0jr20")
+sprite_scale = 1.5544
+animation_scale = {
+"idle": 0.81,
+"run": 0.8
+}
+animation_feet = {
+"idle": Vector2(127, 248),
+"run": Vector2(118, 222),
+"walk": Vector2(123, 222)
+}
 character_height = 300.0
