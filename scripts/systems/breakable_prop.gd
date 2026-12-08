@@ -7,6 +7,8 @@ extends Area2D
 ##                          pocion, pocion_verde...). Vacío = no suelta nada.
 ##   break_lines          → frase al romperse (vacío = ninguna). "Personaje-texto" o narrador.
 ##   breakable = false    → no se rompe: solo se mueve al golpearlo (muebles pesados).
+##   spill_on_hit         → lo que tiene encima (platos, copas, comida...) se cae al suelo con el primer golpe. La comida
+##                          queda en el piso y se puede recoger igual.
 ## Una vez roto queda roto (se guarda con el progreso).
 
 @export var texture: Texture2D:
@@ -25,11 +27,14 @@ extends Area2D
 @export var break_lines: Array[String] = []
 ## Alto de la zona que se puede golpear (px).
 @export var hit_height: float = 120.0
+## Al golpearlo, lo que tiene encima se cae al suelo (platos, copas, comida).
+@export var spill_on_hit: bool = true
 
 var _hits: int = 0
 var _broken: bool = false
 var _sprite: Sprite2D
 var _hurtbox: Area2D
+var _spilled: bool = false
 
 
 func _ready() -> void:
@@ -105,9 +110,44 @@ func take_damage(_amount: int, from_position: Vector2 = Vector2.INF) -> void:
 		wobble.tween_property(_sprite, "rotation", 0.0, 0.08)
 		_sprite.modulate = Color(1.6, 1.4, 1.2)
 		create_tween().tween_property(_sprite, "modulate", Color.WHITE, 0.2)
+	if spill_on_hit and not _spilled:
+		# Diferido: el golpe llega durante la física y ahí no se pueden mover zonas (la comida) de un nodo a otro.
+		_spilled = true
+		_spill.call_deferred(away)
 	AudioLandscape.cue(&"impact", global_position)
 	if breakable and _hits >= hits_to_break:
 		_break(away)
+
+
+# Lo que está encima de la mueble (hijos que no son su dibujo ni su zona de golpe) cae al suelo delante de ella.
+# Pasa a ser hijo del nivel: si después la mueble se rompe, lo caído sigue ahí.
+func _spill(away: float) -> void:
+	var level := get_parent()
+	var index := 0
+	for child in get_children():
+		if child == _sprite or child == _hurtbox or not (child is Node2D):
+			continue
+		var thing := child as Node2D
+		var start: Vector2 = thing.global_position
+		remove_child(thing)
+		level.add_child(thing)
+		thing.global_position = start
+		thing.z_index = 1
+		index += 1
+		# Cae hasta el piso, delante de la mesa, un poco hacia el lado del golpe y girando.
+		var spread: float = away * randf_range(30.0, 110.0)
+		var floor_y: float = global_position.y + randf_range(18.0, 46.0)
+		var drop: float = floor_y - start.y
+		if thing is Sprite2D and not (thing as Sprite2D).centered:
+			# Los adornos se dibujan desde su esquina: se apoya su base en el piso.
+			drop -= (thing as Sprite2D).texture.get_height() * thing.scale.y
+		var fall := create_tween().set_parallel(true)
+		fall.tween_property(thing, "global_position:x", start.x + spread, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		fall.tween_property(thing, "global_position:y", start.y + drop, 0.45).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		if thing is Sprite2D:
+			fall.tween_property(thing, "rotation", away * randf_range(0.6, 1.6), 0.45)
+	if index > 0:
+		AudioLandscape.cue(&"impact", global_position)
 
 
 func _break(away: float) -> void:

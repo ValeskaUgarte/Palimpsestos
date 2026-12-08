@@ -142,7 +142,7 @@ chapter_subtitle = "Nadie preguntó de qué estaba hecha la cena."
 [node name="WalkablePath" type="StaticBody2D" parent="." unique_id=373105929]
 collision_mask = 0
 script = ExtResource("21_path")
-upper_edge = PackedVector2Array(-250, 235, 2700, 235)
+upper_edge = PackedVector2Array(-250, 290, 2700, 290)
 lower_edge = PackedVector2Array(-250, 350, 2700, 350)
 
 [node name="S4_Llegada" type="Area2D" parent="." unique_id=1382576158]

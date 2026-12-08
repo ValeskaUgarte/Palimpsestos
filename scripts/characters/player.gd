@@ -79,7 +79,7 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 @export_range(0.1, 1.0, 0.05) var jump_cut_factor: float = 0.5
 ## --- Acciones de combate extra ---
 ## Correr: Shift (teclado) o L3 (mando). Multiplica la velocidad al caminar.
-@export var run_speed_multiplier: float = 1.65
+@export var run_speed_multiplier: float = 2.0
 ## Bloquear: L (teclado) o gatillo derecho RT (mando), mantenido. Fracción del daño que pasa al bloquear un golpe de frente.
 @export_range(0.0, 1.0, 0.05) var block_damage_factor: float = 0.25
 ## Un golpe que quita al menos esto (o un golpe "fuerte" de un enemigo) derriba al personaje: cae al suelo y se levanta.
@@ -96,7 +96,7 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 @export var body_front_override: float = 0.0
 @export var body_back_override: float = 0.0
 ## --- GOLPE PODEROSO: se carga al pegar. Con la barra llena NO sale solo: lo activa el jugador ---
-## Activarlo: tecla U, stick derecho (R3) del mando, Golpe + Patada a la vez, o tocar la barra de poder en el celular.
+## Activarlo: tecla U, R1 o R3 del mando, Golpe + Patada a la vez, o tocar la barra de poder en el celular.
 ## La barra se ve arriba a la izquierda, bajo las de vida, energía y miedo (scripts/ui/hud.gd).
 ## Carga que suma cada golpe que conecta (el remate suma más).
 @export var power_charge_per_hit: float = 12.0
@@ -105,7 +105,7 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 ## El golpe poderoso hace este múltiplo del daño del remate.
 @export var power_damage_multiplier: float = 2.0
 ## Tiempo (s) entre Golpe y Patada para que cuenten como "a la vez" y activen el poder.
-@export var power_combo_window: float = 0.15
+@export var power_combo_window: float = 0.25
 ## --- Giro rápido para seguir al enemigo ---
 ## Si no pulsas ninguna dirección al golpear y el enemigo quedó a tu espalda, Elliot se gira solo hacia él (distancia máx., px).
 @export var aim_assist_range: float = 520.0
@@ -114,7 +114,7 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 ## --- Empuje al recibir golpes (px/s; distancia = velocidad² / (2 × fricción)) ---
 ## Golpe normal: sin empuje. Golpe fuerte (derribo): sale despedido lejos.
 @export var hit_push_light: float = 0.0
-@export var hit_push_heavy: float = 820.0
+@export var hit_push_heavy: float = 420.0
 @export var knockback_friction: float = 1300.0
 ## true = el jugador no controla al personaje (escenas: un enemigo grita, beber la poción...). Lo pone el juego.
 var input_locked: bool = false
@@ -331,7 +331,7 @@ func _physics_process(delta: float) -> void:
 		velocity = knockback
 		_move_on_path()
 		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
-		if _hurt_presentation_time == 0.0:
+		if _hurt_presentation_time == 0.0 and not _hurt_clip_playing():
 			_play_ground_animation("idle")
 		return
 	# Ventana de combo: si se acaba el tiempo sin encadenar, se reinicia el contador.
@@ -449,7 +449,8 @@ func _physics_process(delta: float) -> void:
 		if absf(facing.x) > 0.1:
 			anim.flip_h = facing.x < 0
 	else:
-		if not is_jumping:
+		# Quieto: si todavía se está viendo el golpe recibido, se deja terminar.
+		if not is_jumping and not _hurt_clip_playing():
 			_play_ground_animation("idle")
 	if is_jumping:
 		return
@@ -460,6 +461,11 @@ func _physics_process(delta: float) -> void:
 		_do_hit("attack")
 	elif Input.is_action_just_pressed("kick") and not _await_action_release:
 		_do_hit("kick")
+
+
+## true mientras se está viendo la animación "hurt" (golpe recibido) y todavía no termina.
+func _hurt_clip_playing() -> bool:
+	return is_instance_valid(anim) and anim.animation == &"hurt" and anim.is_playing() and not _dead
 
 
 func _play_ground_animation(animation: StringName) -> void:
@@ -492,10 +498,8 @@ func _play_ground_animation(animation: StringName) -> void:
 	if requested == &"run" and animation == &"walk":
 		# Solo si el personaje NO tiene hoja de correr: la caminata se reproduce más rápido para que se note.
 		anim.speed_scale = 1.7
-	if animation == &"hurt" and _hurt_presentation_time > 0.0:
-		# La reacción al golpe se acelera para caber en el tiempo de aturdimiento (se lee como impacto seco).
-		var natural: float = float(anim.sprite_frames.get_frame_count(animation)) / maxf(anim.sprite_frames.get_animation_speed(animation), 0.01)
-		anim.speed_scale = clampf(natural / _hurt_presentation_time, 1.0, 4.0)
+	# La reacción al golpe ("hurt") se ve a los FPS del editor, entera: antes se aceleraba hasta 4 veces y no se alcanzaba
+	# a ver. El aturdimiento sigue siendo corto; el resto de la animación se termina de ver si el jugador no se mueve.
 	# Al pasar de caminar a correr (o al revés) se conserva el punto del paso en que iba: si se reinicia en el
 	# cuadro 0 en cada cambio, el personaje (sobre todo el compañero que se apura) se ve cortado y a saltos.
 	var step_phase: float = -1.0
@@ -597,6 +601,7 @@ func _do_power() -> void:
 
 func _process(_delta: float) -> void:
 	_render_pass = true
+	_hold_jump_air_frame()
 	_fit_pose()
 	_render_pass = false
 
@@ -674,16 +679,35 @@ func _begin_jump() -> void:
 		# cuadro por código: así se ve fluido, como en el editor).
 		anim.speed_scale = 1.0
 		anim.play("jump")
-		anim.set_frame_and_progress(0, 0.0)
+		# Empieza en el impulso (el cuadro antes de despegar en el dibujo): la agachada previa se veía mientras ya subía.
+		var air: Vector2i = _jump_air_frames()
+		anim.set_frame_and_progress(maxi(air.x - 1, 0), 0.0)
 		_fit_pose()
 	else:
 		# Sin clip de salto propio (0 frames): pose de respaldo (idle) durante todo el vuelo; nunca T-pose ni oculto.
 		_play_ground_animation("jump")
 
 
+## Cuadros del salto con el dibujo en el aire (de frame_feet["jump"] del SpriteFrames). (-1, -1) si no los tiene.
+func _jump_air_frames() -> Vector2i:
+	if anim.sprite_frames is CharacterFrames:
+		return (anim.sprite_frames as CharacterFrames).air_frames(&"jump")
+	return Vector2i(-1, -1)
+
+
+## Mientras sigue en el aire, el salto se queda en su último cuadro de vuelo (los de aterrizar son para el suelo).
+func _hold_jump_air_frame() -> void:
+	if not is_jumping or not is_instance_valid(anim) or anim.animation != &"jump":
+		return
+	var air: Vector2i = _jump_air_frames()
+	if air.y >= 0 and anim.frame > air.y:
+		anim.set_frame_and_progress(air.y, 0.0)
+
+
 func _update_jump(delta: float) -> void:
 	if not is_jumping:
 		return
+	_hold_jump_air_frame()
 	_jump_elapsed += delta
 	# Altura variable: soltar el botón durante la subida acorta el salto (el modo demo ya lo hacía).
 	if not is_companion and not _jump_cut_done and _jump_velocity > 0.0 and not Input.is_action_pressed("jump"):

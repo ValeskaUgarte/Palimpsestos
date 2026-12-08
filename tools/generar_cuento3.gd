@@ -120,6 +120,14 @@ func begin(scene_name: String, bg: String, interior: bool, title: String, sub: S
 
 var _title := ""
 var _sub := ""
+## Fila donde quedan los pies de Elliot y los compañeros (cerca del borde de abajo del camino). Los PNJ se apoyan justo
+## en su posición: para ponerlos a la misma altura que el grupo, y = pies() (o un poco menos: un poco más al fondo).
+func pies() -> float:
+	return Lo - 23.0
+
+
+## Posiciones del grupo al empezar la escena (nombre → Vector2). Vacío = las de siempre.
+var party_pos: Dictionary = {}
 
 
 func marca(node_name: String, x: float) -> Marker2D:
@@ -134,10 +142,11 @@ func finish(file: String) -> void:
 	for child in lv.get_children():
 		if child.get_script() != null and String(child.get_script().resource_path).ends_with("flag_gate.gd"):
 			lv.move_child(child, -1)
-	var elliot := inst(S + "characters/player/Elliot.tscn", "Elliot", Vector2(300, mid))
-	var jhon := inst(S + "characters/player/Jhon.tscn", "Jhon", Vector2(150, mid + 20))
+	# Dónde empieza el grupo (party_pos cambia esto en una escena: p. ej. tendidos separados en el despertar).
+	var elliot := inst(S + "characters/player/Elliot.tscn", "Elliot", party_pos.get("Elliot", Vector2(300, mid)))
+	var jhon := inst(S + "characters/player/Jhon.tscn", "Jhon", party_pos.get("Jhon", Vector2(150, mid + 20)))
 	jhon.set("is_companion", true); jhon.set("follow_target_path", NodePath("../Elliot"))
-	var thomas := inst(S + "characters/player/Thomas.tscn", "Thomas", Vector2(210, mid + 10))
+	var thomas := inst(S + "characters/player/Thomas.tscn", "Thomas", party_pos.get("Thomas", Vector2(210, mid + 10)))
 	thomas.set("is_companion", true); thomas.set("follow_target_path", NodePath("../Elliot"))
 	inst(S + "ui/hud.tscn", "HUD", Vector2.INF)
 	inst(S + "ui/pause_menu.tscn", "PauseMenu", Vector2.INF)
@@ -149,6 +158,7 @@ func finish(file: String) -> void:
 	err = ResourceSaver.save(packed, L + file) if err == OK else err
 	print(file, " ancho=", W, " piso=", U, "..", Lo, " err=", err)
 	lv.free()
+	party_pos = {}
 
 
 func add(parent: Node, child: Node) -> Node:
@@ -296,12 +306,49 @@ func dormida(node_name: String, pos: Vector2, voltear := false, parent: Node = n
 
 # Stephy: este cuento es el suyo (la lujuria). Aparece donde habla, sin pasearse lejos.
 func stephy(pos: Vector2, lines: Array) -> Node:
-	var st := npc(S + "characters/npc/Stephy.tscn", "Stephy", pos, lines)
+	# Un poco más adelante que su posición: a la altura del grupo (si no, se veía flotando más arriba que los demás).
+	var st := npc(S + "characters/npc/Stephy.tscn", "Stephy", pos + Vector2(0, minf(50.0, maxf(0.0, Lo - 20.0 - pos.y))), lines)
 	var motion := st.get_node_or_null("Motion")
 	if motion != null:
+		lv.set_editable_instance(st, true)
 		motion.set("wander_range", 40.0)
 		motion.set("run_chance", 0.0)
 	return st
+
+
+# Deja a un PNJ mirando hacia un lado (1 derecha, -1 izquierda) aunque el grupo se acerque: así dos personajes que
+# conversan se ven de frente. habla = true: mueve la boca todo el rato (le está hablando al otro).
+func frente_a_frente(n: Node, lado: float, habla := false) -> void:
+	var motion := n.get_node_or_null("Motion")
+	if motion == null:
+		return
+	lv.set_editable_instance(n, true)
+	motion.set("face_player", false)
+	motion.set("idle_face_direction", lado)
+	motion.set("wander_range", 0.0)
+	if habla:
+		motion.set("always_talk", true)
+
+
+# Mesa que se rompe a patadas (4 golpes) y suelta algo escondido. Lo de encima se cae al primer golpe.
+func escondite(mesa: Node, item: String) -> Node:
+	mesa.set("breakable", true)
+	mesa.set("hits_to_break", 4)
+	mesa.set("drop_item", item)
+	return mesa
+
+
+# Sol o Luna (PNJ con su animación de caminar): pasean un poco alrededor de donde están (wander = px a cada lado).
+func gemelo(node_name: String, pos: Vector2, wander := 60.0, parent: Node = null) -> Node:
+	var n: Node = (load(NB + node_name + ".tscn") as PackedScene).instantiate()
+	n.name = node_name
+	(n as Node2D).position = pos
+	add(parent if parent != null else lv, n)
+	var motion := n.get_node_or_null("Motion")
+	if motion != null:
+		lv.set_editable_instance(n, true)
+		motion.set("wander_range", wander)
+	return n
 
 
 func _np(paths: Array) -> Array[NodePath]:
@@ -406,6 +453,7 @@ const BANDERA := 11
 const TITULO := 13
 const PELEA := 14
 const TEMBLOR := 15
+const OCULTAR := 6
 const MOSTRAR := 7
 const FUNDIDO_NEGRO := 17
 const VIAJAR := 18
@@ -462,8 +510,12 @@ func platos_banquete(con_bandeja: bool) -> Array:
 func escena_bosque() -> void:
 	begin("Cuento3_Bosque", "bosque.png", true, "El bosque de los rosales",
 		"Después del temblor, otra página.", AMB_BOSQUE, 360, 600)
+	# El grupo cayó separado (no amontonado contra el borde): así la cámara del despertar los muestra uno por uno.
+	(lv.get_node("Entrada") as Node2D).position.x = 580
+	party_pos = {"Elliot": Vector2(580, mid), "Jhon": Vector2(260, mid + 15), "Thomas": Vector2(890, mid + 5)}
 	# Stephy habla en el despertar; aquí no tiene líneas propias (si no, hablaría sola mientras están tendidos).
-	stephy(Vector2(420, mid + 10), [])
+	# Los pies a la misma altura que los del grupo (los PNJ se apoyan en su posición; los jugadores, más abajo).
+	stephy(Vector2(1150, pies()), [])
 	var despertar := Node.new()
 	despertar.name = "DespertarGrupo"
 	despertar.set_script(load("res://scripts/systems/despertar_grupo.gd"))
@@ -477,9 +529,10 @@ func escena_bosque() -> void:
 		"Thomas-¿Y Mara? ¿Y Ethan?",
 		"Stephy-No están. El temblor nos tiró en otra página. Esta la conozco: es la Bella Durmiente. La primera, la de Basile."]))
 	add(lv, despertar)
-	leer("PaginaRota", px(700), ["Una página caída con el temblor: «...y nació al gran señor una hija, Talía. Los sabios dijeron que correría peligro por una astilla de lino»."], "bd3_pagina")
-	enemigo(EB + "Soldado.tscn", "Bandido1", px(1350))
-	enemigo(EB + "Soldado.tscn", "Bandido2", px(1450), 30)
+	charla("E_Pagina", px(1150), ["Stephy-«...y nació al gran señor una hija, Talía. Los sabios dijeron que correría peligro por una astilla de lino.»",
+		"Stephy-Así empieza. Me lo sé de memoria."])
+	enemigo(EB + "Soldado.tscn", "Bandido1", px(1480))
+	enemigo(EB + "Soldado.tscn", "Bandido2", px(1560), 30)
 	recoger("Pan_b", Vector2(px(850), mid + 30), {"item_id": "pan", "key": "bd3_pan_bosque"})
 	enemigo(EB + "SoldadoEscudo.tscn", "Bandido3", px(1750))
 	enemigo(EB + "Soldado.tscn", "Bandido4", px(1850), 25)
@@ -506,7 +559,7 @@ func escena_casa() -> void:
 	charla("E_Senor", px(560), ["Señor-¡Revisen cada carreta! Si alguien trae lino o un huso, que se vaya por donde vino.",
 		"Stephy-Su padre. En vez de explicarle a Talía qué es una rueca, se las esconde todas."])
 	stephy(Vector2(px(400), mid + 5), ["Stephy-Una casa entera sin un solo hilo. Así se cría a alguien que no sabe de qué cuidarse."])
-	leer("Bando", px(640), ["«Por orden del señor de esta casa: prohibido entrar lino, cáñamo, ruecas y husos.»"], "bd3_bando")
+	charla("E_Bando", px(640), ["En la puerta, un bando del señor: «Prohibido entrar lino, cáñamo, ruecas y husos.»"])
 	charla("E_Guardias", px(1150), ["«¡Alto! ¿Traen lino? ¡Revísenlos!»"])
 	enemigo(EB + "SoldadoEscudo.tscn", "Guardia1", px(1250))
 	enemigo(EB + "Soldado.tscn", "Guardia2", px(1360), 25)
@@ -563,7 +616,8 @@ func escena_recibidor() -> void:
 		"Stephy-Esta vez estamos aquí."], "bd3_regreso", "bd3_gemelos")
 	charla("E_Salir", px(700), ["Thomas-El rey huyó a su castillo. Salgamos por donde entramos."], "", "bd3_rey_vencido")
 	recoger("Pocion_r", Vector2(px(860), mid + 15), {"item_id": "pocion", "key": "bd3_pocion_recibidor"})
-	leer("Placa", px(1560), ["Una placa: «Casa del gran señor. Aquí no entra lino.» Alguien rayó debajo: «ni nadie que le explique por qué»."], "bd3_placa")
+	charla("E_Placa", px(1560), ["Sobre el arco hay una placa: «Casa del gran señor. Aquí no entra lino.»",
+		"Stephy-Alguien rayó debajo: «ni nadie que le explique por qué»."])
 	compuerta("AbrirDormitorio", "bd3_rueca", ["../PuertaDormitorio", "../Abandono"], ["../CerradaDormitorio"])
 	compuerta("Monteros", "bd3_dormitorio", ["../Montero1", "../Montero2"], [])
 	compuerta("NueveMeses", "bd3_nueve_meses", ["../PuertaDespertar"], [])
@@ -583,7 +637,8 @@ func escena_comedor() -> void:
 	puerta("ChapterExit", 210, "cuento3_recibidor.tscn", "DesdeComedor", "E · volver al recibidor")
 	var cx := px(1560)
 	sillas(cx, MESA_BANQUETE * 0.9, 3)
-	mesa_servida("Mesa", cx, MESA_BANQUETE * 0.9, platos_banquete(false))
+	# Se rompe a patadas y esconde una poción (lo de encima se cae al primer golpe).
+	escondite(mesa_servida("Mesa", cx, MESA_BANQUETE * 0.9, platos_banquete(false)), "pocion_verde")
 	npc(NB + "Senor.tscn", "Senor", Vector2(cx - MESA_BANQUETE * 0.45 - 130, mid - 6),
 		["Señor-Lo que mi hija no conoce no la puede dañar."])
 	charla("E_Profecia", px(520), ["El día en que nació Talía, su padre sentó aquí a los sabios. «Correrá peligro por una astilla de lino», dijeron.",
@@ -594,7 +649,8 @@ func escena_comedor() -> void:
 		"Talía-¡Buena mujer, suba! Quiero ver eso de cerca.",
 		"Stephy-La vieja sube al cuarto del medio. Talía va detrás."], "bd3_ventana")
 	stephy(Vector2(px(420), mid), ["Stephy-Aquí empezó todo: un padre con miedo y unos sabios que hablaban de astillas."])
-	leer("Retrato", px(2050), ["Un retrato: Talía de niña en las rodillas de su padre. Debajo: «Que nunca sepa nada de lo que pueda dañarla»."], "bd3_retrato")
+	charla("E_Retrato", px(2050), ["En la pared, un retrato: Talía de niña en las rodillas de su padre.",
+		"Thomas-Abajo dice: «Que nunca sepa nada de lo que pueda dañarla»."])
 	recoger("Pocion_c", Vector2(px(700), mid + 20), {"item_id": "pocion", "key": "bd3_pocion_comedor"})
 	compuerta("CasaAbandonada", "bd3_rueca", ["../Abandono"], ["../Senor", "../Talia", "../E_Ventana"])
 	volver("cuento3_recibidor.tscn", "DesdeComedor", 1.0)
@@ -651,7 +707,7 @@ func escena_hilanderia() -> void:
 	stephy(Vector2(px(560), mid), ["Stephy-La vieja no es una bruja. Lo peligroso es lo que nadie le explicó a Talía."])
 	charla("E_Hilandera", px(700), ["Junto a la rueca, una vieja hila. Talía la mira como si fuera magia.",
 		"Thomas-En Basile no hay maldición. Solo una vieja, un huso... y una niña a la que nadie le explicó qué era."])
-	leer("Estante", px(680), ["En el estante, lana y cuero. Ni una hebra de lino."], "bd3_estante")
+	charla("E_Estante", px(950), ["Jhon-Lana y cuero en los estantes. Ni una hebra de lino."])
 	recoger("Astilla", Vector2(rx + 120, U + 30), {"item_id": "astilla", "key": "bd3_astilla"})
 	recoger("PocionVerde_h", Vector2(px(400), mid + 20), {"item_id": "pocion_verde", "key": "bd3_pocion_hilandera"})
 	compuerta("Anos", "bd3_anos", ["../Abandono"], ["../Hilandera", "../Pinchazo", "../E_Hilandera"])
@@ -688,10 +744,11 @@ func escena_dormitorio() -> void:
 # 2ª vez: Talía despierta con Sol y Luna. 3ª vez (cuando el rey vuelve): el Rey, y la pelea.
 func escena_despertar() -> void:
 	habitacion("Cuento3_Despertar", "Sol y Luna", "Nueve meses después.")
-	npc(NB + "Talia.tscn", "Talia", Vector2(px(1330), mid - 5),
+	npc(NB + "Talia.tscn", "Talia", Vector2(px(1330), pies() - 20),
 		["Talía-Me dormí siendo una muchacha y desperté con dos hijos. Nadie me preguntó nada."])
-	figura("Sol", "res://assets/npc/bella/Gemelos/sol.png", Vector2(px(CAMA_X - 60), ry(CAMA_Y)), 70.0)
-	figura("Luna", "res://assets/npc/bella/Gemelos/luna.png", Vector2(px(CAMA_X + 40), ry(CAMA_Y)), 64.0)
+	# Sol y Luna caminan cerca de su madre (con sus animaciones de caminar).
+	gemelo("Sol", Vector2(px(1150), pies() - 10), 70.0)
+	gemelo("Luna", Vector2(px(1230), pies()), 70.0)
 	secuencia("Gemelos", [
 		paso(DECIR, {"lines": ["Talía está despierta junto a la cama. Sobre la colcha, dos bebés.",
 			"Talía-Desperté y estaban aquí. Al niño le puse Sol; a la niña, Luna.",
@@ -706,7 +763,15 @@ func escena_despertar() -> void:
 		paso(DECIR, {"lines": ["Rey-Talía. Volví, como te prometí. Y estos son mis hijos.",
 			"Talía-¿Tus hijos? ¿Quién eres tú?",
 			"Stephy-El que entró mientras dormías.",
-			"Rey-En este cuento ella es mía. Así está escrito. Apártense."]}),
+			"Rey-En este cuento ella es mía. Así está escrito. Apártense.",
+			"Elliot-¡Talía, saca a los niños de aquí!"]}),
+		# Talía toma a Sol y Luna y se alejan de la pelea, hacia la puerta (a la izquierda), y salen.
+		paso(CAMINAR, {"actor": NodePath("../Sol"), "x": px(150), "speed": 150.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Luna"), "x": px(190), "speed": 150.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Talia"), "x": px(230), "speed": 170.0}),
+		paso(OCULTAR, {"actor": NodePath("../Sol"), "seconds": 0.4}),
+		paso(OCULTAR, {"actor": NodePath("../Luna"), "seconds": 0.4}),
+		paso(OCULTAR, {"actor": NodePath("../Talia"), "seconds": 0.4}),
 		paso(CAMARA_JUEGO, {"seconds": 0.8}),
 		paso(PELEA, {"actor": NodePath("../Rey")}),
 	], {"start_on_ready": false, "start_at_x": 0.0, "requires_flag": "bd3_regreso", "clear_radius": 0.0})
@@ -717,9 +782,41 @@ func escena_despertar() -> void:
 	fin.set("delay", 1.2)
 	fin.set("finish_flag", "bd3_rey_vencido")
 	fin.set("lines", _sa(["El rey retrocede hasta el balcón y huye a su castillo.",
-		"Stephy-En el libro nadie lo detuvo. Lo llamaron «recoger los frutos del amor».",
-		"Thomas-Allá, en su castillo, hay una reina. Y en sueños él va a decir tres nombres."]))
+		"Stephy-En el libro nadie lo detuvo. Lo llamaron «recoger los frutos del amor»."]))
 	add(lv, fin)
+	# EL MENSAJERO: por qué los niños (y después Talía) terminan en el castillo. Talía vuelve con Sol y Luna; entra el
+	# secretario con una carta «del rey» (la dictó la reina, celosa) y se lleva a los niños. A Talía la mandarán buscar.
+	var secretario := npc(NB + "Secretario.tscn", "Secretario", Vector2(px(150), pies() - 10),
+		["Secretario-Órdenes del rey. Yo solo las llevo."])
+	(secretario as Node2D).visible = false
+	secuencia("Mensajero", [
+		paso(ESPERAR, {"seconds": 0.6}),
+		paso(MOSTRAR, {"actor": NodePath("../Talia"), "seconds": 0.5}),
+		paso(MOSTRAR, {"actor": NodePath("../Sol"), "seconds": 0.5}),
+		paso(MOSTRAR, {"actor": NodePath("../Luna"), "seconds": 0.5}),
+		paso(CAMINAR, {"actor": NodePath("../Sol"), "x": px(1150), "speed": 110.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Luna"), "x": px(1230), "speed": 110.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Talia"), "x": px(1330), "speed": 120.0}),
+		paso(MIRAR, {"actor": NodePath("../Talia"), "x": -1.0}),
+		paso(DECIR, {"lines": ["Talía vuelve con Sol y Luna en brazos. Detrás de ella sube un hombre con el sello del rey."]}),
+		paso(MOSTRAR, {"actor": NodePath("../Secretario"), "seconds": 0.5}),
+		paso(CAMINAR, {"actor": NodePath("../Secretario"), "x": px(1020), "speed": 110.0}),
+		paso(MIRAR, {"actor": NodePath("../Secretario"), "x": 1.0}),
+		paso(DECIR, {"lines": ["Secretario-Vengo de parte del rey. Quiere conocer a sus hijos. Me manda a llevárselos al castillo.",
+			"Talía-¿El rey? ¿El mismo que entró aquí sin preguntar?",
+			"Secretario-El mismo. Y a usted también la mandarán buscar. Esta noche hay cena en el castillo.",
+			"Talía-Son sus hijos... Si él los llama, no puedo negarme.",
+			"Stephy-Esa carta no la escribió el rey. El rey habla dormido: «Talía, Sol, Luna». Y su esposa lo escucha.",
+			"Thomas-La reina. Celosa de una muchacha que ni siquiera eligió nada."]}),
+		paso(CAMINAR, {"actor": NodePath("../Sol"), "x": px(150), "speed": 110.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Luna"), "x": px(190), "speed": 110.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Secretario"), "x": px(230), "speed": 110.0}),
+		paso(OCULTAR, {"actor": NodePath("../Sol"), "seconds": 0.4}),
+		paso(OCULTAR, {"actor": NodePath("../Luna"), "seconds": 0.4}),
+		paso(OCULTAR, {"actor": NodePath("../Secretario"), "seconds": 0.4}),
+		paso(DECIR, {"lines": ["Jhon-Se llevó a los niños. Y esta noche vienen por ella.",
+			"Elliot-Al castillo. Antes que ellos."]}),
+	], {"start_on_ready": false, "start_at_x": 0.0, "requires_flag": "bd3_rey_vencido", "done_flag": "bd3_mensajero", "clear_radius": 0.0})
 	compuerta("Regreso", "bd3_regreso", ["../Rey"], [])
 	stephy(Vector2(px(560), mid + 5), ["Stephy-Mírala. Despertó sola, con dos hijos y sin saber de quién."])
 	finish("cuento3_despertar.tscn")
@@ -738,11 +835,11 @@ func escena_cocina_casa() -> void:
 		["adorno", "BolMasa", PB + "cocina/bol_masa.png", 10.0, 80.0],
 		["comida", "PanMesa", "pan", PB + "cocina/pan.png", 120.0, 60.0],
 		["adorno", "Verduras", PB + "cocina/verduras.png", -160.0, 70.0]])
-	mesa_cocina("MesaChica", px(1700), [
+	escondite(mesa_cocina("MesaChica", px(1700), [
 		["adorno", "Olla", PB + "cocina/olla.png", -42.0, 70.0],
-		["comida", "PanRebanado", "pan", PB + "cocina/pan_rebanado.png", 40.0, 64.0]], true)
+		["comida", "PanRebanado", "pan", PB + "cocina/pan_rebanado.png", 40.0, 64.0]], true), "leche")
 	mueble("SacoHarina", PB + "cocina/saco_harina.png", Vector2(px(1950), U + 30), 110.0, 10.0, true).set("drop_item", "pan")
-	leer("ListaCocina", px(1150), ["La lista de la cocinera: «Paños de lana, no de lino. Si llega un huso, al fuego.»"], "bd3_lista")
+	charla("E_ListaCocina", px(1150), ["Thomas-Hasta los paños son de lana. Si llega un huso a esta cocina, va derecho al fuego."])
 	enemigo(EB + "Soldado.tscn", "Montero_k", px(1300))
 	enemigo(EB + "SoldadoEscudo.tscn", "Montero_k2", px(1450), 20)
 	compuerta("CasaAbandonada", "bd3_rueca", ["../Abandono", "../Montero_k", "../Montero_k2"], [])
@@ -758,9 +855,10 @@ func escena_camino() -> void:
 	begin("Cuento3_Camino", "camino_castillo.png", true, "El camino al castillo",
 		"El rey habla dormido. Dice tres nombres.", AMB_BOSQUE, 590, 705)
 	stephy(Vector2(px(420), mid), ["Stephy-Esta parte me la sé de memoria. Ojalá no."])
-	relato("Suenos", ["En su castillo, el rey dice en sueños: «Talía... Sol... Luna». La reina lo oye.",
-		"Soborna al secretario y manda traer a los niños en nombre del rey. Ya están en la cocina.",
-		"Stephy-Quiere que el rey se los coma. ¡Rápido!"], "bd3_camino")
+	relato("Suenos", ["En su castillo, el rey dice en sueños: «Talía... Sol... Luna». La reina lo oye, y los celos no la dejan dormir.",
+		"Le pagó al secretario para saber adónde iba el rey de cacería. Le dictó la carta «del rey» que se llevó a los niños.",
+		"Stephy-No los quiere conocer: quiere que el cocinero los cocine y que el rey se los coma sin saberlo.",
+		"Thomas-Y después, la hoguera para Talía. ¡Rápido, al castillo!"], "bd3_camino")
 	enemigo(EB + "Soldado.tscn", "Montero1", px(800))
 	enemigo(EB + "SoldadoEscudo.tscn", "Montero2", px(950), 30)
 	enemigo(EB + "Soldado.tscn", "Montero3", px(1450))
@@ -789,7 +887,8 @@ func escena_patio_castillo() -> void:
 	enemigo(EB + "Soldado.tscn", "Guardia3", px(1320), -20)
 	enemigo(EB + "SoldadoEscudo.tscn", "Guardia4", px(1460), 15)
 	recoger("Pocion_pc", Vector2(px(860), mid + 25), {"item_id": "pocion", "key": "bd3_pocion_patio_castillo"})
-	leer("Edicto", px(1990), ["«Por orden de la reina: que nadie pregunte al rey adónde va de cacería.»"], "bd3_edicto")
+	charla("E_Edicto", px(1990), ["En el muro, un edicto: «Por orden de la reina: que nadie pregunte al rey adónde va de cacería.»",
+		"Thomas-Ella ya sabe adónde va."])
 	puerta("ChapterExit", PORTON, "cuento3_recibidor_castillo.tscn", "Entrada", "E · entrar al castillo")
 	volver("cuento3_camino.tscn")
 	finish("cuento3_patio_castillo.tscn")
@@ -832,14 +931,15 @@ func escena_trono() -> void:
 		"Todo se compra, hasta la lealtad de un secretario.", AMB_CASA, 640, 715)
 	lv.set("keep_chapter_exit_position", true)
 	puerta("ChapterExit", 175, "cuento3_recibidor_castillo.tscn", "DesdeTrono", "E · volver al recibidor")
-	var rey := npc(NB + "ReyNPC.tscn", "Rey", Vector2(px(1175), U + 4),
+	# El rey junto al trono y el secretario frente a él, conversando (se miran; el secretario le habla).
+	var rey_x := px(1175)
+	var rey := npc(NB + "ReyNPC.tscn", "Rey", Vector2(rey_x, U + 40),
 		["Rey-La reina dice que esta noche cenaremos algo especial. Está de buen humor. Hace años que no lo estaba."])
-	var rey_motion := rey.get_node_or_null("Motion")
-	if rey_motion != null:
-		rey_motion.set("standing_height", 380.0)
-	npc(NB + "Secretario.tscn", "Secretario", Vector2(px(640), mid - 6),
+	frente_a_frente(rey, -1.0)
+	var secretario := npc(NB + "Secretario.tscn", "Secretario", Vector2(rey_x - 210, U + 46),
 		["Secretario-La reina me pagó para saber adónde iba el rey de cacería. Yo solo escribo lo que me dictan."])
-	charla("E_Secretario", px(520), ["Secretario-La reina me dictó una carta en nombre del rey: «Traigan a los niños». Y se los llevó al cocinero.",
+	frente_a_frente(secretario, 1.0, true)
+	charla("E_Secretario", rey_x - 520, ["Secretario-La reina me dictó una carta en nombre del rey: «Traigan a los niños». Y se los llevó al cocinero.",
 		"Jhon-¿Y el rey no sabe nada?",
 		"Secretario-El rey nunca sabe nada. Por eso es rey."], "bd3_secretario")
 	enemigo(EB + "SoldadoEscudo.tscn", "Guardia_t1", px(1500))
@@ -860,30 +960,40 @@ func escena_cocina() -> void:
 	lv.set("keep_chapter_exit_position", true)
 	marca("DesdePatio", px(2030))
 	puerta("ChapterExit", 145, "cuento3_recibidor_castillo.tscn", "DesdeCocina", "E · volver al recibidor")
-	npc(NB + "ReinaNPC.tscn", "Reina", Vector2(px(780), U + 6),
+	# La reina, de frente al cocinero, le da la orden; él la escucha mirándola.
+	var reina := npc(NB + "ReinaNPC.tscn", "Reina", Vector2(px(860), U + 40),
 		["Reina-Tiernos, con laurel y cebolla. Y que el rey coma de lo suyo."])
-	npc(NB + "Cocinero.tscn", "Cocinero", Vector2(px(1050), U + 10),
+	frente_a_frente(reina, 1.0)
+	var cocinero := npc(NB + "Cocinero.tscn", "Cocinero", Vector2(px(1060), U + 44),
 		["Cocinero-Dos cabritos, laurel y cebolla, las verduras alrededor y la bandeja de ave encima. Así la reina no lo nota.",
 		"Cocinero-Arma tú el plato en la mesa de la derecha. A mí me tiemblan las manos."])
-	# Sol y Luna, junto al fogón, a punto de ser cocinados (el cocinero los esconde al armar el plato).
+	frente_a_frente(cocinero, -1.0)
+	# Sol y Luna, junto al fogón, a punto de ser cocinados: caminan un poco, asustados (el cocinero los esconde
+	# al armar el plato).
 	var ninos := Node2D.new(); ninos.name = "Ninos"; add(lv, ninos)
-	figura("Sol", "res://assets/npc/bella/Gemelos/sol.png", Vector2(px(1230), U + 6), 70.0, false, ninos)
-	figura("Luna", "res://assets/npc/bella/Gemelos/luna.png", Vector2(px(1300), U + 6), 64.0, false, ninos)
+	gemelo("Sol", Vector2(px(1250), U + 60), 45.0, ninos)
+	gemelo("Luna", Vector2(px(1330), U + 70), 45.0, ninos)
 	secuencia("Orden", [
 		paso(CAMARA, {"target": NodePath("../Reina"), "seconds": 1.0, "zoom": 1.1}),
 		paso(DECIR, {"lines": ["Reina-Cocinero: estos dos niños, tiernos, con laurel y cebolla. Servidos en la bandeja del rey.",
-			"Reina-Que mi esposo coma de lo suyo.",
-			"La reina sale. El cocinero mira a los niños y se le parte el corazón."]}),
+			"Cocinero-Majestad... son niños.",
+			"Reina-Son de una campesina que mi esposo visita de cacería. Que coma de lo suyo y no lo sepa.",
+			"Reina-Y cuando termine la cena, que traigan a la madre. Para ella habrá hoguera."]}),
+		# La reina sale de la cocina; el cocinero se queda mirando a los niños.
+		paso(CAMINAR, {"actor": NodePath("../Reina"), "x": px(150), "speed": 120.0}),
+		paso(OCULTAR, {"actor": NodePath("../Reina"), "seconds": 0.4}),
+		paso(MIRAR, {"actor": NodePath("../Cocinero"), "x": 1.0}),
+		paso(DECIR, {"lines": ["La reina sale. El cocinero mira a los niños y se le parte el corazón."]}),
 		paso(CAMARA_JUEGO, {"seconds": 0.6}),
 	], {"start_on_ready": false, "start_at_x": px(350), "done_flag": "bd3_orden", "clear_radius": 0.0})
 	charla("E_Receta", px(900), ["Cocinero-No puedo. Los escondo con mi mujer, en el patio de atrás, y cocino dos cabritos.",
 		"Cocinero-Cabritos, laurel y cebolla, verduras, y encima la bandeja de ave. Ármenlo ustedes en la mesa de la derecha."], "", "bd3_orden")
-	mesa_cocina("MesaTrabajo", px(560), [
+	escondite(mesa_cocina("MesaTrabajo", px(560), [
 		["adorno", "Tabla", PB + "cocina/tabla_cortar.png", -100.0, 95.0],
 		["adorno", "Cuchilla", PB + "cocina/cuchilla.png", -100.0, 70.0],
 		["adorno", "Carnes", PB + "cocina/carnes.png", 20.0, 130.0],
 		["comida", "PanMesa", "pan", PB + "cocina/pan.png", 120.0, 60.0],
-		["adorno", "Verduras", PB + "cocina/verduras.png", -160.0, 70.0]])
+		["adorno", "Verduras", PB + "cocina/verduras.png", -160.0, 70.0]]), "pocion")
 	mesa_cocina("MesaChica", px(1560), [
 		["adorno", "Olla", PB + "cocina/olla.png", -42.0, 70.0],
 		["adorno", "Laurel", PB + "cocina/cebollas_laurel.png", 40.0, 72.0]], true)
@@ -927,19 +1037,31 @@ func escena_comedor_castillo() -> void:
 	var cx := px(1380)
 	sillas(cx, MESA_BANQUETE, 3)
 	mesa_servida("MesaBanquete", cx, MESA_BANQUETE, platos_banquete(true))
-	var rey := npc(NB + "ReyNPC.tscn", "Rey", Vector2(cx - MESA_BANQUETE * 0.5 - 150, U + 10),
+	# El rey y la reina no están hasta que la cena sale de la cocina: entonces el rey llega caminando desde el salón del
+	# trono (por la puerta de la izquierda) y la reina entra desde la cocina (derecha) y va hasta él.
+	var silla_rey := cx - MESA_BANQUETE * 0.5 - 150
+	var rey := npc(NB + "ReyNPC.tscn", "Rey", Vector2(px(135), U + 40),
 		["Rey-Este cordero está tierno. ¿Dónde están mis... ? No. Nada."])
-	var rey_motion := rey.get_node_or_null("Motion")
-	if rey_motion != null:
-		rey_motion.set("standing_height", 380.0)
-	npc(NB + "ReinaNPC.tscn", "Reina", Vector2(cx + MESA_BANQUETE * 0.5 + 60, U + 10),
+	(rey as Node2D).visible = false
+	var reina := npc(NB + "ReinaNPC.tscn", "Reina", Vector2(W - 160, U + 46),
 		["Reina-Come, esposo mío. Come, que de lo tuyo comes."])
+	(reina as Node2D).visible = false
+	frente_a_frente(rey, 1.0)
+	frente_a_frente(reina, -1.0)
 	stephy(Vector2(px(380), mid), ["Stephy-Mírenlo comer. Los que toman lo que quieren siempre comen tranquilos."])
-	charla("E_Esperan", px(450), ["La mesa está puesta. El rey y la reina esperan la bandeja.",
-		"Thomas-La bandeja sale de la cocina. Ahí están los niños."], "", "")
+	charla("E_Esperan", px(450), ["La mesa está puesta para el rey, pero todavía no hay cena.",
+		"Thomas-La cena sale de la cocina. Ahí están los niños."], "", "")
 	secuencia("Banquete", [
 		paso(CAMARA, {"x": cx, "seconds": 1.2, "zoom": 1.05}),
-		paso(DECIR, {"lines": ["La reina sirve ella misma la bandeja del rey.",
+		paso(MOSTRAR, {"actor": NodePath("../Rey"), "seconds": 0.5}),
+		paso(DECIR, {"lines": ["El rey baja del salón del trono a cenar."]}),
+		paso(CAMINAR, {"actor": NodePath("../Rey"), "x": silla_rey, "speed": 170.0}),
+		paso(MIRAR, {"actor": NodePath("../Rey"), "x": 1.0}),
+		paso(MOSTRAR, {"actor": NodePath("../Reina"), "seconds": 0.5}),
+		paso(CAMINAR, {"actor": NodePath("../Reina"), "x": silla_rey + 190, "speed": 230.0}),
+		paso(MIRAR, {"actor": NodePath("../Reina"), "x": -1.0}),
+		paso(CAMARA, {"x": silla_rey + 95, "seconds": 1.0, "zoom": 1.15}),
+		paso(DECIR, {"lines": ["La reina trae ella misma la bandeja del rey y se la deja delante.",
 			"Reina-Come, esposo mío. Come, que de lo tuyo comes.",
 			"Thomas-(bajo) Cree que le sirvió a sus hijos. Son cabritos.",
 			"Reina-Y ahora, que traigan a la del campo. Que enciendan la hoguera en el patio de atrás.",
@@ -969,22 +1091,29 @@ func escena_patio() -> void:
 	# Sol y Luna, escondidos junto a la leña con la mujer del cocinero.
 	# Caminan de a poco cerca de la leña (NPC con su animación de caminar).
 	var ninos := Node2D.new(); ninos.name = "Ninos"; add(lv, ninos)
-	for nino in [["Sol", px(560)], ["Luna", px(650)]]:
-		var n: Node = (load(NB + nino[0] + ".tscn") as PackedScene).instantiate()
-		n.name = nino[0]
-		(n as Node2D).position = Vector2(nino[1], U + 8)
-		ninos.add_child(n)
-		n.owner = lv
+	gemelo("Sol", Vector2(px(560), pies() - 70), 60.0, ninos)
+	gemelo("Luna", Vector2(px(650), pies() - 60), 60.0, ninos)
+	# La mujer del cocinero (una aldeana) cuida a Sol y Luna en el patio de atrás, después de que el cocinero los esconde.
+	var mujer: Node = (load(S + "characters/npc/NPC_Vecina.tscn") as PackedScene).instantiate()
+	mujer.name = "MujerCocinero"
+	# La aldeana tiene los pies 122 px más abajo que su posición (su dibujo): quedan junto a los niños.
+	(mujer as Node2D).position = Vector2(px(470), pies() - 75 - 122)
+	add(ninos, mujer)
+	mujer.set("dialogue_lines", _sa(["Mujer del cocinero-Shh. Aquí detrás de la leña nadie los ve. Mi marido me los trajo envueltos en el delantal.",
+		"Mujer del cocinero-Si la reina pregunta, aquí solo hay leña y una vieja tonta."]))
+	mujer.set("speaker_label", "Mujer del cocinero")
+	mujer.set("repeatable", true)
+	frente_a_frente(mujer, 1.0)
 	charla("E_Escondidos", px(450), ["Detrás de la leña, la mujer del cocinero esconde a Sol y Luna.",
 		"Stephy-Vivos. Eso es lo único que importa ahora."], "", "bd3_cocina")
 	charla("E_Antes", px(800), ["El patio está vacío. Contra el muro, alguien apila leña.",
 		"Thomas-La bandeja tiene que llegar al comedor primero."])
-	npc(NB + "Talia.tscn", "Talia", Vector2(px(1000), mid - 10),
+	npc(NB + "Talia.tscn", "Talia", Vector2(px(1000), pies() - 10),
 		["Talía-Si grito más fuerte, quizá me oiga alguien."])
 	charla("E_Hoguera", px(820), ["Traen a Talía de los brazos hasta la hoguera.",
 		"Talía-Déjenme quitarme la ropa antes. Es de seda: no merece arder.",
 		"Con cada prenda que se quita, Talía grita, para que alguien la oiga."], "bd3_patio", "bd3_festin")
-	var reina := inst(EB + "Reina.tscn", "Reina", Vector2(px(1500), mid))
+	var reina := inst(EB + "Reina.tscn", "Reina", Vector2(px(1500), mid - 25))
 	reina.set("dormant", true)
 	reina.set("arena_min_x", 150.0)
 	reina.set("arena_max_x", W - 150.0)
@@ -1005,9 +1134,9 @@ func escena_patio() -> void:
 	fin.set("lines", _sa(["La reina cae junto a la hoguera que mandó encender."]))
 	add(lv, fin)
 	# DESENLACE: llega el rey, el cocinero le muestra a los niños, Sol y Luna van con su madre → fin del capítulo.
-	var rey_final := npc(NB + "ReyNPC.tscn", "ReyFinal", Vector2(px(300), mid - 5), [])
+	var rey_final := npc(NB + "ReyNPC.tscn", "ReyFinal", Vector2(px(300), pies() - 15), [])
 	(rey_final as Node2D).visible = false
-	var cocinero_final := npc(NB + "Cocinero.tscn", "CocineroFinal", Vector2(px(470), mid + 10), [])
+	var cocinero_final := npc(NB + "Cocinero.tscn", "CocineroFinal", Vector2(px(470), pies()), [])
 	(cocinero_final as Node2D).visible = false
 	secuencia("Desenlace", [
 		paso(ESPERAR, {"seconds": 0.8}),

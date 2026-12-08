@@ -8,7 +8,7 @@ extends Node
 ##   - Caminar la gasta despacio (sin pelear, tarda más de un minuto en cansarse).
 ##   - QUIETO y sin atacar la recupera: una barra vacía se llena en unos 8-10 s (más rápido mientras más rato descansa).
 ##   - Cansado, cada esfuerzo cuesta más. Comer (pan, empanada, sopa, mate...) la recupera de golpe.
-##   Cansado (60+ de cansancio): -10% de velocidad y de daño. Agotado (85+): -25% de ambos.
+##   Cansado (60+ de cansancio): -10% de daño. Agotado (85+): -25% de daño y de velocidad (solo ahí se frena).
 ## MIEDO (0-100): sube cerca del lobo final, con la vida baja o rodeado de enemigos; baja solo cuando pasa el
 ##   peligro (o con mate, leche y el sello de sanación). Asustado (50+): -10% de daño. Aterrado (80+): -20%.
 ## MEJORAS (sellos, se guardan con la partida): habilidad (+10% de daño), combo (+4 al 3er golpe)
@@ -193,12 +193,10 @@ func _is_hero(player: Node) -> bool:
 func speed_multiplier(player: Node) -> float:
 	if not _is_hero(player):
 		return 1.0
+	# Solo el agotamiento extremo frena al personaje (cansado camina y corre normal; el daño sí baja).
 	var factor := 1.0
-	var value := fatigue()
-	if value >= EXHAUSTED_AT:
+	if fatigue() >= EXHAUSTED_AT:
 		factor *= 0.75
-	elif value >= TIRED_AT:
-		factor *= 0.9
 	return factor
 
 

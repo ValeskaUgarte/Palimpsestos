@@ -1,7 +1,9 @@
 @tool
 extends Node2D
 ## Obstáculo para saltar (piedra o tronco). El nodo está parado en el suelo.
-## Bloquea al jugador mientras camina; si salta con suficiente altura (clear_height) lo pasa por encima.
+## Bloquea al jugador mientras camina (a lo ancho del tronco); si salta con suficiente altura (clear_height) lo pasa por
+## encima. En el aire sobre el obstáculo avanza al menos a cross_assist_speed (si ya va más rápido no se lo empuja), y si
+## cae encima baja deslizándose al otro lado a esa velocidad (no vuelve atrás ni se teletransporta).
 ## En el editor se ve el dibujo y un recuadro amarillo con la zona que bloquea.
 
 @export var texture: Texture2D:
@@ -20,9 +22,13 @@ extends Node2D
 @export var clear_height: float = 45.0
 ## Mitad del ancho de la zona que bloquea (si es 0 se calcula del dibujo).
 @export var half_width: float = 0.0
+## Velocidad mínima (px/s) con que el personaje cruza por encima del obstáculo. Solo se completa lo que le falte a su
+## propia velocidad (caminando suma un poco; corriendo, nada).
+@export var cross_assist_speed: float = 250.0
 
 var _sprite: Sprite2D
 var _sides: Dictionary = {}  # id del personaje -> lado por el que llegó (-1 izquierda, 1 derecha)
+var _crossing: Dictionary = {}  # id del personaje -> true mientras pasa por encima saltando
 
 
 func _ready() -> void:
@@ -61,13 +67,13 @@ func _draw() -> void:
 		draw_rect(Rect2(-half, -clear_height, half * 2.0, clear_height), Color(1, 0.9, 0.2, 0.25), false, 2.0)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	var half: float = _zone_half_width()
 	# Bloquea a CADA personaje (el que controla el jugador y los acompañantes), cada uno con su lado de origen.
 	for actor in _actors():
-		_block(actor as Node2D, half)
+		_block(actor as Node2D, half, delta)
 
 
 func _actors() -> Array:
@@ -78,7 +84,7 @@ func _actors() -> Array:
 	return list
 
 
-func _block(actor: Node2D, half: float) -> void:
+func _block(actor: Node2D, half: float, delta: float) -> void:
 	if actor == null or not is_instance_valid(actor):
 		return
 	var shape := actor.get_node_or_null("CollisionShape2D") as CollisionShape2D
@@ -89,11 +95,22 @@ func _block(actor: Node2D, half: float) -> void:
 	var dx: float = foot_x - global_position.x
 	if absf(dx) >= half:
 		_sides[id] = signf(dx)
+		_crossing.erase(id)
 		return
+	var side: float = float(_sides.get(id, -1.0))
+	var own: float = 0.0
+	if actor is CharacterBody2D:
+		own = (actor as CharacterBody2D).velocity.x * -side
 	if float(actor.get("jump_height")) >= clear_height:
+		# Saltando sobre el obstáculo: solo se completa lo que le falta para cruzar a cross_assist_speed.
+		_crossing[id] = true
+		actor.global_position.x += -side * clampf(cross_assist_speed - maxf(own, 0.0), 0.0, cross_assist_speed) * delta
+		return
+	if _crossing.get(id, false):
+		# Cayó encima después de saltar: baja deslizándose hacia el otro lado (sigue "cruzando" hasta salir de la zona).
+		actor.global_position.x += -side * maxf(cross_assist_speed - maxf(own, 0.0), 0.0) * delta
 		return
 	# Choca: lo devuelve al lado por el que venía.
-	var side: float = float(_sides.get(id, -1.0))
 	var edge: float = global_position.x + side * half
 	actor.global_position.x += edge - foot_x
 	if actor.get("_locomotion") != null:

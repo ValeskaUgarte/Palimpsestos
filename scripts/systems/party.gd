@@ -94,7 +94,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif pad.button_index == JOY_BUTTON_DPAD_RIGHT:
 			get_viewport().set_input_as_handled()
 			_cycle(1)
-		# L1 = siguiente personaje (la cruceta sigue funcionando; R1/L2 abren el mapa).
+		# L1 = siguiente personaje (la cruceta sigue funcionando; Select/L2 abren el mapa; R1 es el poder).
 		elif pad.button_index == JOY_BUTTON_LEFT_SHOULDER:
 			get_viewport().set_input_as_handled()
 			_cycle(1)

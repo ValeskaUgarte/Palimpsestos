@@ -1546,4 +1546,7 @@ animation_feet = {
 "run": Vector2(121, 219),
 "walk": Vector2(126, 221)
 }
+frame_feet = {
+"jump": [Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 215), Vector2(136, 181), Vector2(136, 159), Vector2(136, 153), Vector2(136, 159), Vector2(136, 177), Vector2(136, 232), Vector2(136, 231), Vector2(136, 230), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231)]
+}
 character_height = 329.0

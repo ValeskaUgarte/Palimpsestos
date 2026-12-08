@@ -19,6 +19,12 @@ extends Node
 ## Lo que dicen al levantarse.
 @export var closing_lines: Array[String] = []
 @export var player_path: NodePath = ^"../Elliot"
+## CÁMARA: empieza de cerca sobre el grupo tendido y va a cada uno mientras se levanta; al final vuelve al juego.
+@export_range(1.0, 2.5, 0.05) var close_zoom: float = 1.35
+## Segundos que tarda la cámara en ir de uno al siguiente.
+@export_range(0.2, 3.0, 0.1) var pan_time: float = 0.9
+## Altura (px sobre los pies) a la que apunta la cámara.
+@export var focus_height: float = 120.0
 
 var _player: Node2D
 var _black: ColorRect
@@ -26,6 +32,9 @@ var _layer: CanvasLayer
 var _skipped: bool = false
 var _running: bool = false
 var _lying: Dictionary = {}
+var _camera: Camera2D
+var _base_zoom: Vector2 = Vector2.ONE
+var _game_center: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -33,7 +42,9 @@ func _ready() -> void:
 	if not enabled or not GameSession.enabled:
 		return
 	_player = get_node_or_null(player_path) as Node2D
-	var key := "despertar|" + GameSession.dialogue_key(GameSession.level_path_of(self), String(name), str(intro_lines.size()))
+	# "despertar2": la versión con las animaciones de levantarse (la anterior, de pantalla negra, ya quedó vista en
+	# partidas viejas y no se volvía a ver).
+	var key := "despertar2|" + GameSession.dialogue_key(GameSession.level_path_of(self), String(name), str(intro_lines.size()))
 	if GameSession.dialogue_seen(key):
 		return
 	var part: int = GameSession.part_for_scene(get_parent())
@@ -72,6 +83,7 @@ func _run() -> void:
 		return
 	for path in sleepers:
 		_lie_down(get_node_or_null(path) as Node2D)
+	_make_camera()
 	# Se aclara la pantalla: el grupo se ve tendido mientras se lee la introducción.
 	if not _skipped:
 		var fade := create_tween()
@@ -88,6 +100,10 @@ func _run() -> void:
 		var actor := get_node_or_null(path) as Node2D
 		if actor == null:
 			continue
+		if not _skipped:
+			await _pan_to(_focus_point(actor), close_zoom)
+			if not is_inside_tree():
+				return
 		var length := _get_up(actor)
 		if not _skipped:
 			await _wait(maxf(wake_gap, length * 0.6))
@@ -98,6 +114,11 @@ func _run() -> void:
 		return
 	for path in sleepers:
 		_finish_up(get_node_or_null(path) as Node2D)
+	if not _skipped:
+		await _pan_to(_game_center, 1.0)
+		if not is_inside_tree():
+			return
+	_release_camera()
 	_running = false
 	_skipped = false
 	await _say(closing_lines)
@@ -105,6 +126,66 @@ func _run() -> void:
 		_player.set("input_locked", false)
 	if is_instance_valid(_layer):
 		_layer.queue_free()
+
+
+# --- Cámara de la escena -----------------------------------------------------------------------------------------
+# Copia zoom y límites de la cámara del juego y arranca de cerca, centrada en el grupo tendido.
+func _make_camera() -> void:
+	var game_cam := get_viewport().get_camera_2d()
+	_base_zoom = game_cam.zoom if game_cam != null else Vector2.ONE
+	_game_center = game_cam.get_screen_center_position() if game_cam != null else Vector2.ZERO
+	_camera = Camera2D.new()
+	_camera.name = "DespertarCamera"
+	if game_cam != null:
+		_camera.limit_left = game_cam.limit_left
+		_camera.limit_right = game_cam.limit_right
+		_camera.limit_top = game_cam.limit_top
+		_camera.limit_bottom = game_cam.limit_bottom
+	get_parent().add_child(_camera)
+	var center := Vector2.ZERO
+	var count := 0
+	for path in sleepers:
+		var actor := get_node_or_null(path) as Node2D
+		if actor != null:
+			center += _focus_point(actor)
+			count += 1
+	_camera.global_position = center / float(count) if count > 0 else _game_center
+	_camera.zoom = _base_zoom * maxf(1.0, close_zoom * 0.75)
+	_camera.make_current()
+	_camera.reset_smoothing()
+
+
+func _focus_point(actor: Node2D) -> Vector2:
+	var ground: Vector2 = actor.call("ground_position") if actor.has_method("ground_position") else actor.global_position
+	return ground - Vector2(0.0, focus_height)
+
+
+func _pan_to(point: Vector2, zoom_factor: float) -> void:
+	if _camera == null:
+		return
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(_camera, "global_position", point, pan_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(_camera, "zoom", _base_zoom * zoom_factor, pan_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await _wait(pan_time)
+	if tween.is_valid():
+		tween.kill()
+
+
+# Vuelve a la cámara del grupo (la del jugador o la del grupo).
+func _release_camera() -> void:
+	if _camera == null:
+		return
+	var own: Camera2D = null
+	if _player != null:
+		own = _player.get_node_or_null("Camera2D") as Camera2D
+	var party := get_tree().get_first_node_in_group("party")
+	if party != null and party.get("_camera") is Camera2D:
+		own = party.get("_camera")
+	if own != null:
+		own.make_current()
+		own.reset_smoothing()
+	_camera.queue_free()
+	_camera = null
 
 
 func _say(lines: Array[String]) -> void:

@@ -1,15 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Resource" path="res://resources/audio/bella_exterior.tres" id="amb_bella"]
 [ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_8nys7"]
-[ext_resource type="Texture2D" path="res://assets/escenas/cuento3/patio_castillo.png" id="2_tjw5n"]
-[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="3_gps6e"]
-[ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="4_m5mf2"]
-[ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/SoldadoEscudo.tscn" id="5_tpq6a"]
-[ext_resource type="Script" path="res://scripts/characters/enemy_ai.gd" id="6_kc8ir"]
-[ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/Soldado.tscn" id="7_j6u08"]
-[ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="8_8vhrx"]
-[ext_resource type="Texture2D" path="res://assets/ui/pack_gotico/obj_pergamino.png" id="9_d1xot"]
+[ext_resource type="Resource" path="res://resources/audio/bella_exterior.tres" id="2_tjw5n"]
+[ext_resource type="Texture2D" path="res://assets/escenas/cuento3/patio_castillo.png" id="3_gps6e"]
+[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="4_m5mf2"]
+[ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="5_tpq6a"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/SoldadoEscudo.tscn" id="6_kc8ir"]
+[ext_resource type="Script" path="res://scripts/characters/enemy_ai.gd" id="7_j6u08"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/Soldado.tscn" id="8_8vhrx"]
+[ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="9_d1xot"]
 [ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="10_pq2py"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="11_wuep7"]
 [ext_resource type="Script" path="res://scripts/characters/player.gd" id="12_b31b1"]
@@ -32,95 +31,98 @@ size = Vector2(40, 1100)
 size = Vector2(140, 420)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_taday"]
-size = Vector2(170, 300)
+size = Vector2(140, 420)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4h3m6"]
+size = Vector2(170, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gj631"]
 size = Vector2(60, 1000)
 
-[node name="Cuento3_PatioCastillo" type="Node2D" unique_id=912574354]
+[node name="Cuento3_PatioCastillo" type="Node2D" unique_id=1746019893]
 script = ExtResource("1_8nys7")
-ambience_profile = ExtResource("amb_bella")
 camera_bounds = Rect2(0, -400, 2388, 796)
+ambience_profile = ExtResource("2_tjw5n")
 interior = true
 fog_zones = PackedVector2Array()
 fog_zone_densities = PackedFloat32Array()
 rain_zones = PackedVector2Array()
 keep_chapter_exit_position = true
 
-[node name="Ground" type="ColorRect" parent="." unique_id=1397186870]
+[node name="Ground" type="ColorRect" parent="." unique_id=511040886]
 offset_left = -200.0
 offset_top = -420.0
 offset_right = 2588.0
 offset_bottom = 440.0
 color = Color(0.09, 0.06, 0.05, 1)
 
-[node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=841527282]
+[node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=261565167]
 position = Vector2(200, 43)
 scale = Vector2(1.0994475, 1.0994475)
-texture = ExtResource("2_tjw5n")
+texture = ExtResource("3_gps6e")
 centered = false
 
-[node name="Walls" type="Node2D" parent="." unique_id=1101517506]
+[node name="Walls" type="Node2D" parent="." unique_id=2127062034]
 
-[node name="WallTop" type="StaticBody2D" parent="Walls" unique_id=1026826191]
+[node name="WallTop" type="StaticBody2D" parent="Walls" unique_id=1847242843]
 position = Vector2(0, -400)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop" unique_id=1951859298]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop" unique_id=610969013]
 position = Vector2(1194, 0)
 shape = SubResource("RectangleShape2D_2jlpn")
 
-[node name="WallBottom" type="StaticBody2D" parent="Walls" unique_id=159050220]
+[node name="WallBottom" type="StaticBody2D" parent="Walls" unique_id=1619087239]
 position = Vector2(0, 400)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom" unique_id=32270392]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom" unique_id=862876424]
 position = Vector2(1194, 0)
 shape = SubResource("RectangleShape2D_2jlpn")
 
-[node name="WallLeft" type="StaticBody2D" parent="Walls" unique_id=1739503436]
+[node name="WallLeft" type="StaticBody2D" parent="Walls" unique_id=1935873222]
 position = Vector2(-20, 0)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft" unique_id=2143140957]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft" unique_id=554409295]
 shape = SubResource("RectangleShape2D_2l4t6")
 
-[node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=1315315301]
+[node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=1542722615]
 position = Vector2(2408, 0)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=335516741]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=462379785]
 shape = SubResource("RectangleShape2D_2l4t6")
 
-[node name="WalkablePath" type="StaticBody2D" parent="." unique_id=1396424717]
+[node name="WalkablePath" type="StaticBody2D" parent="." unique_id=1183631242]
 collision_mask = 0
-script = ExtResource("3_gps6e")
+script = ExtResource("4_m5mf2")
 upper_edge = PackedVector2Array(-250, 95.76243, 2638, 95.76243)
 lower_edge = PackedVector2Array(-250, 337.64087, 2638, 337.64087)
 
-[node name="Entrada" type="Marker2D" parent="." unique_id=1957706274]
+[node name="Entrada" type="Marker2D" parent="." unique_id=2089684161]
 position = Vector2(300, 216.70166)
 
-[node name="DesdeAdelante" type="Marker2D" parent="." unique_id=2086815184]
+[node name="DesdeAdelante" type="Marker2D" parent="." unique_id=694703451]
 position = Vector2(2058, 216.70166)
 
-[node name="DesdeCastillo" type="Marker2D" parent="." unique_id=1789084029]
+[node name="DesdeCastillo" type="Marker2D" parent="." unique_id=112076591]
 position = Vector2(1833.8784, 216.70166)
 
-[node name="E_Patio" type="Area2D" parent="." unique_id=351575198]
+[node name="E_Patio" type="Area2D" parent="." unique_id=493556856]
 position = Vector2(615.6906, 75.76243)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("4_m5mf2")
+script = ExtResource("5_tpq6a")
 conversation_lines = Array[String](["«¡Nadie entra! Órdenes de la reina.»"])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Patio" unique_id=884130111]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Patio" unique_id=236225091]
 shape = SubResource("RectangleShape2D_r7sg6")
 
-[node name="Guardia1" type="CharacterBody2D" parent="." unique_id=527358906 instance=ExtResource("5_tpq6a")]
+[node name="Guardia1" type="CharacterBody2D" parent="." unique_id=703421496 instance=ExtResource("6_kc8ir")]
 position = Vector2(1154.4199, 216.70166)
 collision_layer = 4
-script = ExtResource("6_kc8ir")
+script = ExtResource("7_j6u08")
 speed = 80.0
 attack_damage = 14
 attack_range = 100.0
@@ -128,30 +130,30 @@ impact_resistance = 0.3
 block_chance = 0.45
 patrol_range = 120.0
 
-[node name="Guardia2" type="CharacterBody2D" parent="." unique_id=2137530943 instance=ExtResource("7_j6u08")]
+[node name="Guardia2" type="CharacterBody2D" parent="." unique_id=1326584883 instance=ExtResource("8_8vhrx")]
 position = Vector2(1297.348, 246.70166)
 collision_layer = 4
-script = ExtResource("6_kc8ir")
+script = ExtResource("7_j6u08")
 speed = 95.0
 attack_damage = 12
 attack_range = 100.0
 heavy_attack_chance = 0.15
 patrol_range = 160.0
 
-[node name="Guardia3" type="CharacterBody2D" parent="." unique_id=304070480 instance=ExtResource("7_j6u08")]
+[node name="Guardia3" type="CharacterBody2D" parent="." unique_id=91701209 instance=ExtResource("8_8vhrx")]
 position = Vector2(1451.2708, 196.70166)
 collision_layer = 4
-script = ExtResource("6_kc8ir")
+script = ExtResource("7_j6u08")
 speed = 95.0
 attack_damage = 12
 attack_range = 100.0
 heavy_attack_chance = 0.15
 patrol_range = 160.0
 
-[node name="Guardia4" type="CharacterBody2D" parent="." unique_id=152846907 instance=ExtResource("5_tpq6a")]
+[node name="Guardia4" type="CharacterBody2D" parent="." unique_id=869581229 instance=ExtResource("6_kc8ir")]
 position = Vector2(1605.1934, 231.70166)
 collision_layer = 4
-script = ExtResource("6_kc8ir")
+script = ExtResource("7_j6u08")
 speed = 80.0
 attack_damage = 14
 attack_range = 100.0
@@ -159,25 +161,25 @@ impact_resistance = 0.3
 block_chance = 0.45
 patrol_range = 120.0
 
-[node name="Pocion_pc" type="Area2D" parent="." unique_id=1181629130]
+[node name="Pocion_pc" type="Area2D" parent="." unique_id=990072146]
 position = Vector2(945.52484, 241.70166)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("8_8vhrx")
+script = ExtResource("9_d1xot")
 item_id = "pocion"
 key = "bd3_pocion_patio_castillo"
 
-[node name="Edicto" type="Area2D" parent="." unique_id=1923452408]
-position = Vector2(2187.9006, 216.70166)
+[node name="E_Edicto" type="Area2D" parent="." unique_id=1604768239]
+position = Vector2(2187.9006, 75.76243)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("8_8vhrx")
-lines = Array[String](["«Por orden de la reina: que nadie pregunte al rey adónde va de cacería.»"])
-key = "bd3_edicto"
-icon_texture = ExtResource("9_d1xot")
-draw_width = 56.0
+script = ExtResource("5_tpq6a")
+conversation_lines = Array[String](["En el muro, un edicto: «Por orden de la reina: que nadie pregunte al rey adónde va de cacería.»", "Thomas-Ella ya sabe adónde va."])
 
-[node name="ChapterExit" type="Area2D" parent="." unique_id=190654884]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Edicto" unique_id=1635511607]
+shape = SubResource("RectangleShape2D_taday")
+
+[node name="ChapterExit" type="Area2D" parent="." unique_id=1774606707]
 position = Vector2(1833.8784, 216.70166)
 collision_layer = 0
 collision_mask = 2
@@ -187,10 +189,10 @@ arrive_at = "Entrada"
 interact_to_enter = true
 door_hint = "E · entrar al castillo"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit" unique_id=353597786]
-shape = SubResource("RectangleShape2D_taday")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit" unique_id=749763645]
+shape = SubResource("RectangleShape2D_4h3m6")
 
-[node name="Volver" type="Area2D" parent="." unique_id=1799942088]
+[node name="Volver" type="Area2D" parent="." unique_id=1638657205]
 position = Vector2(30, 20)
 collision_layer = 0
 collision_mask = 2
@@ -199,8 +201,8 @@ next_scene_path = "res://scenes/levels/cuento3_camino.tscn"
 arrive_at = "DesdeAdelante"
 arrive_facing = -1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Volver" unique_id=1230375866]
-shape = SubResource("RectangleShape2D_4h3m6")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Volver" unique_id=1243315595]
+shape = SubResource("RectangleShape2D_gj631")
 
 [node name="Elliot" type="CharacterBody2D" parent="." unique_id=760189373 instance=ExtResource("11_wuep7")]
 position = Vector2(300, 216.70166)
@@ -227,7 +229,7 @@ follow_target_path = NodePath("../Elliot")
 [node name="HUD" type="CanvasLayer" parent="." unique_id=654659599 instance=ExtResource("15_a68xn")]
 script = ExtResource("16_0v63i")
 
-[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1406020403 instance=ExtResource("17_f6hfq")]
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1427432934 instance=ExtResource("17_f6hfq")]
 script = ExtResource("18_d0bug")
 
 [node name="ChapterPresentation" type="CanvasLayer" parent="." unique_id=2107301005 instance=ExtResource("19_c8am6")]

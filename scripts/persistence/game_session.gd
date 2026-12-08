@@ -32,7 +32,7 @@ const PARTS := [
 	# Bosque → casa de Talía → su recibidor (comedor, hilandería, dormitorio) → camino → castillo: patio, recibidor
 	# (trono, cocina, salón comedor) → patio de Sol y Luna. cuento3_despertar (el dormitorio nueve meses después) y
 	# cuento3_cocina_casa se entran desde el recibidor de Talía y no son tramos propios del mapa.
-	{"story": 3, "level": "res://scenes/levels/cuento3_bosque.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El bosque de los rosales", "sub": "Después del temblor, otra página.", "mark": 0.04},
+	{"story": 3, "level": "res://scenes/levels/cuento3_bosque.tscn", "from": 0.0, "to": 2388.0, "start": 580.0, "title": "El bosque de los rosales", "sub": "Después del temblor, otra página.", "mark": 0.04},
 	{"story": 3, "level": "res://scenes/levels/cuento3_casa.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "La casa del gran señor", "sub": "Los sabios leyeron un peligro en el lino.", "mark": 0.115},
 	{"story": 3, "level": "res://scenes/levels/cuento3_recibidor.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El recibidor de Talía", "sub": "Tres puertas. Detrás de una, alguien duerme.", "mark": 0.19},
 	{"story": 3, "level": "res://scenes/levels/cuento3_comedor.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El comedor del gran señor", "sub": "Una mesa larga, una ventana, una vieja que pasa.", "mark": 0.265},

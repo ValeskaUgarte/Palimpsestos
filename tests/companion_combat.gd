@@ -37,6 +37,10 @@ func run() -> void:
 		ally.take_damage(1)
 		check(ally.anim.animation == &"hurt", character + ": falta reacción al daño")
 		ally._physics_process(0.4)
+		# La reacción al golpe ("hurt") se ve entera, a los FPS del editor: al terminar, vuelve al reposo.
+		check(not ally.is_attacking and (ally.anim.animation == &"idle" or ally._hurt_clip_playing()), character + ": queda en un estado raro tras el golpe")
+		ally.anim.stop()
+		ally._physics_process(0.016)
 		check(ally.anim.animation == &"idle" and not ally.is_attacking, character + ": no recupera reposo")
 		await create_timer(0.15).timeout
 		check(ally.anim.modulate == Color.WHITE, character + ": flash no se recupera")

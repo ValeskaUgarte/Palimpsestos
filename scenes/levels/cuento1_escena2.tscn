@@ -225,7 +225,7 @@ scale = Vector2(0.22635135, 0.22635135)
 animation = &"idle"
 
 [node name="Caperucita" parent="." unique_id=216227411 instance=ExtResource("caperucita")]
-position = Vector2(4740, 144)
+position = Vector2(4150, 288)
 dialogue_lines = Array[String](["Caperucita-Mamá me dio un pastel y una botella para mi abuelita. Salí de casa esa misma mañana.", "Caperucita-Entré en el bosque y allí me crucé con un lobo muy educado, que me saludó con muy buenos modales.", "Caperucita-Me dijo: «Mira qué flores tan bonitas». Y me aparté del camino a recogerlas.", "Caperucita-Así cuento siempre mi cuento: primero la casa, después el bosque y al final las flores."])
 repeatable = true
 followup_lines = Array[String](["Caperucita-¿Mi abuelita te mandó volver? Entonces la roca debe de saber algo que yo no recuerdo.", "Caperucita-Cuéntale mi cuento tal como lo cuento yo: primero la casa, después el bosque y al final las flores. Anda, pruébala; yo vigilo el camino.", "Jhon-Elliot, mira la roca de la cueva... Hay algo extraño en ella."])
@@ -237,6 +237,8 @@ finish_flag = "caperucita_cuento_oido"
 position = Vector2(7.376682, -121.18834)
 scale = Vector2(1.0538117, 1.0538117)
 animation = &"idle"
+wander_range = 40.0
+run_chance = 0.0
 
 [node name="Abuelita" parent="." unique_id=978886099 instance=ExtResource("abuelita")]
 position = Vector2(10640, 278)
@@ -265,42 +267,36 @@ position = Vector2(900, 262)
 region = Rect2(1188, 62, 251, 119)
 target_height = 165.0
 clear_height = 10.0
-half_width = 10.0
 
 [node name="Piedra2_losa" parent="." unique_id=527601049 instance=ExtResource("jump_obstacle")]
 position = Vector2(2350, 262)
 region = Rect2(1481, 59, 250, 113)
 target_height = 160.0
 clear_height = 10.0
-half_width = 10.0
 
 [node name="Piedra3_roca" parent="." unique_id=2100022941 instance=ExtResource("jump_obstacle")]
 position = Vector2(3150, 262)
 region = Rect2(1937, 96, 219, 89)
 target_height = 145.0
 clear_height = 10.0
-half_width = 10.0
 
 [node name="Piedra4_plana" parent="." unique_id=1520082281 instance=ExtResource("jump_obstacle")]
 position = Vector2(4700, 262)
 region = Rect2(1188, 62, 251, 119)
 target_height = 165.0
 clear_height = 10.0
-half_width = 10.0
 
 [node name="Piedra5_losa" parent="." unique_id=519769608 instance=ExtResource("jump_obstacle")]
 position = Vector2(7350, 262)
 region = Rect2(1481, 59, 250, 113)
 target_height = 160.0
 clear_height = 10.0
-half_width = 10.0
 
 [node name="Piedra7_roca" parent="." unique_id=328471377 instance=ExtResource("jump_obstacle")]
-position = Vector2(10262, 262)
+position = Vector2(9950, 262)
 region = Rect2(1937, 96, 219, 89)
 target_height = 145.0
 clear_height = 10.0
-half_width = 10.0
 
 [node name="HUD" parent="." unique_id=2049749602 instance=ExtResource("hud")]
 

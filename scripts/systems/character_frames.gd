@@ -89,6 +89,23 @@ func uses_editor_pose() -> bool:
 	return sprite_scale > 0.0
 
 
+## Cuadros de una animación (el salto) en que el dibujo está en el aire, según frame_feet: los pies más arriba que en el
+## cuadro 0. Devuelve Vector2i(primero, último) o (-1, -1) si no tiene pies por cuadro.
+func air_frames(animation: StringName = &"jump") -> Vector2i:
+	var list: Variant = frame_feet.get(String(animation), null)
+	if not (list is Array) or list.size() < 2 or not (list[0] is Vector2):
+		return Vector2i(-1, -1)
+	var ground: float = (list[0] as Vector2).y
+	var first := -1
+	var last := -1
+	for i in list.size():
+		if list[i] is Vector2 and (list[i] as Vector2).y < ground - 12.0:
+			if first < 0:
+				first = i
+			last = i
+	return Vector2i(first, last)
+
+
 ## Escala final de una animación (sprite_scale × animation_scale × frame_scale del cuadro, si lo hay).
 func pose_scale(animation: StringName, frame: int = -1) -> float:
 	return sprite_scale * scale_of(animation) * frame_scale_of(animation, frame)

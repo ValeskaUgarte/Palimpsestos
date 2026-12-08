@@ -1,55 +1,69 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_k3ipc"]
-[ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="2_1vjtg"]
-[ext_resource type="Texture2D" path="res://assets/escenas/cuento3/dormitorio_azul.png" id="3_pymkq"]
-[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="4_k6j65"]
-[ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="5_vmtg5"]
-[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Talia.tscn" id="6_7aaya"]
-[ext_resource type="Script" path="res://scripts/characters/npc.gd" id="7_gail6"]
-[ext_resource type="Texture2D" path="res://assets/characters/Talia/Talia.png" id="8_go0ju"]
-[ext_resource type="Texture2D" path="res://assets/npc/bella/Gemelos/sol.png" id="9_gugqx"]
-[ext_resource type="Texture2D" path="res://assets/npc/bella/Gemelos/luna.png" id="10_58asg"]
-[ext_resource type="Script" path="res://scripts/systems/scripted_sequence.gd" id="11_up17p"]
-[ext_resource type="Script" path="res://scripts/systems/sequence_step.gd" id="12_0rijs"]
-[ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/Rey.tscn" id="13_8cu2p"]
-[ext_resource type="Script" path="res://scripts/characters/phased_boss.gd" id="14_ricuk"]
-[ext_resource type="Script" path="res://scripts/characters/boss_phase.gd" id="15_6baqw"]
-[ext_resource type="Script" path="res://scripts/systems/defeat_dialogue.gd" id="16_wvcqw"]
-[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="17_oc2dp"]
-[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy.png" id="18_37gcw"]
-[ext_resource type="Script" path="res://scripts/systems/flag_gate.gd" id="19_b2dgi"]
-[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="20_exh1r"]
-[ext_resource type="Script" path="res://scripts/characters/player.gd" id="21_41ijm"]
-[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="22_1r4mr"]
-[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="23_ef72m"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="24_8h343"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="25_icn1h"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="26_3e2mh"]
-[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="27_oq72o"]
-[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="28_p75ku"]
-[ext_resource type="Script" path="res://scripts/ui/chapter_presentation.gd" id="29_u78r1"]
+[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_gugqx"]
+[ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="2_58asg"]
+[ext_resource type="Texture2D" path="res://assets/escenas/cuento3/dormitorio_azul.png" id="3_up17p"]
+[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="4_0rijs"]
+[ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="5_8cu2p"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Talia.tscn" id="6_ricuk"]
+[ext_resource type="Script" path="res://scripts/characters/npc.gd" id="7_6baqw"]
+[ext_resource type="Texture2D" path="res://assets/characters/Talia/Talia.png" id="8_wvcqw"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Sol.tscn" id="9_oc2dp"]
+[ext_resource type="Texture2D" path="res://assets/npc/bella/Gemelos/sol.png" id="10_37gcw"]
+[ext_resource type="SpriteFrames" path="res://assets/npc/bella/Gemelos/sol-actions.tres" id="11_b2dgi"]
+[ext_resource type="Script" path="res://scripts/characters/npc_motion.gd" id="12_exh1r"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Luna.tscn" id="13_41ijm"]
+[ext_resource type="Texture2D" path="res://assets/npc/bella/Gemelos/luna.png" id="14_1r4mr"]
+[ext_resource type="SpriteFrames" path="res://assets/npc/bella/Gemelos/luna-actions.tres" id="15_ef72m"]
+[ext_resource type="Script" path="res://scripts/systems/scripted_sequence.gd" id="16_8h343"]
+[ext_resource type="Script" path="res://scripts/systems/sequence_step.gd" id="17_icn1h"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/Rey.tscn" id="18_3e2mh"]
+[ext_resource type="Script" path="res://scripts/characters/phased_boss.gd" id="19_oq72o"]
+[ext_resource type="Script" path="res://scripts/characters/boss_phase.gd" id="20_p75ku"]
+[ext_resource type="Script" path="res://scripts/systems/defeat_dialogue.gd" id="21_u78r1"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Secretario.tscn" id="22_apivy"]
+[ext_resource type="Texture2D" path="res://assets/npc/bella/Secretario/secretario-retrato.png" id="23_wk7qu"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="24_wd2kv"]
+[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy.png" id="25_4bjmn"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/Stephy/stephy-actions.tres" id="26_rdasw"]
+[ext_resource type="Script" path="res://scripts/systems/flag_gate.gd" id="27_66gqh"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="28_2vvwj"]
+[ext_resource type="Script" path="res://scripts/characters/player.gd" id="29_co8jf"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="30_17005"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="31_phwrl"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="32_xjj81"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="33_qp2tx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="34_iyx37"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="35_1jy7r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="36_5xphi"]
+[ext_resource type="Script" path="res://scripts/ui/chapter_presentation.gd" id="37_h7e4o"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_apivy"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dr1oc"]
 size = Vector2(2788, 40)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wk7qu"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riwmq"]
 size = Vector2(40, 1100)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wd2kv"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hf1yp"]
 size = Vector2(60, 1000)
 
-[sub_resource type="Resource" id="Resource_4bjmn"]
-script = ExtResource("12_0rijs")
+[sub_resource type="CircleShape2D" id="Circle_npc"]
+radius = 90.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mwlte"]
+radius = 90.0
+
+[sub_resource type="Resource" id="Resource_41tgp"]
+script = ExtResource("17_icn1h")
 lines = Array[String](["Talía está despierta junto a la cama. Sobre la colcha, dos bebés.", "Talía-Desperté y estaban aquí. Al niño le puse Sol; a la niña, Luna.", "Stephy-No sabe lo que le hicieron. Y ya tiene que cuidar a dos."])
 
 [sub_resource type="Resource" id="F1"]
-script = ExtResource("15_6baqw")
+script = ExtResource("20_p75ku")
 title = "EL REY · Señor de la cacería"
 size_scale = 1.35
 
 [sub_resource type="Resource" id="F2"]
-script = ExtResource("15_6baqw")
+script = ExtResource("20_p75ku")
 title = "EL REY LUJURIOSO · El que tomó lo que dormía"
 size_scale = 1.6
 tint = Color(1, 0.7, 0.74, 1)
@@ -62,139 +76,339 @@ charge_every = 2
 presentation_text = "La corona pesa menos que el deseo."
 lines = Array[String](["El cuento dice que el rey «recogió los frutos del amor» mientras ella dormía. El cuento usa palabras bonitas para lo que no las tiene.", "Rey-Era mía la cacería. Era mío el bosque. Todo lo que duerme en mis tierras es mío.", "Elliot-Nada de lo que duerme te pertenece."])
 
-[sub_resource type="Resource" id="Resource_rdasw"]
-script = ExtResource("12_0rijs")
+[sub_resource type="Resource" id="Resource_unu0g"]
+script = ExtResource("17_icn1h")
 action = 8
 target = NodePath("../Rey")
 seconds = 1.2
 zoom = 1.1
 
-[sub_resource type="Resource" id="Resource_66gqh"]
-script = ExtResource("12_0rijs")
-lines = Array[String](["Rey-Talía. Volví, como te prometí. Y estos son mis hijos.", "Talía-¿Tus hijos? ¿Quién eres tú?", "Stephy-El que entró mientras dormías.", "Rey-En este cuento ella es mía. Así está escrito. Apártense."])
+[sub_resource type="Resource" id="Resource_t67lh"]
+script = ExtResource("17_icn1h")
+lines = Array[String](["Rey-Talía. Volví, como te prometí. Y estos son mis hijos.", "Talía-¿Tus hijos? ¿Quién eres tú?", "Stephy-El que entró mientras dormías.", "Rey-En este cuento ella es mía. Así está escrito. Apártense.", "Elliot-¡Talía, saca a los niños de aquí!"])
 
-[sub_resource type="Resource" id="Resource_2vvwj"]
-script = ExtResource("12_0rijs")
+[sub_resource type="Resource" id="Resource_ifbyp"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Sol")
+x = 164.9171270718232
+speed = 150.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="Resource_b5ii0"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Luna")
+x = 208.8950276243094
+speed = 150.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="Resource_spogv"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Talia")
+x = 252.87292817679557
+speed = 170.0
+
+[sub_resource type="Resource" id="Resource_mv5dg"]
+script = ExtResource("17_icn1h")
+action = 6
+actor = NodePath("../Sol")
+seconds = 0.4
+
+[sub_resource type="Resource" id="Resource_250md"]
+script = ExtResource("17_icn1h")
+action = 6
+actor = NodePath("../Luna")
+seconds = 0.4
+
+[sub_resource type="Resource" id="Resource_yy5ri"]
+script = ExtResource("17_icn1h")
+action = 6
+actor = NodePath("../Talia")
+seconds = 0.4
+
+[sub_resource type="Resource" id="Resource_e1mgt"]
+script = ExtResource("17_icn1h")
 action = 9
 seconds = 0.8
 
-[sub_resource type="Resource" id="Resource_co8jf"]
-script = ExtResource("12_0rijs")
+[sub_resource type="Resource" id="Resource_2wa1b"]
+script = ExtResource("17_icn1h")
 action = 14
 actor = NodePath("../Rey")
 
-[node name="Cuento3_Despertar" type="Node2D" unique_id=2130057306]
-script = ExtResource("1_k3ipc")
+[sub_resource type="Resource" id="Resource_rqtky"]
+script = ExtResource("17_icn1h")
+action = 5
+seconds = 0.6
+
+[sub_resource type="Resource" id="Resource_d5m5w"]
+script = ExtResource("17_icn1h")
+action = 7
+actor = NodePath("../Talia")
+seconds = 0.5
+
+[sub_resource type="Resource" id="Resource_sbrtf"]
+script = ExtResource("17_icn1h")
+action = 7
+actor = NodePath("../Sol")
+seconds = 0.5
+
+[sub_resource type="Resource" id="Resource_jwac0"]
+script = ExtResource("17_icn1h")
+action = 7
+actor = NodePath("../Luna")
+seconds = 0.5
+
+[sub_resource type="Resource" id="Resource_mq4q5"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Sol")
+x = 1264.364640883978
+speed = 110.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="Resource_13802"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Luna")
+x = 1352.3204419889503
+speed = 110.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="Resource_4yc8g"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Talia")
+x = 1462.2651933701657
+speed = 120.0
+
+[sub_resource type="Resource" id="Resource_t0443"]
+script = ExtResource("17_icn1h")
+action = 4
+actor = NodePath("../Talia")
+x = -1.0
+
+[sub_resource type="Resource" id="Resource_tt6ap"]
+script = ExtResource("17_icn1h")
+lines = Array[String](["Talía vuelve con Sol y Luna en brazos. Detrás de ella sube un hombre con el sello del rey."])
+
+[sub_resource type="Resource" id="Resource_k8k1q"]
+script = ExtResource("17_icn1h")
+action = 7
+actor = NodePath("../Secretario")
+seconds = 0.5
+
+[sub_resource type="Resource" id="Resource_psbuv"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Secretario")
+x = 1121.4364640883978
+speed = 110.0
+
+[sub_resource type="Resource" id="Resource_cmvj1"]
+script = ExtResource("17_icn1h")
+action = 4
+actor = NodePath("../Secretario")
+x = 1.0
+
+[sub_resource type="Resource" id="Resource_d18df"]
+script = ExtResource("17_icn1h")
+lines = Array[String](["Secretario-Vengo de parte del rey. Quiere conocer a sus hijos. Me manda a llevárselos al castillo.", "Talía-¿El rey? ¿El mismo que entró aquí sin preguntar?", "Secretario-El mismo. Y a usted también la mandarán buscar. Esta noche hay cena en el castillo.", "Talía-Son sus hijos... Si él los llama, no puedo negarme.", "Stephy-Esa carta no la escribió el rey. El rey habla dormido: «Talía, Sol, Luna». Y su esposa lo escucha.", "Thomas-La reina. Celosa de una muchacha que ni siquiera eligió nada."])
+
+[sub_resource type="Resource" id="Resource_6nydt"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Sol")
+x = 164.9171270718232
+speed = 110.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="Resource_osihj"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Luna")
+x = 208.8950276243094
+speed = 110.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="Resource_rpi7i"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Secretario")
+x = 252.87292817679557
+speed = 110.0
+
+[sub_resource type="Resource" id="Resource_8mop5"]
+script = ExtResource("17_icn1h")
+action = 6
+actor = NodePath("../Sol")
+seconds = 0.4
+
+[sub_resource type="Resource" id="Resource_trgyo"]
+script = ExtResource("17_icn1h")
+action = 6
+actor = NodePath("../Luna")
+seconds = 0.4
+
+[sub_resource type="Resource" id="Resource_ru4j4"]
+script = ExtResource("17_icn1h")
+action = 6
+actor = NodePath("../Secretario")
+seconds = 0.4
+
+[sub_resource type="Resource" id="Resource_xt7jt"]
+script = ExtResource("17_icn1h")
+lines = Array[String](["Jhon-Se llevó a los niños. Y esta noche vienen por ella.", "Elliot-Al castillo. Antes que ellos."])
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_stephy"]
+radius = 110.0
+
+[node name="Cuento3_Despertar" type="Node2D" unique_id=2058207507]
+script = ExtResource("1_gugqx")
 camera_bounds = Rect2(0, -400, 2388, 796)
-ambience_profile = ExtResource("2_1vjtg")
+ambience_profile = ExtResource("2_58asg")
 interior = true
 fog_zones = PackedVector2Array()
 fog_zone_densities = PackedFloat32Array()
 rain_zones = PackedVector2Array()
 keep_chapter_exit_position = true
 
-[node name="Ground" type="ColorRect" parent="." unique_id=1389630622]
+[node name="Ground" type="ColorRect" parent="." unique_id=1155380464]
 offset_left = -200.0
 offset_top = -420.0
 offset_right = 2588.0
 offset_bottom = 440.0
 color = Color(0.09, 0.06, 0.05, 1)
 
-[node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=1807144752]
+[node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=158666746]
 position = Vector2(200, 43)
 scale = Vector2(1.0994475, 1.0994475)
-texture = ExtResource("3_pymkq")
+texture = ExtResource("3_up17p")
 centered = false
 
-[node name="Walls" type="Node2D" parent="." unique_id=419308966]
+[node name="Walls" type="Node2D" parent="." unique_id=178769967]
 
-[node name="WallTop" type="StaticBody2D" parent="Walls" unique_id=1299928760]
+[node name="WallTop" type="StaticBody2D" parent="Walls" unique_id=1730986513]
 position = Vector2(0, -400)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop" unique_id=1650089517]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop" unique_id=297724513]
 position = Vector2(1194, 0)
-shape = SubResource("RectangleShape2D_apivy")
+shape = SubResource("RectangleShape2D_dr1oc")
 
-[node name="WallBottom" type="StaticBody2D" parent="Walls" unique_id=1244227143]
+[node name="WallBottom" type="StaticBody2D" parent="Walls" unique_id=537958731]
 position = Vector2(0, 400)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom" unique_id=1894440850]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom" unique_id=140833780]
 position = Vector2(1194, 0)
-shape = SubResource("RectangleShape2D_apivy")
+shape = SubResource("RectangleShape2D_dr1oc")
 
-[node name="WallLeft" type="StaticBody2D" parent="Walls" unique_id=780147161]
+[node name="WallLeft" type="StaticBody2D" parent="Walls" unique_id=2077478564]
 position = Vector2(-20, 0)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft" unique_id=361803492]
-shape = SubResource("RectangleShape2D_wk7qu")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft" unique_id=679629831]
+shape = SubResource("RectangleShape2D_riwmq")
 
-[node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=1451952055]
+[node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=974273708]
 position = Vector2(2408, 0)
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=1892024520]
-shape = SubResource("RectangleShape2D_wk7qu")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=261616789]
+shape = SubResource("RectangleShape2D_riwmq")
 
-[node name="WalkablePath" type="StaticBody2D" parent="." unique_id=414037901]
+[node name="WalkablePath" type="StaticBody2D" parent="." unique_id=292433047]
 collision_mask = 0
-script = ExtResource("4_k6j65")
+script = ExtResource("4_0rijs")
 upper_edge = PackedVector2Array(-250, 277.17126, 2638, 277.17126)
 lower_edge = PackedVector2Array(-250, 381.61877, 2638, 381.61877)
 
-[node name="Entrada" type="Marker2D" parent="." unique_id=2082968237]
+[node name="Entrada" type="Marker2D" parent="." unique_id=933716041]
 position = Vector2(300, 329.39502)
 
-[node name="DesdeAdelante" type="Marker2D" parent="." unique_id=803844084]
+[node name="DesdeAdelante" type="Marker2D" parent="." unique_id=1635180424]
 position = Vector2(2058, 329.39502)
 
-[node name="ChapterExit" type="Area2D" parent="." unique_id=670945122]
+[node name="ChapterExit" type="Area2D" parent="." unique_id=741965077]
 position = Vector2(30, 20)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("5_vmtg5")
+script = ExtResource("5_8cu2p")
 next_scene_path = "res://scenes/levels/cuento3_recibidor.tscn"
 arrive_at = "DesdeDormitorio"
 arrive_facing = -1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit" unique_id=1153728796]
-shape = SubResource("RectangleShape2D_wd2kv")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit" unique_id=318139738]
+shape = SubResource("RectangleShape2D_hf1yp")
 
-[node name="Talia" type="Area2D" parent="." unique_id=2076203177 instance=ExtResource("6_7aaya")]
-position = Vector2(1462.2651, 324.39502)
+[node name="Talia" type="Area2D" parent="." unique_id=1633652622 instance=ExtResource("6_ricuk")]
+position = Vector2(1462.2651, 338.61877)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("7_gail6")
+script = ExtResource("7_6baqw")
 dialogue_lines = Array[String](["Talía-Me dormí siendo una muchacha y desperté con dos hijos. Nadie me preguntó nada."])
-portrait = ExtResource("8_go0ju")
+portrait = ExtResource("8_wvcqw")
 repeatable = true
 speaker_label = "Talía"
 
-[node name="Sol" type="Sprite2D" parent="." unique_id=231283967]
-position = Vector2(1099.4475, 150.79442)
-scale = Vector2(0.058479533, 0.058479533)
-texture = ExtResource("9_gugqx")
+[node name="Sol" parent="." unique_id=1405315818 instance=ExtResource("9_oc2dp")]
+position = Vector2(1264.3646, 348.61877)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_6baqw")
+dialogue_lines = Array[String]([])
+portrait = ExtResource("10_37gcw")
+speaker_label = "Sol"
+auto_start = false
 
-[node name="Luna" type="Sprite2D" parent="." unique_id=1196998613]
-position = Vector2(1209.3922, 146.5488)
-scale = Vector2(0.05893186, 0.05893186)
-texture = ExtResource("10_58asg")
+[node name="Motion" parent="Sol" index="0"]
+sprite_frames = ExtResource("11_b2dgi")
+animation = &"idle"
+script = ExtResource("12_exh1r")
+face_player = false
+wander_range = 70.0
 
-[node name="Gemelos" type="Node" parent="." unique_id=393059734]
-script = ExtResource("11_up17p")
-steps = Array[ExtResource("12_0rijs")]([SubResource("Resource_4bjmn")])
+[node name="CollisionShape2D" parent="Sol" index="1"]
+position = Vector2(0, -40)
+shape = SubResource("Circle_npc")
+
+[node name="Luna" parent="." unique_id=1809982840 instance=ExtResource("13_41ijm")]
+position = Vector2(1352.3204, 358.61877)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_6baqw")
+dialogue_lines = Array[String]([])
+portrait = ExtResource("14_1r4mr")
+speaker_label = "Luna"
+auto_start = false
+
+[node name="Motion" parent="Luna" index="0"]
+sprite_frames = ExtResource("15_ef72m")
+animation = &"idle"
+script = ExtResource("12_exh1r")
+face_player = false
+wander_range = 70.0
+
+[node name="CollisionShape2D" parent="Luna" index="1"]
+position = Vector2(0, -40)
+shape = SubResource("CircleShape2D_mwlte")
+
+[node name="Gemelos" type="Node" parent="." unique_id=2071551935]
+script = ExtResource("16_8h343")
+steps = Array[ExtResource("17_icn1h")]([SubResource("Resource_41tgp")])
 start_on_ready = false
 done_flag = "bd3_gemelos"
 party_appear_x = nan
 clear_radius = 0.0
 
-[node name="Rey" type="CharacterBody2D" parent="." unique_id=1455865893 instance=ExtResource("13_8cu2p")]
+[node name="Rey" type="CharacterBody2D" parent="." unique_id=2015845178 instance=ExtResource("18_3e2mh")]
 position = Vector2(1924.0332, 329.39502)
 collision_layer = 4
-script = ExtResource("14_ricuk")
-phases = Array[ExtResource("15_6baqw")]([SubResource("F1"), SubResource("F2")])
+script = ExtResource("19_oq72o")
+phases = Array[ExtResource("20_p75ku")]([SubResource("F1"), SubResource("F2")])
 arena_min_x = 150.0
 arena_max_x = 2238.0
 melee_range = 160.0
@@ -206,65 +420,101 @@ impact_resistance = 0.7
 block_chance = 0.1
 dormant = true
 
-[node name="Encuentro" type="Node" parent="." unique_id=705084114]
-script = ExtResource("11_up17p")
-steps = Array[ExtResource("12_0rijs")]([SubResource("Resource_rdasw"), SubResource("Resource_66gqh"), SubResource("Resource_2vvwj"), SubResource("Resource_co8jf")])
+[node name="Encuentro" type="Node" parent="." unique_id=1322245412]
+script = ExtResource("16_8h343")
+steps = Array[ExtResource("17_icn1h")]([SubResource("Resource_unu0g"), SubResource("Resource_t67lh"), SubResource("Resource_ifbyp"), SubResource("Resource_b5ii0"), SubResource("Resource_spogv"), SubResource("Resource_mv5dg"), SubResource("Resource_250md"), SubResource("Resource_yy5ri"), SubResource("Resource_e1mgt"), SubResource("Resource_2wa1b")])
 start_on_ready = false
 requires_flag = "bd3_regreso"
 party_appear_x = nan
 clear_radius = 0.0
 
-[node name="FinRey" type="Node" parent="." unique_id=1411705603]
-script = ExtResource("16_wvcqw")
+[node name="FinRey" type="Node" parent="." unique_id=457552650]
+script = ExtResource("21_u78r1")
 enemy_path = NodePath("../Rey")
-lines = Array[String](["El rey retrocede hasta el balcón y huye a su castillo.", "Stephy-En el libro nadie lo detuvo. Lo llamaron «recoger los frutos del amor».", "Thomas-Allá, en su castillo, hay una reina. Y en sueños él va a decir tres nombres."])
+lines = Array[String](["El rey retrocede hasta el balcón y huye a su castillo.", "Stephy-En el libro nadie lo detuvo. Lo llamaron «recoger los frutos del amor»."])
 delay = 1.2
 finish_flag = "bd3_rey_vencido"
 
-[node name="Stephy" type="Area2D" parent="." unique_id=2034331994 instance=ExtResource("17_oc2dp")]
-position = Vector2(615.6906, 334.39502)
+[node name="Secretario" type="Area2D" parent="." unique_id=50440832 instance=ExtResource("22_apivy")]
+visible = false
+position = Vector2(164.91713, 348.61877)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("7_gail6")
+script = ExtResource("7_6baqw")
+dialogue_lines = Array[String](["Secretario-Órdenes del rey. Yo solo las llevo."])
+portrait = ExtResource("23_wk7qu")
+repeatable = true
+speaker_label = "Secretario"
+
+[node name="Mensajero" type="Node" parent="." unique_id=748997173]
+script = ExtResource("16_8h343")
+steps = Array[ExtResource("17_icn1h")]([SubResource("Resource_rqtky"), SubResource("Resource_d5m5w"), SubResource("Resource_sbrtf"), SubResource("Resource_jwac0"), SubResource("Resource_mq4q5"), SubResource("Resource_13802"), SubResource("Resource_4yc8g"), SubResource("Resource_t0443"), SubResource("Resource_tt6ap"), SubResource("Resource_k8k1q"), SubResource("Resource_psbuv"), SubResource("Resource_cmvj1"), SubResource("Resource_d18df"), SubResource("Resource_6nydt"), SubResource("Resource_osihj"), SubResource("Resource_rpi7i"), SubResource("Resource_8mop5"), SubResource("Resource_trgyo"), SubResource("Resource_ru4j4"), SubResource("Resource_xt7jt")])
+start_on_ready = false
+requires_flag = "bd3_rey_vencido"
+done_flag = "bd3_mensajero"
+party_appear_x = nan
+clear_radius = 0.0
+
+[node name="Stephy" parent="." unique_id=2034331994 instance=ExtResource("24_wd2kv")]
+position = Vector2(615.6906, 361.61877)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_6baqw")
 dialogue_lines = Array[String](["Stephy-Mírala. Despertó sola, con dos hijos y sin saber de quién."])
-portrait = ExtResource("18_37gcw")
+portrait = ExtResource("25_4bjmn")
 repeatable = true
 
-[node name="Regreso" type="Node" parent="." unique_id=836454810]
-script = ExtResource("19_b2dgi")
+[node name="Motion" parent="Stephy" index="0" unique_id=1542141713]
+sprite_frames = ExtResource("26_rdasw")
+animation = &"walk"
+frame = 23
+frame_progress = 1.0
+script = ExtResource("12_exh1r")
+wander_range = 40.0
+wander_speed = 50.0
+
+[node name="CollisionShape2D" parent="Stephy" index="1" unique_id=1167493913]
+shape = SubResource("CircleShape2D_stephy")
+
+[node name="Regreso" type="Node" parent="." unique_id=1201268947]
+script = ExtResource("27_66gqh")
 flag = "bd3_regreso"
 show_nodes = Array[NodePath]([NodePath("../Rey")])
 
-[node name="Elliot" type="CharacterBody2D" parent="." unique_id=760189373 instance=ExtResource("20_exh1r")]
+[node name="Elliot" type="CharacterBody2D" parent="." unique_id=760189373 instance=ExtResource("28_2vvwj")]
 position = Vector2(300, 329.39502)
 collision_layer = 2
-script = ExtResource("21_41ijm")
+script = ExtResource("29_co8jf")
 jump_art_scale = 0.57536765
 jump_art_baseline = 200.0
 
-[node name="Jhon" type="CharacterBody2D" parent="." unique_id=2025477696 instance=ExtResource("22_1r4mr")]
+[node name="Jhon" type="CharacterBody2D" parent="." unique_id=2025477696 instance=ExtResource("30_17005")]
 position = Vector2(150, 349.39502)
 collision_layer = 2
-script = ExtResource("21_41ijm")
+script = ExtResource("29_co8jf")
 is_companion = true
 follow_target_path = NodePath("../Elliot")
 fixed_feet_clips = Array[StringName]([&"kick"])
 
-[node name="Thomas" type="CharacterBody2D" parent="." unique_id=366295946 instance=ExtResource("23_ef72m")]
+[node name="Thomas" type="CharacterBody2D" parent="." unique_id=366295946 instance=ExtResource("31_phwrl")]
 position = Vector2(210, 339.39502)
 collision_layer = 2
-script = ExtResource("21_41ijm")
+script = ExtResource("29_co8jf")
 is_companion = true
 follow_target_path = NodePath("../Elliot")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=654659599 instance=ExtResource("24_8h343")]
-script = ExtResource("25_icn1h")
+[node name="HUD" type="CanvasLayer" parent="." unique_id=654659599 instance=ExtResource("32_xjj81")]
+script = ExtResource("33_qp2tx")
 
-[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=226131872 instance=ExtResource("26_3e2mh")]
-script = ExtResource("27_oq72o")
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=447419698 instance=ExtResource("34_iyx37")]
+script = ExtResource("35_1jy7r")
 
-[node name="ChapterPresentation" type="CanvasLayer" parent="." unique_id=2107301005 instance=ExtResource("28_p75ku")]
+[node name="ChapterPresentation" type="CanvasLayer" parent="." unique_id=2107301005 instance=ExtResource("36_5xphi")]
 layer = 0
-script = ExtResource("29_u78r1")
+script = ExtResource("37_h7e4o")
 chapter_title = "Sol y Luna"
 chapter_subtitle = "Nueve meses después."
+
+[editable path="Sol"]
+[editable path="Luna"]
+[editable path="Stephy"]

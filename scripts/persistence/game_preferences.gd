@@ -232,13 +232,18 @@ func _setup_controller() -> void:
 	guard.axis = JOY_AXIS_TRIGGER_RIGHT
 	guard.axis_value = 1.0
 	_joy_events["block"] = [guard]
-	# Poder (barra llena): pulsar el stick derecho (R3). También sale con Golpe + Patada a la vez (X + Y).
+	# Poder (barra llena): R1 (hombro derecho) o el stick derecho (R3). También sale con Golpe + Patada a la vez (X + Y).
 	var buttons := {"jump":JOY_BUTTON_A,"attack":JOY_BUTTON_X,"kick":JOY_BUTTON_Y,"run":JOY_BUTTON_LEFT_STICK,"interact":JOY_BUTTON_B,"pause":JOY_BUTTON_START,"power":JOY_BUTTON_RIGHT_STICK}
 	for action in buttons:
 		var event := InputEventJoypadButton.new()
 		event.device=-1
 		event.button_index=buttons[action]
 		_joy_events[action] = [event]
+	# El poder también sale con R1 (hombro derecho): es lo más cómodo con el pulgar en Golpe y Patada.
+	var power_r1 := InputEventJoypadButton.new()
+	power_r1.device = -1
+	power_r1.button_index = JOY_BUTTON_RIGHT_SHOULDER
+	_joy_events["power"].append(power_r1)
 	for action in _joy_events:
 		for event in _joy_events[action]:
 			InputMap.action_add_event(action,event)

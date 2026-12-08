@@ -4,26 +4,51 @@ extends Area2D
 ## En el bosque, una nota (E para leerla) dice lo que hay que girar:
 ##   «Lo que la siguió. Lo que la distrajo. Lo que cantaba. Lo que llevaba.»
 ## Cada cilindro muestra un símbolo del camino. Con E (o clic) en el baúl se abre el panel.
-## Gira cada cilindro con < y > hasta formar la combinación y pulsa "Probar".
-## Al acertar, el baúl se abre: se habilita la salida hacia la escena 2 y se activa el portal.
+## Cada cilindro de bronce gira (▲▼, clic arriba/abajo, rueda del ratón o ▲▼ del mando) y sus símbolos grabados ruedan
+## por la cara curva (scripts/ui/cilindro_giratorio.gd). Sobre cada uno, su pregunta en un pergamino. ✓ (o E / A con un
+## cilindro elegido) prueba la combinación. Arte en assets/ui/acertijos/cilindros/ (tools/recortar_cilindros.gd).
+## Al acertar, el baúl del panel se abre: se habilita la salida hacia la escena 2 y se activa el portal.
 
 const FLAG_SOLVED := "mesa_escena1"
-const SYMBOLS := ["huella", "flores", "pluma", "pastel"]
-## Orden de la combinación: lo que la siguió, lo que la distrajo, lo que cantaba, lo que llevaba.
+## Fichas de cada cilindro. La combinación (lo que la siguió, lo que la distrajo, lo que cantaba, lo que llevaba):
+## huella, flores, pluma, pastel.
+const ART := "res://assets/ui/acertijos/cilindros/"
+const SYMBOLS_PER_CYLINDER := [
+	["huella", "luna", "arbol", "garras"],
+	["flores", "hoja", "hongo", "rama"],
+	["pluma", "pajaro", "hojas", "ramita"],
+	["pastel", "pocion", "tarta", "pan"],
+]
+const SYMBOL_NAMES := {"huella": "Huella", "luna": "Luna", "arbol": "Árbol", "garras": "Garras", "flores": "Flores",
+	"hoja": "Hoja", "hongo": "Hongo", "rama": "Rama", "pluma": "Pluma", "pajaro": "Pájaro", "hojas": "Hojas", "ramita": "Ramita",
+	"pastel": "Pastel", "pocion": "Poción", "tarta": "Tarta", "pan": "Pan"}
+const QUESTIONS := ["pregunta_siguio", "pregunta_distrajo", "pregunta_cantaba", "pregunta_llevaba"]
 const SOLUTION := ["huella", "flores", "pluma", "pastel"]
+## Con qué ficha empieza cada cilindro (ninguno en la respuesta).
+const START := [2, 1, 3, 2]
+## Cara de los 4 cilindros chicos en el dibujo del baúl (píxeles de baul_cerrado.png / baul_abierto.png). Encima se
+## pintan los símbolos elegidos: el dibujo original trae grabada la respuesta.
+const CHEST_DRUMS_CLOSED := [Rect2(202, 222, 48, 100), Rect2(278, 218, 46, 102), Rect2(353, 215, 47, 100), Rect2(425, 210, 44, 97)]
+const CHEST_DRUMS_OPEN := [Rect2(113, 233, 47, 95), Rect2(186, 230, 48, 97), Rect2(258, 227, 49, 96), Rect2(335, 224, 44, 91)]
 
 @export var exit_path: NodePath = ^"../ChapterExit"
 @export var portal_path: NodePath = ^"../StoryPortal"
-@export var chest_texture: Texture2D = preload("res://assets/ui/acertijos/baul_cerrado.png")
+@export var chest_texture: Texture2D = preload("res://assets/ui/acertijos/cilindros/baul_cerrado.png")
+## El baúl abierto (se ve en el bosque después de resolverlo).
+@export var chest_open_texture: Texture2D = preload("res://assets/ui/acertijos/cilindros/baul_abierto.png")
 @export var chest_width: float = 300.0
 
 var _solved: bool = false
 var _near: bool = false
 var _layer: CanvasLayer = null
 var _cylinders: Array = []   # índice de símbolo elegido en cada cilindro
-var _icons: Array = []       # TextureRect del símbolo de cada cilindro
+var _reels: Array = []       # CilindroGiratorio de cada cilindro
 var _names: Array = []       # Label con el nombre del símbolo
 var _feedback: Label = null
+var _panel_chest: TextureRect = null
+var _chest_drums: Array = []   # cilindros chicos sobre el baúl del panel
+var _engravings: Array = []    # grabados de cada cilindro (para el baúl del bosque)
+var _brass: Texture2D = null
 var _last_hint: int = -100000
 
 
@@ -41,12 +66,13 @@ func _ready() -> void:
 	var exit := get_node_or_null(exit_path)
 	if GameSession.has_flag(FLAG_SOLVED):
 		_solved = true
+		queue_redraw()
 		if exit != null:
 			exit.set_deferred("monitoring", true)
 		_activate_portal.call_deferred()
 	elif exit != null:
 		exit.set_deferred("monitoring", false)
-	_cylinders = [0, 0, 0, 0]
+	_cylinders = START.duplicate()
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -82,120 +108,253 @@ func _open_panel() -> void:
 	_layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_layer)
 	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.7)
+	dim.color = Color(0.04, 0.025, 0.015, 0.9)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_layer.add_child(dim)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_layer.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _style(Color(0.12, 0.11, 0.1, 0.97), Color(0.55, 0.47, 0.33)))
-	center.add_child(panel)
-	var margin := MarginContainer.new()
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 22)
-	panel.add_child(margin)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 14)
-	margin.add_child(column)
-	column.add_child(_label("El baúl de los cilindros", 28, Color(0.96, 0.88, 0.68)))
-	if chest_texture != null:
-		var chest := TextureRect.new()
-		chest.texture = chest_texture
-		chest.custom_minimum_size = Vector2(240, 166)
-		chest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		chest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		column.add_child(chest)
-	column.add_child(_label("Gira cada cilindro hasta formar la combinación de la nota.", 15, Color(0.85, 0.82, 0.74)))
+	column.add_theme_constant_override("separation", 4)
+	center.add_child(column)
+	# Título sobre la placa de madera.
+	var title := TextureRect.new()
+	title.texture = load(ART + "placa_titulo.png") as Texture2D
+	title.custom_minimum_size = Vector2(380, 82)
+	title.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	title.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	title.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var title_text := _label("El baúl de los cilindros", 22, Color(0.96, 0.88, 0.68))
+	title_text.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	title_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title_text.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	title_text.add_theme_constant_override("outline_size", 6)
+	title.add_child(title_text)
+	column.add_child(title)
 
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 22)
+	row.add_theme_constant_override("separation", 18)
 	column.add_child(row)
-	_icons = []
+	# El baúl (cerrado; se abre al acertar).
+	_panel_chest = TextureRect.new()
+	_panel_chest.texture = chest_texture
+	_panel_chest.custom_minimum_size = Vector2(230, 170)
+	_panel_chest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_panel_chest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_panel_chest.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_panel_chest.pivot_offset = Vector2(115, 85)
+	row.add_child(_panel_chest)
+	# Flechas ▲▼: las del arte giradas.
+	var up_tex := _rotated(ART + "flecha_izq.png", true)
+	var down_tex := _rotated(ART + "flecha_izq.png", false)
+	_reels = []
 	_names = []
+	var drum: Texture2D = load(ART + "cilindro_vacio.png") as Texture2D
 	for index in 4:
 		var cell := VBoxContainer.new()
-		cell.add_theme_constant_override("separation", 6)
+		cell.add_theme_constant_override("separation", 2)
 		row.add_child(cell)
-		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(150, 150)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		cell.add_child(icon)
-		_icons.append(icon)
-		var name_label := _label("", 15, Color(0.9, 0.86, 0.78))
+		# La pregunta de este cilindro, en su pergamino.
+		var question := TextureRect.new()
+		question.texture = load(ART + QUESTIONS[index] + ".png") as Texture2D
+		question.custom_minimum_size = Vector2(150, 128)
+		question.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		question.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		cell.add_child(question)
+		var up := _art_button(up_tex, Vector2(54, 36))
+		cell.add_child(up)
+		# El cilindro que gira.
+		var reel := CilindroGiratorio.new()
+		reel.drum_texture = drum
+		var textures: Array[Texture2D] = []
+		for id in SYMBOLS_PER_CYLINDER[index]:
+			textures.append(load(ART + "grabado_" + String(id) + ".png") as Texture2D)
+		reel.symbols = textures
+		reel.custom_minimum_size = Vector2(150, 196)
+		reel.set_selected(int(_cylinders[index]))
+		reel.turned.connect(_on_reel_turned.bind(index))
+		reel.gui_input.connect(_on_reel_input.bind(reel))
+		cell.add_child(reel)
+		_reels.append(reel)
+		up.pressed.connect(reel.turn.bind(-1))
+		var down := _art_button(down_tex, Vector2(54, 36))
+		down.pressed.connect(reel.turn.bind(1))
+		cell.add_child(down)
+		var name_label := _label("", 16, Color(0.96, 0.9, 0.76))
+		name_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+		name_label.add_theme_constant_override("outline_size", 4)
 		cell.add_child(name_label)
 		_names.append(name_label)
-		var arrows := HBoxContainer.new()
-		arrows.alignment = BoxContainer.ALIGNMENT_CENTER
-		arrows.add_theme_constant_override("separation", 8)
-		cell.add_child(arrows)
-		var left := Button.new()
-		left.icon = load("res://assets/ui/kit/btn_flecha_izq.png") as Texture2D
-		left.expand_icon = true
-		left.custom_minimum_size = Vector2(72, 48)
-		left.pressed.connect(_turn.bind(index, -1))
-		arrows.add_child(left)
-		var right := Button.new()
-		right.icon = load("res://assets/ui/kit/btn_flecha_der.png") as Texture2D
-		right.expand_icon = true
-		right.custom_minimum_size = Vector2(72, 48)
-		right.pressed.connect(_turn.bind(index, 1))
-		arrows.add_child(right)
-		if index == 0:
-			left.call_deferred("grab_focus")
+		# Su cilindro chico en el baúl gira con él.
+		var small := CilindroGiratorio.new()
+		small.follow = reel
+		small.show_drum = false
+		small.drum_texture = drum
+		small.symbols = textures
+		small.set_selected(int(_cylinders[index]))
+		_panel_chest.add_child(small)
+		_chest_drums.append(small)
+	_panel_chest.resized.connect(_place_chest_drums)
+	_place_chest_drums.call_deferred()
 	_refresh()
 
-	_feedback = _label("", 15, Color(1.0, 0.62, 0.5))
+	_feedback = _label("Gira los cilindros hasta formar lo que dice la nota.", 15, Color(0.86, 0.8, 0.68))
 	column.add_child(_feedback)
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	actions.add_theme_constant_override("separation", 14)
+	actions.add_theme_constant_override("separation", 48)
 	column.add_child(actions)
-	var test := Button.new()
-	test.text = "Probar"
-	UIKit.skin_by_text(test, 64.0)
-	test.pressed.connect(_test)
-	actions.add_child(test)
-	var close := Button.new()
-	close.text = "Cerrar"
-	UIKit.skin_by_text(close, 64.0)
-	close.pressed.connect(_close_panel)
-	actions.add_child(close)
+	for spec in [["boton_probar", "Probar", _test], ["boton_cerrar", "Cerrar", _close_panel]]:
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 0)
+		actions.add_child(box)
+		var button := _art_button(load(ART + spec[0] + ".png") as Texture2D, Vector2(60, 60))
+		button.focus_mode = Control.FOCUS_ALL
+		button.tooltip_text = spec[1]
+		button.pressed.connect(spec[2])
+		box.add_child(button)
+		box.add_child(_label(spec[1], 14, Color(0.9, 0.86, 0.78)))
+	column.add_child(_label("▲▼ girar · ◀▶ cambiar de cilindro · E / A probar · Esc / B cerrar", 12, Color(0.7, 0.66, 0.58)))
+	(_reels[0] as Control).call_deferred("grab_focus")
 
 
-func _turn(index: int, step: int) -> void:
-	_cylinders[index] = posmod(int(_cylinders[index]) + step, SYMBOLS.size())
-	_feedback.text = ""
+# Coloca los cilindros chicos sobre los del dibujo del baúl (cerrado o abierto) según cómo se ve la imagen.
+func _place_chest_drums() -> void:
+	if _panel_chest == null or _panel_chest.texture == null:
+		return
+	var tex_size := _panel_chest.texture.get_size()
+	var k: float = minf(_panel_chest.size.x / tex_size.x, _panel_chest.size.y / tex_size.y)
+	var offset := (_panel_chest.size - tex_size * k) * 0.5
+	var rects: Array = CHEST_DRUMS_OPEN if _panel_chest.texture == chest_open_texture else CHEST_DRUMS_CLOSED
+	for i in mini(_chest_drums.size(), rects.size()):
+		var r: Rect2 = rects[i]
+		var mini_reel := _chest_drums[i] as Control
+		mini_reel.position = offset + r.position * k
+		mini_reel.size = r.size * k
+
+
+# Flecha del arte girada para que apunte arriba (o abajo).
+func _rotated(path: String, up: bool) -> Texture2D:
+	var img := (load(path) as Texture2D).get_image()
+	if img.is_compressed():
+		img.decompress()
+	img.rotate_90(CLOCKWISE if up else COUNTERCLOCKWISE)
+	return ImageTexture.create_from_image(img)
+
+
+# Botón con una pieza del arte (flecha, ✓, ✗): se aclara al pasar el ratón o con el foco (mando, teclado).
+# Las flechas no toman el foco: con el mando se gira el cilindro elegido con ▲▼.
+func _art_button(texture: Texture2D, button_size: Vector2) -> TextureButton:
+	var button := TextureButton.new()
+	button.texture_normal = texture
+	button.ignore_texture_size = true
+	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	button.custom_minimum_size = button_size
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	button.focus_mode = Control.FOCUS_NONE
+	button.pivot_offset = button_size * 0.5
+	var lit := func(on: bool) -> void:
+		button.modulate = Color(1.35, 1.25, 1.05) if on else Color.WHITE
+		button.scale = Vector2.ONE * (1.12 if on else 1.0)
+	button.focus_entered.connect(lit.bind(true))
+	button.focus_exited.connect(lit.bind(false))
+	button.mouse_entered.connect(lit.bind(true))
+	button.mouse_exited.connect(func() -> void: lit.call(button.has_focus()))
+	return button
+
+
+# Con un cilindro elegido: E / A prueba la combinación y Esc / B cierra.
+func _on_reel_input(event: InputEvent, reel: Control) -> void:
+	if event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
+		reel.accept_event()
+		_test()
+	elif event.is_action_pressed("ui_cancel"):
+		reel.accept_event()
+		_close_panel()
+
+
+func _on_reel_turned(_step: int, index: int) -> void:
+	_cylinders[index] = (_reels[index] as CilindroGiratorio).selected()
+	if _feedback != null and not _solved:
+		_feedback.text = ""
+	AudioLandscape.cue(&"ui_accept")
 	_refresh()
 
 
+func _turn(index: int, step: int) -> void:
+	if index < _reels.size():
+		(_reels[index] as CilindroGiratorio).turn(step)
+	else:
+		_cylinders[index] = posmod(int(_cylinders[index]) + step, (SYMBOLS_PER_CYLINDER[index] as Array).size())
+
+
+func _symbol(index: int) -> String:
+	return SYMBOLS_PER_CYLINDER[index][_cylinders[index]]
+
+
 func _refresh() -> void:
-	for index in _icons.size():
-		var id: String = SYMBOLS[_cylinders[index]]
-		var path: String = StoryItems.info(id)["icon"]
-		(_icons[index] as TextureRect).texture = load(path) as Texture2D if path != "" else null
-		(_names[index] as Label).text = StoryItems.info(id)["name"]
+	for index in _names.size():
+		var id: String = _symbol(index)
+		(_names[index] as Label).text = SYMBOL_NAMES.get(id, id)
 
 
 func _test() -> void:
+	if _solved:
+		return
 	for index in 4:
-		if SYMBOLS[_cylinders[index]] != SOLUTION[index]:
-			_feedback.text = "El baúl no cede. Algo no coincide con la nota."
+		if _symbol(index) != SOLUTION[index]:
+			if _feedback != null:
+				_feedback.text = "El baúl no cede. Algo no coincide con la nota."
+				_feedback.add_theme_color_override("font_color", Color(1.0, 0.62, 0.5))
+			AudioLandscape.cue(&"rune_error")
+			_shake_chest()
 			return
 	_solve()
 
 
+# El baúl tiembla (combinación equivocada).
+func _shake_chest() -> void:
+	if _panel_chest == null:
+		return
+	var tween := _panel_chest.create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	for dx in [-8.0, 8.0, -5.0, 5.0, 0.0]:
+		tween.tween_property(_panel_chest, "rotation", deg_to_rad(dx * 0.4), 0.05)
+
+
 func _solve() -> void:
 	_solved = true
+	queue_redraw()
 	GameSession.set_flag(FLAG_SOLVED)
-	AudioLandscape.cue(&"puzzle_complete", global_position)
+	AudioLandscape.cue(&"puzzle_complete")
 	var exit := get_node_or_null(exit_path)
 	if exit != null:
 		exit.set_deferred("monitoring", true)
 	_activate_portal()
 	GameSession.checkpoint(get_parent())
+	if _layer == null:
+		_after_solve()
+		return
+	# En el panel: los cilindros quedan fijos y el baúl se abre; después se cierra solo.
+	for reel in _reels:
+		(reel as CilindroGiratorio).locked = true
+	if _feedback != null:
+		_feedback.text = "¡Clic! El baúl se abre."
+		_feedback.add_theme_color_override("font_color", Color(1.0, 0.86, 0.5))
+	if _panel_chest != null and chest_open_texture != null:
+		_panel_chest.texture = chest_open_texture
+		_place_chest_drums()
+		var tween := _panel_chest.create_tween()
+		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.tween_property(_panel_chest, "scale", Vector2.ONE * 1.12, 0.18)
+		tween.parallel().tween_property(_panel_chest, "modulate", Color(1.4, 1.25, 0.95), 0.18)
+		tween.tween_property(_panel_chest, "scale", Vector2.ONE, 0.3)
+		tween.parallel().tween_property(_panel_chest, "modulate", Color.WHITE, 0.5)
+	get_tree().create_timer(1.6, true).timeout.connect(_after_solve)
+
+
+func _after_solve() -> void:
 	_close_panel()
 	DialogueManager.show_dialogue([
 		"Elliot: Dentro, un papel con la letra de la abuela: el camino corto, marcado con una piedra.",
@@ -214,10 +373,13 @@ func _close_panel() -> void:
 	if _layer != null:
 		_layer.queue_free()
 		_layer = null
-	_icons = []
+	_reels = []
 	_names = []
+	_chest_drums = []
 	_feedback = null
+	_panel_chest = null
 	get_tree().paused = false
+	queue_redraw()
 
 
 func _style(color: Color, border: Color) -> StyleBoxFlat:
@@ -240,6 +402,25 @@ func _label(text: String, size: int, color: Color) -> Label:
 
 
 func _draw() -> void:
-	if chest_texture != null:
-		var ratio := float(chest_texture.get_height()) / float(chest_texture.get_width())
-		draw_texture_rect(chest_texture, Rect2(-chest_width * 0.5, -chest_width * ratio, chest_width, chest_width * ratio), false)
+	# Cerrado hasta resolverlo; después, abierto.
+	var texture: Texture2D = chest_open_texture if _solved and chest_open_texture != null else chest_texture
+	if texture == null:
+		return
+	var ratio := float(texture.get_height()) / float(texture.get_width())
+	var origin := Vector2(-chest_width * 0.5, -chest_width * ratio)
+	draw_texture_rect(texture, Rect2(origin, Vector2(chest_width, chest_width * ratio)), false)
+	# Los cilindros chicos muestran lo elegido (resuelto: la combinación); el dibujo trae grabada la respuesta.
+	if _engravings.is_empty():
+		_brass = load(ART + "cilindro_vacio.png") as Texture2D
+		for list in SYMBOLS_PER_CYLINDER:
+			var row: Array = []
+			for id in list:
+				row.append(load(ART + "grabado_" + String(id) + ".png") as Texture2D)
+			_engravings.append(row)
+	var k: float = chest_width / float(texture.get_width())
+	var rects: Array = CHEST_DRUMS_OPEN if texture == chest_open_texture else CHEST_DRUMS_CLOSED
+	for i in 4:
+		var r: Rect2 = rects[i]
+		var shown: int = 0 if _solved else int(_cylinders[i])
+		CilindroGiratorio.draw_face(self, Rect2(origin + r.position * k, r.size * k), float(shown), _engravings[i], _brass,
+			Rect2(66, 62, 90, 136))

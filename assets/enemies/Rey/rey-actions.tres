@@ -1460,7 +1460,7 @@ animations = [{
 "speed": 16.0
 }]
 script = ExtResource("7_klawo")
-sprite_scale = 1.3333000000000002
+sprite_scale = 1.4826
 animation_scale = {
 "idle": 0.996,
 "talk": 0.996

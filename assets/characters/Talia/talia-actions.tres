@@ -430,7 +430,7 @@ animations = [{
 "speed": 16.0
 }]
 script = ExtResource("3_sajpe")
-sprite_scale = 1.4
+sprite_scale = 1.358
 animation_scale = {
 "idle": 1.09,
 "talk": 1.09,

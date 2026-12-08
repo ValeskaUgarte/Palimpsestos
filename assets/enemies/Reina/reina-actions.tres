@@ -547,7 +547,7 @@ animations = [{
 "speed": 14.0
 }]
 script = ExtResource("3_i7ab2")
-sprite_scale = 1.5104
+sprite_scale = 1.5618
 animation_scale = {
 "attack": 0.889,
 "idle": 0.889,

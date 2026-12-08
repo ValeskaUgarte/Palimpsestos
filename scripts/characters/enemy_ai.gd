@@ -105,7 +105,7 @@ var _walkable_path: Node = null
 var _stagger_left: float = 0.0
 ## Tiempo en que se mantiene la animación "hurt" tras un golpe (solo visual: no frena al enemigo).
 var _hurt_hold: float = 0.0
-const HURT_VISUAL_TIME := 0.34
+const HURT_MAX_TIME := 0.8
 var _attack_generation: int = 0
 var _attack_is_heavy: bool = false
 var _rushing: bool = false          # embestida al despertar (engage): corre hacia el jugador
@@ -326,6 +326,8 @@ func _physics_process(delta: float) -> void:
 			if absf(to_party) > 2.0:
 				_face(to_party)
 		_play_locomotion("idle")
+		# Con el tamaño de su hoja (CharacterFrames) también mientras espera: si no, se veía más chico hasta pelear.
+		_apply_frame_alignment()
 		move_and_slide()
 		_stick_to_path()
 		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
@@ -424,17 +426,18 @@ func _play_locomotion(animation: StringName) -> void:
 	visual.speed_scale = 1.0
 	_play_animation(animation)
 
-# Reacción al golpe: la animación "hurt" se acelera para caber en HURT_VISUAL_TIME y se lee como un impacto seco.
+# Reacción al golpe: la animación "hurt" del enemigo (golpe recibido).
 func _play_hurt() -> void:
 	var clip: StringName = SpriteFit.resolve_clip(visual.sprite_frames, &"hurt")
 	if clip == &"":
 		return
-	_hurt_hold = HURT_VISUAL_TIME if clip == &"hurt" else 0.0
+	# A los FPS del editor (antes se aceleraba hasta 4 veces y no se alcanzaba a ver). Se mantiene hasta HURT_MAX_TIME:
+	# no frena al enemigo, solo deja ver el golpe recibido.
+	var frames: SpriteFrames = visual.sprite_frames
+	var natural: float = float(frames.get_frame_count(clip)) / maxf(frames.get_animation_speed(clip), 0.01)
+	_hurt_hold = minf(natural, HURT_MAX_TIME) if clip == &"hurt" else 0.0
 	_play_animation(&"hurt")
-	if clip == &"hurt":
-		var frames: SpriteFrames = visual.sprite_frames
-		var natural: float = float(frames.get_frame_count(clip)) / maxf(frames.get_animation_speed(clip), 0.01)
-		visual.speed_scale = clampf(natural / HURT_VISUAL_TIME, 1.0, 4.0)
+	visual.speed_scale = 1.0
 
 func _face(direction_x: float) -> void:
 	_facing_sign = -1.0 if direction_x < 0.0 else 1.0
