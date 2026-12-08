@@ -70,7 +70,8 @@ func run() -> void:
 		phases[p._knockdown_phase] = true
 		if not p.is_knocked_down():
 			break
-	check(phases.has(2) and phases.has(3), "La caída no pasa por 'en el suelo' y 'levantándose'")
+	# Con knockdown_uses_death = false (por defecto) recibe el golpe con "hurt" y se reincorpora sin la fase "levantándose".
+	check(phases.has(2) and (phases.has(3) or not p.knockdown_uses_death), "La caída no pasa por 'en el suelo' y 'levantándose'")
 	check(not p.is_knocked_down(), "No se levanta tras la caída")
 
 	# Correr: más rápido que caminar.

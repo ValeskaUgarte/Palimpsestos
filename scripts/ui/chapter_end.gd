@@ -44,6 +44,25 @@ const LINES_2 := [
 	["s", ""],
 ]
 
+## Texto del final del Cuento III (La Bella Durmiente, versión de Basile). Mismo formato que LINES.
+const LINES_3 := [
+	["q", "Fin del Capítulo 3"],
+	["s", ""],
+	["t", "La hoguera del patio ardió sin la mujer que iba a quemar.\nLa reina que la encendió no volvió a pedir ningún plato."],
+	["s", ""],
+	["t", "Sol y Luna crecieron en el palacio. El cocinero, también:\nfue el único que se atrevió a raspar una palabra para salvar dos vidas."],
+	["s", ""],
+	["q", "«A quien tiene suerte, el bien le llega aunque duerma.»"],
+	["t", "Eso escribió Basile. Talía no lo llamó suerte."],
+	["s", ""],
+	["t", "Stephy guardó la página más vieja: la de la astilla, la del rey que no pidió permiso.\nLa que otros cambiaron por un beso y cien años de sueño. Ella sabe por qué."],
+	["s", ""],
+	["h", "Lo que se cuenta bonito también se cuenta para que no se vea."],
+	["t", "Una página se cierra. Otra espera."],
+	["s", ""],
+	["s", ""],
+]
+
 ## Cuento que acaba de terminar (lo dice GameSession.last_story) y si hay uno siguiente con escenas.
 var _story: int = 1
 
@@ -80,18 +99,21 @@ func _ready() -> void:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 4)
 	_scroll.add_child(column)
-	for line in (LINES_2 if _story == 2 else LINES):
+	for line in (LINES_3 if _story == 3 else (LINES_2 if _story == 2 else LINES)):
 		column.add_child(_make_line(line[0], line[1]))
 
 	# Botones: menú, empezar de nuevo, mapa.
-	var buttons := HBoxContainer.new()
-	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
-	buttons.add_theme_constant_override("separation", 16)
+	# Mismo diseño que el menú inicial; en dos columnas para que quepan en el pergamino y se vea cuál está elegido.
+	var buttons := GridContainer.new()
+	buttons.columns = 2
+	buttons.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	buttons.add_theme_constant_override("h_separation", 22)
+	buttons.add_theme_constant_override("v_separation", 10)
 	box.add_child(buttons)
 	# Si hay un cuento siguiente con escenas, el primer botón lo empieza (Cuento I → Cuento II).
 	var next_button: Button = null
 	if not GameSession.parts_of_story(_story + 1).is_empty():
-		next_button = _make_button("Continuar · Cuento %d" % (_story + 1), "", _on_next_story_pressed)
+		next_button = _make_button("Ir al Cuento %d" % (_story + 1), "", _on_next_story_pressed)
 		buttons.add_child(next_button)
 	var to_menu := _make_button("Volver al menú", "btn_salir_menu", _on_menu_pressed)
 	buttons.add_child(to_menu)
@@ -104,14 +126,14 @@ func _ready() -> void:
 		to_menu.call_deferred("grab_focus")
 
 
-var _buttons: HBoxContainer
+var _buttons: GridContainer
 
 
 # Botón con la imagen del juego si existe; si no (p. ej. "Ir al mapa"), un botón de pergamino liso.
 func _make_button(text: String, skin_key: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
-	if skin_key == "" or not UIKit.skin_button(button, skin_key, 54):
+	if not UIKit.skin_menu_button(button, "", 58.0) and (skin_key == "" or not UIKit.skin_button(button, skin_key, 54)):
 		# Sin recuadro: solo el texto en dorado, con el mismo tono que el resto del juego.
 		button.flat = true
 		button.custom_minimum_size = Vector2(190, 54)

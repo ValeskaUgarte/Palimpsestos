@@ -26,7 +26,10 @@ func run() -> void:
 	for i in 4: await physics_frame
 	check(level.get_node_or_null("ForestFrame") != null, "Falta el marco en el cuento")
 	var pause = level.get_node("PauseMenu")
-	check(pause.get_node("VBoxContainer").get_child(0) is TextureRect, "Pausa sin banner")
+	# La pausa usa el diseño del menú inicial: título dorado y botones con las placas de assets/ui/menu.
+	var resume_face = pause.get_node("VBoxContainer/ResumeButton").get_theme_stylebox("normal")
+	check(resume_face is StyleBoxTexture and (resume_face as StyleBoxTexture).texture.resource_path.begins_with("res://assets/ui/menu/"), "Pausa sin las placas del menú inicial")
+	check(pause.get_node("VBoxContainer/Title").visible, "Pausa sin título")
 	level.queue_free()
 	await process_frame
 	# lateral: rechazar el encuentro no debe reabrirlo

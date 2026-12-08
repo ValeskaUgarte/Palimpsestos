@@ -1,15 +1,24 @@
 [gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://rt77aywqr8do"]
 
-[ext_resource type="Texture2D" uid="uid://bduo4o7s0yhaq" path="res://assets/characters/Thomas/Thomas-block-v1.png" id="2_2mqbq"]
-[ext_resource type="Texture2D" uid="uid://cxkcmagfwqept" path="res://assets/characters/Thomas/Thomas-death-v1.png" id="2_d55w3"]
-[ext_resource type="Texture2D" uid="uid://beev6dwuds00i" path="res://assets/characters/Thomas/thomas-jump.png" id="3_d55w3"]
-[ext_resource type="Texture2D" uid="uid://csq2xnevo26yt" path="res://assets/characters/Thomas/thomas-kick-v1.png" id="3_urjjf"]
-[ext_resource type="Texture2D" uid="uid://cbid2jbjplxnn" path="res://assets/characters/Thomas/Thomas-walk-v1.png" id="5_wvntf"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="9_0e1mj"]
-[ext_resource type="Texture2D" uid="uid://uculkbv3q4ut" path="res://assets/characters/Thomas/Thomas-hurt-v1.png" id="H_hurt"]
-[ext_resource type="Texture2D" uid="uid://28aqooth1mmc" path="res://assets/characters/Thomas/Thomas-punch.png" id="S3"]
-[ext_resource type="Texture2D" uid="uid://bdnfnu5likovb" path="res://assets/characters/Thomas/Thomas-run.png" id="thomas_run_sheet"]
-[ext_resource type="Texture2D" uid="uid://c23xrd7qhmo5x" path="res://assets/characters/Thomas/Thomas-idle-anim.png" id="TI_sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-block-v1.png" id="2_2mqbq"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-death-v1.png" id="2_d55w3"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/thomas-jump.png" id="3_d55w3"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/thomas-kick-v1.png" id="3_urjjf"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_thomas/frame_008.png" id="4_e2m6k"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_thomas/frame_007.png" id="5_oum5f"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-walk-v1.png" id="5_wvntf"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_thomas/frame_006.png" id="6_6vcpy"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_thomas/frame_005.png" id="7_67lau"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_thomas/frame_004.png" id="8_ae1ng"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_thomas/frame_003.png" id="9_0c3bj"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="9_0e1mj"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_thomas/frame_002.png" id="10_ebm52"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_thomas/frame_001.png" id="11_wm4gs"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_thomas/frame_000.png" id="12_byrwk"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-hurt-v1.png" id="H_hurt"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-punch.png" id="S3"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-run.png" id="thomas_run_sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/Thomas/Thomas-idle-anim.png" id="TI_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2mqbq"]
 atlas = ExtResource("S3")
@@ -993,6 +1002,70 @@ animations = [{
 "name": &"death",
 "speed": 15.0
 }, {
+"frames": [{
+"duration": 5.2,
+"texture": ExtResource("4_e2m6k")
+}, {
+"duration": 1.6667,
+"texture": ExtResource("5_oum5f")
+}, {
+"duration": 1.3333,
+"texture": ExtResource("6_6vcpy")
+}, {
+"duration": 0.7333,
+"texture": ExtResource("7_67lau")
+}, {
+"duration": 0.8667,
+"texture": ExtResource("8_ae1ng")
+}, {
+"duration": 0.9333,
+"texture": ExtResource("9_0c3bj")
+}, {
+"duration": 0.9333,
+"texture": ExtResource("10_ebm52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wm4gs")
+}, {
+"duration": 2.6667,
+"texture": ExtResource("12_byrwk")
+}],
+"loop": 0,
+"name": &"desmayo",
+"speed": 6.667
+}, {
+"frames": [{
+"duration": 2.6667,
+"texture": ExtResource("12_byrwk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wm4gs")
+}, {
+"duration": 0.9333,
+"texture": ExtResource("10_ebm52")
+}, {
+"duration": 0.9333,
+"texture": ExtResource("9_0c3bj")
+}, {
+"duration": 0.8667,
+"texture": ExtResource("8_ae1ng")
+}, {
+"duration": 0.7333,
+"texture": ExtResource("7_67lau")
+}, {
+"duration": 1.3333,
+"texture": ExtResource("6_6vcpy")
+}, {
+"duration": 1.6667,
+"texture": ExtResource("5_oum5f")
+}, {
+"duration": 5.2,
+"texture": ExtResource("4_e2m6k")
+}],
+"loop": 0,
+"name": &"despertar",
+"speed": 6.667
+}, {
 "frames": [],
 "loop": 0,
 "name": &"finisher",
@@ -1453,6 +1526,8 @@ animation_scale = {
 "attack": 0.938,
 "block": 0.937,
 "death": 0.948,
+"desmayo": 0.528,
+"despertar": 0.528,
 "hurt": 0.966,
 "idle": 0.798,
 "jump": 0.927,
@@ -1462,6 +1537,8 @@ animation_feet = {
 "attack": Vector2(117, 233),
 "block": Vector2(127, 234),
 "death": Vector2(141, 224),
+"desmayo": Vector2(271, 394),
+"despertar": Vector2(271, 394),
 "hurt": Vector2(129, 226),
 "idle": Vector2(128, 246),
 "jump": Vector2(136, 232),

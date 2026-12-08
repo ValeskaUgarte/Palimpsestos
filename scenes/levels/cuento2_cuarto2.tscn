@@ -51,7 +51,7 @@ color = Color(0.09, 0.06, 0.05, 1)
 
 [node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=1650589256]
 position = Vector2(-3, 43)
-scale = Vector2(1.2849908, 1.1)
+scale = Vector2(1.315, 1.315)
 texture = ExtResource("bg0")
 centered = false
 

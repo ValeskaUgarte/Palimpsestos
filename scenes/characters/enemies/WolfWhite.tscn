@@ -23,7 +23,7 @@ script = ExtResource("1_ai")
 speed = 125.0
 attack_damage = 10
 attack_range = 135.0
-faces_right_by_default = false
+faces_right_by_default = true
 
 [node name="Visual" type="AnimatedSprite2D" parent="." unique_id=2054604276]
 scale = Vector2(1, 1)

@@ -54,8 +54,18 @@ const PORTRAITS := {
 	"guardabosque": "res://assets/characters/RangerWood/RangerWood.png",
 	# Gato gris (retrato por generar: assets/characters/Gato/Gato.png).
 	"gato": "res://assets/characters/Gato/Gato.png",
+	# Cuento III (La Bella Durmiente · «Sol, Luna y Talía»).
+	"talia": "res://assets/characters/Talia/Talia.png",
+	"hilandera": "res://assets/npc/bella/Hilandera/hilandera-retrato.png",
+	"cocinero": "res://assets/npc/bella/Cocinero/cocinero-retrato.png",
+	"secretario": "res://assets/npc/bella/Secretario/secretario-retrato.png",
+	"señor": "res://assets/npc/bella/Noble/noble-retrato.png",
+	"rey": "res://assets/enemies/Rey/rey-fase1-retrato.png",
+	"reina": "res://assets/enemies/Reina/reina-fase1-retrato.png",
+	"sol": "res://assets/npc/bella/Gemelos/sol.png",
+	"luna": "res://assets/npc/bella/Gemelos/luna.png",
 }
-const DISPLAY_NAMES := {"mama": "Mamá", "john": "Jhon"}
+const DISPLAY_NAMES := {"mama": "Mamá", "john": "Jhon", "talia": "Talía", "señor": "El gran señor"}
 const _SPEAKER_PREFIX := "^\\s*([A-Za-zÁÉÍÓÚáéíóúÑñ_ ]{2,20}?)\\s*[-–—:]\\s*(\\S.*)$"
 
 static func speaker_key(raw: String) -> String:
@@ -184,11 +194,10 @@ func _fit_text() -> void:
 	# Alto del texto según las líneas que ocupa (interlineado más justo que antes: +3 en vez de +4).
 	var height: float=maxf(30,label.get_line_count()*(font.get_height(font_size)+3))
 	label.offset_bottom=label.offset_top+height
+	# Sin el aviso de "continuar" debajo del texto: tapaba lo que se estaba leyendo (se sigue con Interactuar o tocando).
 	var hint: Label=$DialogueBox/ContinueHint
-	hint.text="["+GamePreferences.hint_label("interact")+"] "+("adelantar · automático ▾" if GamePreferences.auto_dialogue else "continuar ▾")
-	hint.offset_top=label.offset_bottom+4
-	hint.offset_bottom=hint.offset_top+22
+	hint.visible=false
 	# PERGAMINO MÁS BAJO: el alto mínimo pasó de 210 a 140 para que no tape el movimiento del personaje.
 	# Si el texto es largo, el pergamino crece solo lo necesario.
-	box.offset_top=-(maxf(140,hint.offset_bottom+18)+BOX_BOTTOM_MARGIN)
+	box.offset_top=-(maxf(140,label.offset_bottom+18)+BOX_BOTTOM_MARGIN)
 	box.offset_bottom=-BOX_BOTTOM_MARGIN

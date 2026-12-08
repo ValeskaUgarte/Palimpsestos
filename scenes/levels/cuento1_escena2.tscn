@@ -261,44 +261,44 @@ speaker_name = "Inscripción"
 shape = SubResource("ClueShape2")
 
 [node name="Piedra1_pila" parent="." unique_id=554069609 instance=ExtResource("jump_obstacle")]
-position = Vector2(900, 275)
-region = Rect2(439, 18, 247, 168)
-target_height = 80.0
+position = Vector2(900, 262)
+region = Rect2(1188, 62, 251, 119)
+target_height = 165.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Piedra2_losa" parent="." unique_id=527601049 instance=ExtResource("jump_obstacle")]
-position = Vector2(2350, 275)
-region = Rect2(702, 91, 157, 72)
-target_height = 45.0
+position = Vector2(2350, 262)
+region = Rect2(1481, 59, 250, 113)
+target_height = 160.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Piedra3_roca" parent="." unique_id=2100022941 instance=ExtResource("jump_obstacle")]
-position = Vector2(3150, 275)
-region = Rect2(882, 97, 141, 71)
-target_height = 55.0
+position = Vector2(3150, 262)
+region = Rect2(1937, 96, 219, 89)
+target_height = 145.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Piedra4_plana" parent="." unique_id=1520082281 instance=ExtResource("jump_obstacle")]
-position = Vector2(4700, 275)
-region = Rect2(1044, 109, 125, 50)
-target_height = 38.0
+position = Vector2(4700, 262)
+region = Rect2(1188, 62, 251, 119)
+target_height = 165.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Piedra5_losa" parent="." unique_id=519769608 instance=ExtResource("jump_obstacle")]
-position = Vector2(7350, 275)
-region = Rect2(702, 91, 157, 72)
-target_height = 45.0
+position = Vector2(7350, 262)
+region = Rect2(1481, 59, 250, 113)
+target_height = 160.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Piedra7_roca" parent="." unique_id=328471377 instance=ExtResource("jump_obstacle")]
-position = Vector2(10262, 275)
-region = Rect2(882, 97, 141, 71)
-target_height = 55.0
+position = Vector2(10262, 262)
+region = Rect2(1937, 96, 219, 89)
+target_height = 145.0
 clear_height = 10.0
 half_width = 10.0
 

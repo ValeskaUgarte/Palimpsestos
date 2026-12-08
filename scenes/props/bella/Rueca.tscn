@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/props/bella/rueca/rueca_cuerpo.png" id="1_cuerpo"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/rueca/rueca_rueda.png" id="2_rueda"]
+[ext_resource type="Script" path="res://scripts/systems/spin_sprite.gd" id="3_spin"]
+
+[node name="Rueca" type="Node2D"]
+scale = Vector2(0.4, 0.4)
+
+[node name="Rueda" type="Sprite2D" parent="."]
+position = Vector2(150, -365)
+texture = ExtResource("2_rueda")
+script = ExtResource("3_spin")
+
+[node name="Cuerpo" type="Sprite2D" parent="."]
+position = Vector2(0, -283)
+texture = ExtResource("1_cuerpo")

@@ -9,10 +9,13 @@ extends "res://scripts/characters/enemy_ai.gd"
 ## Alcance de su ataque normal y de su embestida (el lobo es más grande, así que llega más lejos).
 @export var melee_range: float = 190.0
 @export var charge_range: float = 300.0
+## La embestida (golpe fuerte que derriba) ocurre 1 de cada tantos ataques; el resto son golpes normales que no derriban.
+@export_range(2, 8) var charge_every: int = 3
 ## En la segunda fase su daño se multiplica por esto.
 @export var phase_two_damage_bonus: float = 1.3
 
 var _charge_pattern: bool = false
+var _attack_count: int = 0
 var _charging: bool = false
 var _charge_direction: float = 1.0
 var _phase_two: bool = false
@@ -76,7 +79,8 @@ func _attack() -> void:
 	_charging=false
 	knockback=Vector2.ZERO
 	_warn.hide()
-	_charge_pattern=not _charge_pattern
+	_attack_count += 1
+	_charge_pattern=(_attack_count % charge_every) == charge_every - 1
 	attack_range=charge_range if _charge_pattern else melee_range
 
 func _on_died() -> void:

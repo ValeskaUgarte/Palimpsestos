@@ -326,7 +326,7 @@ position = Vector2(1000, 300)
 
 [node name="Gretel" parent="." unique_id=15112640 instance=ExtResource("n_gretel")]
 position = Vector2(1960, 258)
-dialogue_lines = Array[String](["Gretel-¡No hagan ruido! La vieja salió a buscar leña para el horno. Si los encuentra, los mete en la jaula con Hansel.", "Gretel-A Hansel lo encerró abajo, aquí al lado, pasando esa puerta. Lo está engordando. Cada mañana le pide que saque un dedo entre los barrotes.", "Gretel-Él le muestra un hueso de pollo. Ella no ve bien y cree que sigue flaco.", "Gretel-A mí me hace cocinar todo el día. Dice que pronto el horno va a estar listo.", "Elliot-Vamos a sacarlo de ahí. ¿Dónde está la llave?", "Gretel-No hay llave. El candado tiene caras... caras de niños cosidas en trapo. Los que vinieron antes.", "Gretel-En los cuartos del pasillo hay páginas de su diario: ella escribe cada vez que llega alguien.", "Gretel-Coman algo de la mesa si tienen hambre. Ella cuenta los dulces... pero no ve bien."])
+dialogue_lines = Array[String](["Gretel-¡No hagan ruido! La vieja salió a buscar leña para el horno. Si los encuentra, los mete en la jaula con Hansel.", "Gretel-A Hansel lo encerró abajo, aquí al lado, pasando esa puerta. Lo está engordando. Cada mañana le pide que saque un dedo entre los barrotes.", "Gretel-Él le muestra un hueso de pollo. Ella no ve bien y cree que sigue flaco.", "Gretel-A mí me hace cocinar todo el día. Dice que pronto el horno va a estar listo.", "Elliot-Vamos a sacarlo de ahí. ¿Dónde está la llave?", "Gretel-No hay llave. Un pasador de hierro sujeta la puerta de la jaula y unas placas lo traban. Hay que correrlas para sacarlo.", "Gretel-En los cuartos del pasillo hay páginas de su diario: ella escribe cada vez que llega alguien.", "Gretel-Coman algo de la mesa si tienen hambre. Ella cuenta los dulces... pero no ve bien."])
 finish_flag = "hyg_gretel_habla"
 
 [node name="Motion" parent="Gretel" index="0"]
@@ -348,6 +348,7 @@ transform_lines = Array[String](["Vieja-Mírenme bien. Así me ven los niños cu
 arena_min_x = 150.0
 arena_max_x = 2250.0
 dormant = true
+run_distance = 420.0
 
 [node name="MesaBanquete" type="Area2D" parent="." unique_id=2020660572]
 position = Vector2(1700, 300)

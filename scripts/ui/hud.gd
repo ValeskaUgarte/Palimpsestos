@@ -3,7 +3,8 @@ extends CanvasLayer
 @onready var bar: TextureProgressBar = $HealthBar
 @onready var label: Label = $HealthBar/HealthLabel
 
-# Bajo la barra de vida: cansancio y miedo. El mapa pequeño va arriba a la derecha, junto a la mochila.
+# Bajo la barra de vida: cansancio, miedo y poder. El mapa pequeño va arriba a la derecha, junto a la mochila;
+# los objetos recogidos se anuncian debajo de la mochila (scripts/ui/backpack.gd).
 const MINIMAP_SIZE := Vector2(96, 64)
 const BACKPACK_ICON_REGION := Rect2(0, 0, 190, 195)
 var _fatigue_bar: ProgressBar = null
@@ -22,11 +23,19 @@ func _process(delta: float) -> void:
 	if _fatigue_bar != null:
 		_fatigue_bar.value = PlayerStatus.energy()  # la barra muestra la ENERGÍA que queda (llena = descansado)
 		_fear_bar.value = PlayerStatus.fear()
+	_update_power_bar()
 	# Cada medio segundo se anota hasta dónde ha llegado Elliot y se actualiza el mapa pequeño.
 	_route_clock += delta
 	if _route_clock >= 0.5:
 		_route_clock = 0.0
 		_update_route()
+
+
+## En celular (pantalla táctil) el mapa y la mochila de arriba se agrandan esto, para tocarlos con el dedo.
+const TOUCH_ICON_SCALE := 1.35
+
+func _touch_scale() -> float:
+	return TOUCH_ICON_SCALE if DisplayServer.is_touchscreen_available() else 1.0
 
 
 # Barra superior derecha: mapa pequeño y mochila, uno al lado del otro.
@@ -37,7 +46,7 @@ func _build_shortcuts() -> void:
 	row.offset_left = -360.0
 	row.offset_right = -24.0
 	row.offset_top = 24.0
-	row.offset_bottom = 88.0
+	row.offset_bottom = 24.0 + 64.0 * _touch_scale()
 	row.alignment = BoxContainer.ALIGNMENT_END
 	row.add_theme_constant_override("separation", 12)
 	add_child(row)
@@ -50,7 +59,7 @@ func _build_shortcuts() -> void:
 	backpack.texture_normal = atlas
 	backpack.ignore_texture_size = true
 	backpack.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	backpack.custom_minimum_size = Vector2(64, 64)
+	backpack.custom_minimum_size = Vector2(64, 64) * _touch_scale()
 	backpack.focus_mode = Control.FOCUS_NONE
 	backpack.tooltip_text = "Mochila [I]"
 	backpack.pressed.connect(_on_backpack_pressed)
@@ -70,8 +79,8 @@ func _build_minimap(row: Control) -> void:
 	for index in GameSession.parts_of_story(_minimap_story):
 		minimap_marks.append(float(GameSession.PARTS[index].mark))
 	_minimap.marks = minimap_marks
-	_minimap.custom_minimum_size = MINIMAP_SIZE
-	_minimap.size = MINIMAP_SIZE
+	_minimap.custom_minimum_size = MINIMAP_SIZE * _touch_scale()
+	_minimap.size = MINIMAP_SIZE * _touch_scale()
 	_minimap.mouse_filter = Control.MOUSE_FILTER_PASS
 	row.add_child(_minimap)
 	# Botón invisible encima del mapa pequeño: al pulsarlo se abre el mapa grande.
@@ -95,6 +104,96 @@ func _build_status_widgets() -> void:
 	add_child(column)
 	_fatigue_bar = _thin_bar(column, "Energía", Color(0.85, 0.62, 0.25), FRAME_FATIGUE, HOLE_FATIGUE)
 	_fear_bar = _thin_bar(column, "Miedo", Color(0.55, 0.4, 0.8), FRAME_FEAR, HOLE_FEAR)
+	_build_power_bar(column)
+
+
+# BARRA DE PODER: bajo energía y miedo. Se llena al pegar; llena, el golpe poderoso NO sale solo:
+# se activa con U, R3 (stick derecho), Golpe + Patada a la vez, o tocando esta barra (celular).
+# Imágenes: barra_poder.png (marco) y barra_poder_relleno.png. POWER_HOLE = hueco negro del marco, en px de la imagen.
+const FRAME_POWER := "res://assets/ui/nuevos/barras/barra_poder.png"
+const FILL_POWER := "res://assets/ui/nuevos/barras/barra_poder_relleno.png"
+const POWER_FRAME_SIZE := Vector2(743, 157)
+const POWER_HOLE := Rect2(172, 54, 464, 46)
+const POWER_WIDTH := 150.0  # mismo ancho que las barras de energía y miedo
+var _power_gauge: Control = null
+var _power_clip: Control = null
+var _power_fill: TextureRect = null
+var _power_hint: Label = null
+
+func _build_power_bar(parent: Control) -> void:
+	var row := HBoxContainer.new()
+	row.name = "Poder"
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(row)
+	var factor: float = POWER_WIDTH / POWER_FRAME_SIZE.x
+	_power_gauge = Control.new()
+	_power_gauge.custom_minimum_size = POWER_FRAME_SIZE * factor
+	_power_gauge.mouse_filter = Control.MOUSE_FILTER_STOP
+	_power_gauge.tooltip_text = "Poder: U · R3 · Golpe + Patada"
+	_power_gauge.gui_input.connect(_on_power_gauge_input)
+	row.add_child(_power_gauge)
+	var frame := TextureRect.new()
+	frame.texture = load(FRAME_POWER) as Texture2D
+	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	frame.stretch_mode = TextureRect.STRETCH_SCALE
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_power_gauge.add_child(frame)
+	# El relleno va encima del hueco negro del marco; un recorte (clip) muestra solo la parte cargada.
+	_power_clip = Control.new()
+	_power_clip.clip_contents = true
+	_power_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_power_clip.position = POWER_HOLE.position * factor
+	_power_clip.size = Vector2(0.0, POWER_HOLE.size.y * factor)
+	_power_gauge.add_child(_power_clip)
+	_power_fill = TextureRect.new()
+	_power_fill.texture = load(FILL_POWER) as Texture2D
+	_power_fill.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_power_fill.stretch_mode = TextureRect.STRETCH_SCALE
+	_power_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_power_fill.size = POWER_HOLE.size * factor
+	_power_clip.add_child(_power_fill)
+	_power_hint = Label.new()
+	_power_hint.add_theme_font_size_override("font_size", 12)
+	_power_hint.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
+	_power_hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+	_power_hint.add_theme_constant_override("outline_size", 5)
+	_power_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_power_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_power_hint.hide()
+	row.add_child(_power_hint)
+
+
+func _update_power_bar() -> void:
+	if _power_gauge == null:
+		return
+	var hero := get_tree().get_first_node_in_group("player")
+	var has_power: bool = hero != null and hero.has_method("power_ready")
+	_power_gauge.visible = has_power
+	if not has_power:
+		_power_hint.hide()
+		return
+	var ratio: float = clampf(float(hero.power_charge) / maxf(float(hero.power_charge_max), 1.0), 0.0, 1.0)
+	var factor: float = POWER_WIDTH / POWER_FRAME_SIZE.x
+	_power_clip.size.x = POWER_HOLE.size.x * factor * ratio
+	var full: bool = hero.power_ready()
+	# Llena: el relleno late y aparece el aviso con cómo activarla.
+	_power_fill.modulate = Color(1, 1, 1).lerp(Color(1.6, 1.4, 1.0), 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.01)) if full else Color(1, 1, 1)
+	_power_hint.visible = full
+	if full:
+		_power_hint.text = "¡Toca la barra!" if DisplayServer.is_touchscreen_available() else "¡Poder! U · R3"
+
+
+# Tocar o hacer clic en la barra llena lanza el golpe poderoso (pensado para el celular).
+func _on_power_gauge_input(event: InputEvent) -> void:
+	var pressed: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
+		or (event is InputEventScreenTouch and event.pressed)
+	if not pressed:
+		return
+	var hero := get_tree().get_first_node_in_group("player")
+	if hero != null and hero.has_method("activate_power") and hero.activate_power():
+		_power_gauge.accept_event()
 
 
 # Barra de estado con el marco nuevo: la barra de progreso va detrás y el marco encima, por el hueco transparente.

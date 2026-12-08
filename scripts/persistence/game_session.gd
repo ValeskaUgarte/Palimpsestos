@@ -1,7 +1,7 @@
 extends Node
 
 const VERSION: int = 1
-const LEVELS = ["res://scenes/levels/cuento1_escena1.tscn","res://scenes/levels/cuento1_escena2.tscn","res://scenes/levels/cuento1_escena3.tscn","res://scenes/levels/cuento1_escena4.tscn","res://scenes/levels/cuento2_escena1.tscn","res://scenes/levels/cuento2_escena2.tscn","res://scenes/levels/cuento2_escena3.tscn","res://scenes/levels/cuento2_escena4.tscn","res://scenes/levels/cuento2_pasillo.tscn","res://scenes/levels/cuento2_cuarto1.tscn","res://scenes/levels/cuento2_cuarto2.tscn","res://scenes/levels/cuento2_cuarto3.tscn","res://scenes/levels/cuento2_cuarto4.tscn","res://scenes/levels/cuento2_mazmorra.tscn"]
+const LEVELS = ["res://scenes/levels/cuento1_escena1.tscn","res://scenes/levels/cuento1_escena2.tscn","res://scenes/levels/cuento1_escena3.tscn","res://scenes/levels/cuento1_escena4.tscn","res://scenes/levels/cuento2_escena1.tscn","res://scenes/levels/cuento2_escena2.tscn","res://scenes/levels/cuento2_escena3.tscn","res://scenes/levels/cuento2_escena4.tscn","res://scenes/levels/cuento2_pasillo.tscn","res://scenes/levels/cuento2_cuarto1.tscn","res://scenes/levels/cuento2_cuarto2.tscn","res://scenes/levels/cuento2_cuarto3.tscn","res://scenes/levels/cuento2_cuarto4.tscn","res://scenes/levels/cuento2_mazmorra.tscn","res://scenes/levels/cuento3_bosque.tscn","res://scenes/levels/cuento3_casa.tscn","res://scenes/levels/cuento3_recibidor.tscn","res://scenes/levels/cuento3_comedor.tscn","res://scenes/levels/cuento3_hilanderia.tscn","res://scenes/levels/cuento3_dormitorio.tscn","res://scenes/levels/cuento3_despertar.tscn","res://scenes/levels/cuento3_cocina_casa.tscn","res://scenes/levels/cuento3_camino.tscn","res://scenes/levels/cuento3_patio_castillo.tscn","res://scenes/levels/cuento3_recibidor_castillo.tscn","res://scenes/levels/cuento3_trono.tscn","res://scenes/levels/cuento3_cocina.tscn","res://scenes/levels/cuento3_comedor_castillo.tscn","res://scenes/levels/cuento3_patio.tscn"]
 ## ESCENAS JUGABLES DEL CUENTO I. Las 4 escenas originales se dividen en tramos (9 en total).
 ## Cada tramo es una escena para el mapa, el menú de jugadas guardadas y la demo:
 ##   level: archivo de la escena original donde está el tramo.
@@ -28,6 +28,23 @@ const PARTS := [
 	{"story": 2, "level": "res://scenes/levels/cuento2_escena3.tscn", "from": 0.0, "to": 2389.0, "start": 300.0, "title": "La sala de los dulces", "sub": "Por dentro, nada es de azúcar.", "mark": 0.58},
 	{"story": 2, "level": "res://scenes/levels/cuento2_escena4.tscn", "from": 0.0, "to": 2389.0, "start": 300.0, "title": "La cocina", "sub": "El fogón lleva días encendido.", "mark": 0.76},
 	{"story": 2, "level": "res://scenes/levels/cuento2_mazmorra.tscn", "from": 0.0, "to": 2389.0, "start": 300.0, "title": "La jaula", "sub": "Saca el dedito, niño. Déjame ver si ya engordaste.", "mark": 0.92},
+	# CUENTO III · La Bella Durmiente, versión de Basile «Sol, Luna y Talía» ("story": 3).
+	# Bosque → casa de Talía → su recibidor (comedor, hilandería, dormitorio) → camino → castillo: patio, recibidor
+	# (trono, cocina, salón comedor) → patio de Sol y Luna. cuento3_despertar (el dormitorio nueve meses después) y
+	# cuento3_cocina_casa se entran desde el recibidor de Talía y no son tramos propios del mapa.
+	{"story": 3, "level": "res://scenes/levels/cuento3_bosque.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El bosque de los rosales", "sub": "Después del temblor, otra página.", "mark": 0.04},
+	{"story": 3, "level": "res://scenes/levels/cuento3_casa.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "La casa del gran señor", "sub": "Los sabios leyeron un peligro en el lino.", "mark": 0.115},
+	{"story": 3, "level": "res://scenes/levels/cuento3_recibidor.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El recibidor de Talía", "sub": "Tres puertas. Detrás de una, alguien duerme.", "mark": 0.19},
+	{"story": 3, "level": "res://scenes/levels/cuento3_comedor.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El comedor del gran señor", "sub": "Una mesa larga, una ventana, una vieja que pasa.", "mark": 0.265},
+	{"story": 3, "level": "res://scenes/levels/cuento3_hilanderia.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "La hilandería", "sub": "Lo que no se nombra, no se aprende a temer.", "mark": 0.34},
+	{"story": 3, "level": "res://scenes/levels/cuento3_dormitorio.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "La habitación de Talía", "sub": "Un halcón entra por una ventana abierta.", "mark": 0.415},
+	{"story": 3, "level": "res://scenes/levels/cuento3_camino.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El camino al castillo", "sub": "El rey habla dormido. Dice tres nombres.", "mark": 0.49},
+	{"story": 3, "level": "res://scenes/levels/cuento3_patio_castillo.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El patio del castillo", "sub": "Estandartes con lirios. Guardias en cada puerta.", "mark": 0.565},
+	{"story": 3, "level": "res://scenes/levels/cuento3_recibidor_castillo.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El recibidor del castillo", "sub": "Tres puertas: el trono, el comedor y la cocina.", "mark": 0.64},
+	{"story": 3, "level": "res://scenes/levels/cuento3_trono.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El salón del trono", "sub": "Todo se compra, hasta la lealtad de un secretario.", "mark": 0.715},
+	{"story": 3, "level": "res://scenes/levels/cuento3_cocina.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "La cocina real", "sub": "Al cocinero se le parte el corazón.", "mark": 0.79},
+	{"story": 3, "level": "res://scenes/levels/cuento3_comedor_castillo.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "El festín del rey", "sub": "Come, que de lo tuyo comes.", "mark": 0.865},
+	{"story": 3, "level": "res://scenes/levels/cuento3_patio.tscn", "from": 0.0, "to": 2388.0, "start": 300.0, "title": "La hoguera", "sub": "Una prenda. Un grito. Otra prenda. Otro grito.", "mark": 0.95},
 ]
 ## true = todas las escenas están abiertas para saltar a cualquiera desde el mapa o desde Jugadas guardadas (demo).
 const OPEN_ALL_PARTS: bool = true

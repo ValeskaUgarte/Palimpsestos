@@ -1,0 +1,407 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_n2s27"]
+[ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="2_pnvy2"]
+[ext_resource type="Texture2D" path="res://assets/escenas/cuento3/comedor_castillo.png" id="3_lb47r"]
+[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="4_728j2"]
+[ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="5_3prme"]
+[ext_resource type="Script" path="res://scripts/systems/breakable_prop.gd" id="6_f7kvq"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/banquete/trono.png" id="7_kk50t"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/banquete/silla.png" id="8_x7sfe"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/banquete/mesa_larga.png" id="9_recc7"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/accesorios/candelabro.png" id="10_4gs6v"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/accesorios/plato_vacio.png" id="11_qs5if"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/accesorios/copa.png" id="12_ak580"]
+[ext_resource type="Script" path="res://scripts/systems/food_item.gd" id="13_hnkr3"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/accesorios/plato_asado.png" id="14_pir8i"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/accesorios/plato_pan_frutas.png" id="15_ji5q7"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/accesorios/jarra.png" id="16_3p65j"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/accesorios/plato_pollo.png" id="17_lykrw"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/ReyNPC.tscn" id="18_v3cm0"]
+[ext_resource type="Script" path="res://scripts/characters/npc.gd" id="19_twmgj"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Rey/rey-fase1-retrato.png" id="20_3m8sn"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/ReinaNPC.tscn" id="21_trpsj"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Reina/reina-fase1-retrato.png" id="22_7igpy"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="23_tp08u"]
+[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy.png" id="24_p1p7g"]
+[ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="25_1mt0i"]
+[ext_resource type="Script" path="res://scripts/systems/scripted_sequence.gd" id="26_y4r4l"]
+[ext_resource type="Script" path="res://scripts/systems/sequence_step.gd" id="27_gkkgf"]
+[ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="28_x7ckl"]
+[ext_resource type="Script" path="res://scripts/systems/flag_gate.gd" id="29_toep5"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="30_rm8gh"]
+[ext_resource type="Script" path="res://scripts/characters/player.gd" id="31_ccu5o"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="32_68sqg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="33_cfp12"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="34_ougb1"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="35_pjxho"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="36_dvpru"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="37_7d43u"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="38_jnpgn"]
+[ext_resource type="Script" path="res://scripts/ui/chapter_presentation.gd" id="39_kayjf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xlk2"]
+size = Vector2(2788, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7raeq"]
+size = Vector2(40, 1100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iaecn"]
+size = Vector2(170, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ay48r"]
+size = Vector2(140, 420)
+
+[sub_resource type="Resource" id="Resource_74mxw"]
+script = ExtResource("27_gkkgf")
+action = 8
+x = 1517.2375690607735
+seconds = 1.2
+zoom = 1.05
+
+[sub_resource type="Resource" id="Resource_b4d1d"]
+script = ExtResource("27_gkkgf")
+lines = Array[String](["La reina sirve ella misma la bandeja del rey.", "Reina-Come, esposo mío. Come, que de lo tuyo comes.", "Thomas-(bajo) Cree que le sirvió a sus hijos. Son cabritos.", "Reina-Y ahora, que traigan a la del campo. Que enciendan la hoguera en el patio de atrás.", "Los guardias salen por el pasillo de servicio, hacia el patio de atrás.", "Stephy-Van por Talía. ¡Detrás de ellos, por la derecha!"])
+
+[sub_resource type="Resource" id="Resource_8xtk8"]
+script = ExtResource("27_gkkgf")
+action = 9
+seconds = 0.6
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4itob"]
+size = Vector2(60, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8aq1"]
+size = Vector2(140, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6be5"]
+size = Vector2(60, 1000)
+
+[node name="Cuento3_ComedorCastillo" type="Node2D" unique_id=928396200]
+script = ExtResource("1_n2s27")
+camera_bounds = Rect2(0, -400, 2388, 796)
+ambience_profile = ExtResource("2_pnvy2")
+interior = true
+fog_zones = PackedVector2Array()
+fog_zone_densities = PackedFloat32Array()
+rain_zones = PackedVector2Array()
+keep_chapter_exit_position = true
+
+[node name="Ground" type="ColorRect" parent="." unique_id=843011254]
+offset_left = -200.0
+offset_top = -420.0
+offset_right = 2588.0
+offset_bottom = 440.0
+color = Color(0.09, 0.06, 0.05, 1)
+
+[node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=253027057]
+position = Vector2(200, 43)
+scale = Vector2(1.0994475, 1.0994475)
+texture = ExtResource("3_lb47r")
+centered = false
+
+[node name="Walls" type="Node2D" parent="." unique_id=1595947473]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls" unique_id=808407317]
+position = Vector2(0, -400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop" unique_id=690011130]
+position = Vector2(1194, 0)
+shape = SubResource("RectangleShape2D_5xlk2")
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls" unique_id=799385471]
+position = Vector2(0, 400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom" unique_id=1076527828]
+position = Vector2(1194, 0)
+shape = SubResource("RectangleShape2D_5xlk2")
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls" unique_id=878873517]
+position = Vector2(-20, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft" unique_id=1189264214]
+shape = SubResource("RectangleShape2D_7raeq")
+
+[node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=759664122]
+position = Vector2(2408, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=1248275161]
+shape = SubResource("RectangleShape2D_7raeq")
+
+[node name="WalkablePath" type="StaticBody2D" parent="." unique_id=1340141631]
+collision_mask = 0
+script = ExtResource("4_728j2")
+upper_edge = PackedVector2Array(-250, 282.66852, 2638, 282.66852)
+lower_edge = PackedVector2Array(-250, 390, 2638, 390)
+
+[node name="Entrada" type="Marker2D" parent="." unique_id=1515499574]
+position = Vector2(300, 336.33426)
+
+[node name="DesdeAdelante" type="Marker2D" parent="." unique_id=1116650030]
+position = Vector2(2058, 336.33426)
+
+[node name="ChapterExit" type="Area2D" parent="." unique_id=2083036187]
+position = Vector2(148.42542, 336.33426)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_3prme")
+next_scene_path = "res://scenes/levels/cuento3_recibidor_castillo.tscn"
+arrive_at = "DesdeSalon"
+interact_to_enter = true
+door_hint = "E · volver al recibidor"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit" unique_id=775031656]
+shape = SubResource("RectangleShape2D_iaecn")
+
+[node name="SillaSenor" type="Area2D" parent="." unique_id=1171982059]
+position = Vector2(947.23755, 288.66852)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("6_f7kvq")
+texture = ExtResource("7_kk50t")
+draw_width = 140.0
+breakable = false
+push_distance = 2.0
+
+[node name="Silla1" type="Area2D" parent="." unique_id=119055847]
+position = Vector2(1199.2375, 286.66852)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("6_f7kvq")
+texture = ExtResource("8_x7sfe")
+draw_width = 95.0
+breakable = false
+push_distance = 4.0
+
+[node name="Silla2" type="Area2D" parent="." unique_id=1829217064]
+position = Vector2(1517.2375, 286.66852)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("6_f7kvq")
+texture = ExtResource("8_x7sfe")
+draw_width = 95.0
+breakable = false
+push_distance = 4.0
+
+[node name="Silla3" type="Area2D" parent="." unique_id=1557132217]
+position = Vector2(1835.2375, 286.66852)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("6_f7kvq")
+texture = ExtResource("8_x7sfe")
+draw_width = 95.0
+breakable = false
+push_distance = 4.0
+
+[node name="MesaBanquete" type="Area2D" parent="." unique_id=440953356]
+position = Vector2(1517.2375, 308.66852)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("6_f7kvq")
+texture = ExtResource("9_recc7")
+draw_width = 1060.0
+breakable = false
+push_distance = 1.0
+
+[node name="Candelabro1" type="Sprite2D" parent="MesaBanquete" unique_id=829586647]
+position = Vector2(-418.5, -247.1923)
+scale = Vector2(0.45238096, 0.45238096)
+texture = ExtResource("10_4gs6v")
+centered = false
+
+[node name="Candelabro2" type="Sprite2D" parent="MesaBanquete" unique_id=792781357]
+position = Vector2(323.5, -247.1923)
+scale = Vector2(0.45238096, 0.45238096)
+texture = ExtResource("10_4gs6v")
+centered = false
+
+[node name="PlatoVacio" type="Sprite2D" parent="MesaBanquete" unique_id=2113513377]
+position = Vector2(-492.7, -171.39023)
+scale = Vector2(0.3298611, 0.3298611)
+texture = ExtResource("11_qs5if")
+centered = false
+
+[node name="Copa" type="Sprite2D" parent="MesaBanquete" unique_id=1968161653]
+position = Vector2(-386, -185.76923)
+scale = Vector2(0.25641027, 0.25641027)
+texture = ExtResource("12_ak580")
+centered = false
+
+[node name="Asado" type="Area2D" parent="MesaBanquete" unique_id=973567917]
+position = Vector2(0, -142.6923)
+script = ExtResource("13_hnkr3")
+item_id = "asado_rey"
+texture = ExtResource("14_pir8i")
+draw_width = 115.0
+reach = 150.0
+
+[node name="PanFrutas" type="Area2D" parent="MesaBanquete" unique_id=424530507]
+position = Vector2(159, -142.6923)
+script = ExtResource("13_hnkr3")
+item_id = "pan_frutas"
+texture = ExtResource("15_ji5q7")
+draw_width = 125.0
+reach = 150.0
+
+[node name="Jarra" type="Area2D" parent="MesaBanquete" unique_id=1264900148]
+position = Vector2(275.6, -142.6923)
+script = ExtResource("13_hnkr3")
+item_id = "jarra_vino"
+texture = ExtResource("16_3p65j")
+draw_width = 48.0
+reach = 150.0
+
+[node name="BandejaRey" type="Area2D" parent="MesaBanquete" unique_id=269807203]
+position = Vector2(-212, -142.6923)
+script = ExtResource("13_hnkr3")
+item_id = "pollo_asado"
+texture = ExtResource("17_lykrw")
+draw_width = 140.0
+reach = 150.0
+
+[node name="Rey" type="Area2D" parent="." unique_id=1713198140 instance=ExtResource("18_v3cm0")]
+position = Vector2(837.23755, 292.66852)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_twmgj")
+dialogue_lines = Array[String](["Rey-Este cordero está tierno. ¿Dónde están mis... ? No. Nada."])
+portrait = ExtResource("20_3m8sn")
+repeatable = true
+speaker_label = "Rey"
+
+[node name="Reina" type="Area2D" parent="." unique_id=1389570328 instance=ExtResource("21_trpsj")]
+position = Vector2(2107.2375, 292.66852)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_twmgj")
+dialogue_lines = Array[String](["Reina-Come, esposo mío. Come, que de lo tuyo comes."])
+portrait = ExtResource("22_7igpy")
+repeatable = true
+speaker_label = "Reina"
+
+[node name="Stephy" type="Area2D" parent="." unique_id=2034331994 instance=ExtResource("23_tp08u")]
+position = Vector2(417.79007, 336.33426)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_twmgj")
+dialogue_lines = Array[String](["Stephy-Mírenlo comer. Los que toman lo que quieren siempre comen tranquilos."])
+portrait = ExtResource("24_p1p7g")
+repeatable = true
+
+[node name="E_Esperan" type="Area2D" parent="." unique_id=1263941139]
+position = Vector2(494.75137, 262.66852)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("25_1mt0i")
+conversation_lines = Array[String](["La mesa está puesta. El rey y la reina esperan la bandeja.", "Thomas-La bandeja sale de la cocina. Ahí están los niños."])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Esperan" unique_id=1542425583]
+shape = SubResource("RectangleShape2D_ay48r")
+
+[node name="Banquete" type="Node" parent="." unique_id=1028247364]
+script = ExtResource("26_y4r4l")
+steps = Array[ExtResource("27_gkkgf")]([SubResource("Resource_74mxw"), SubResource("Resource_b4d1d"), SubResource("Resource_8xtk8")])
+start_on_ready = false
+start_at_x = 494.7513812154696
+requires_flag = "bd3_cocina"
+done_flag = "bd3_festin"
+party_appear_x = nan
+clear_radius = 0.0
+
+[node name="PocionAzul_f" type="Area2D" parent="." unique_id=1806590273]
+position = Vector2(2253.8674, 351.33426)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("28_x7ckl")
+item_id = "pocion_azul"
+key = "bd3_pocion_festin"
+
+[node name="AlPatio" type="Area2D" parent="." unique_id=1478944154]
+position = Vector2(2358, 20)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_3prme")
+next_scene_path = "res://scenes/levels/cuento3_patio.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AlPatio" unique_id=391889465]
+shape = SubResource("RectangleShape2D_4itob")
+
+[node name="E_AlPatio" type="Area2D" parent="." unique_id=1364934966]
+position = Vector2(2128, 262.66852)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("25_1mt0i")
+conversation_lines = Array[String](["Stephy-El patio de atrás. La hoguera. ¡Rápido!"])
+requires_flag = "bd3_festin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_AlPatio" unique_id=1325721348]
+shape = SubResource("RectangleShape2D_x8aq1")
+
+[node name="Volver" type="Area2D" parent="." unique_id=673091060]
+position = Vector2(30, 20)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_3prme")
+next_scene_path = "res://scenes/levels/cuento3_recibidor_castillo.tscn"
+arrive_at = "DesdeSalon"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Volver" unique_id=1008908254]
+shape = SubResource("RectangleShape2D_d6be5")
+
+[node name="PlatoListo" type="Node" parent="." unique_id=894405546]
+script = ExtResource("29_toep5")
+flag = "bd3_cocina"
+hide_nodes = Array[NodePath]([NodePath("../E_Esperan")])
+
+[node name="HaciaLaHoguera" type="Node" parent="." unique_id=675542211]
+script = ExtResource("29_toep5")
+flag = "bd3_festin"
+show_nodes = Array[NodePath]([NodePath("../AlPatio")])
+
+[node name="Elliot" type="CharacterBody2D" parent="." unique_id=760189373 instance=ExtResource("30_rm8gh")]
+position = Vector2(300, 336.33426)
+collision_layer = 2
+script = ExtResource("31_ccu5o")
+jump_art_scale = 0.57536765
+jump_art_baseline = 200.0
+
+[node name="Jhon" type="CharacterBody2D" parent="." unique_id=2025477696 instance=ExtResource("32_68sqg")]
+position = Vector2(150, 356.33426)
+collision_layer = 2
+script = ExtResource("31_ccu5o")
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+fixed_feet_clips = Array[StringName]([&"kick"])
+
+[node name="Thomas" type="CharacterBody2D" parent="." unique_id=366295946 instance=ExtResource("33_cfp12")]
+position = Vector2(210, 346.33426)
+collision_layer = 2
+script = ExtResource("31_ccu5o")
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=654659599 instance=ExtResource("34_ougb1")]
+script = ExtResource("35_pjxho")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=702391425 instance=ExtResource("36_dvpru")]
+script = ExtResource("37_7d43u")
+
+[node name="ChapterPresentation" type="CanvasLayer" parent="." unique_id=2107301005 instance=ExtResource("38_jnpgn")]
+layer = 0
+script = ExtResource("39_kayjf")
+chapter_title = "El festín del rey"
+chapter_subtitle = "Come, que de lo tuyo comes."

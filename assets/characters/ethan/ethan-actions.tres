@@ -1,10 +1,19 @@
 [gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://buigvi3wdlwoo"]
 
-[ext_resource type="Texture2D" uid="uid://cvfys2mxsin0r" path="res://assets/characters/ethan/Ethan-walk.png" id="1_walk"]
-[ext_resource type="Texture2D" uid="uid://nwy5lrb7gtti" path="res://assets/characters/ethan/Ethan.png" id="2_idle"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="4_we2b1"]
-[ext_resource type="Texture2D" uid="uid://c4bq2qnmht46u" path="res://assets/characters/ethan/Ethan-run.png" id="ethan_run_sheet"]
-[ext_resource type="Texture2D" uid="uid://b23t7dflwe20e" path="res://assets/characters/ethan/Ethan-talk.png" id="ET_sheet"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_ethan/frame_008.png" id="1_qcubu"]
+[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan-walk.png" id="1_walk"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_ethan/frame_007.png" id="2_87poy"]
+[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_ethan/frame_006.png" id="3_h3ktj"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_ethan/frame_005.png" id="4_f3hp6"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="4_we2b1"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_ethan/frame_004.png" id="5_bef1w"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_ethan/frame_003.png" id="6_n72u1"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_ethan/frame_002.png" id="7_i8y0r"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_ethan/frame_001.png" id="8_rfmiq"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_ethan/frame_000.png" id="9_0n4qm"]
+[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan-run.png" id="ethan_run_sheet"]
+[ext_resource type="Texture2D" path="res://assets/characters/ethan/Ethan-talk.png" id="ET_sheet"]
 
 [sub_resource type="AtlasTexture" id="IDLE"]
 atlas = ExtResource("2_idle")
@@ -441,6 +450,70 @@ metadata/fit_offset_x = 7.0
 [resource]
 animations = [{
 "frames": [{
+"duration": 3.7917,
+"texture": ExtResource("1_qcubu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_87poy")
+}, {
+"duration": 0.8333,
+"texture": ExtResource("3_h3ktj")
+}, {
+"duration": 0.9583,
+"texture": ExtResource("4_f3hp6")
+}, {
+"duration": 1.0417,
+"texture": ExtResource("5_bef1w")
+}, {
+"duration": 1.1667,
+"texture": ExtResource("6_n72u1")
+}, {
+"duration": 0.875,
+"texture": ExtResource("7_i8y0r")
+}, {
+"duration": 0.875,
+"texture": ExtResource("8_rfmiq")
+}, {
+"duration": 1.9583,
+"texture": ExtResource("9_0n4qm")
+}],
+"loop": 0,
+"name": &"desmayo",
+"speed": 4.167
+}, {
+"frames": [{
+"duration": 1.9583,
+"texture": ExtResource("9_0n4qm")
+}, {
+"duration": 0.875,
+"texture": ExtResource("8_rfmiq")
+}, {
+"duration": 0.875,
+"texture": ExtResource("7_i8y0r")
+}, {
+"duration": 1.1667,
+"texture": ExtResource("6_n72u1")
+}, {
+"duration": 1.0417,
+"texture": ExtResource("5_bef1w")
+}, {
+"duration": 0.9583,
+"texture": ExtResource("4_f3hp6")
+}, {
+"duration": 0.8333,
+"texture": ExtResource("3_h3ktj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_87poy")
+}, {
+"duration": 3.7917,
+"texture": ExtResource("1_qcubu")
+}],
+"loop": 0,
+"name": &"despertar",
+"speed": 4.167
+}, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("IDLE")
 }],
@@ -696,11 +769,15 @@ animations = [{
 script = ExtResource("4_we2b1")
 sprite_scale = 1.7358
 animation_scale = {
+"desmayo": 0.555,
+"despertar": 0.555,
 "idle": 0.13,
 "run": 0.932,
 "talk": 0.893
 }
 animation_feet = {
+"desmayo": Vector2(261, 394),
+"despertar": Vector2(261, 394),
 "idle": Vector2(569, 1480),
 "run": Vector2(116, 226),
 "talk": Vector2(130, 236),

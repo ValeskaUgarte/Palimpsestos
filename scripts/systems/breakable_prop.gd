@@ -87,7 +87,7 @@ func _save_key() -> String:
 
 
 # Lo llama el golpe del jugador o de un compañero (hurtbox.gd).
-func receive_combat_hit(amount_hit: int, from_position: Vector2, finisher: bool = false) -> void:
+func receive_combat_hit(amount_hit: int, from_position: Vector2, finisher: bool = false, _power: float = 1.0) -> void:
 	take_damage(amount_hit, from_position)
 
 

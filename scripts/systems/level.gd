@@ -29,6 +29,17 @@ var _auto_party: bool = true
 ## Profundidad en combate: px que se suman a los pies del grupo (Elliot y aliados) al ordenar quién se dibuja delante.
 ## Así un enemigo grande (el Lobo) no tapa a quien está casi en su misma línea. Los aliados usan 3/4 de esto (Elliot va delante de ellos).
 @export var party_depth_bias: float = 40.0
+@export_group("Ver la pelea")
+## true = cuando Elliot o un aliado queda DELANTE del dibujo de un enemigo y lo tapa, se vuelve semitransparente
+## mientras lo tape. Así siempre se ven el enemigo y sus movimientos (sobre todo los jefes grandes).
+@export var see_through_party: bool = false
+## Transparencia de los aliados que tapan a un enemigo (1 = no cambia, 0 = invisibles).
+@export_range(0.15, 1.0, 0.05) var covering_ally_alpha: float = 0.45
+## Transparencia del personaje que manejas cuando tapa a un enemigo (más visible que los aliados para no perderlo).
+@export_range(0.15, 1.0, 0.05) var covering_player_alpha: float = 0.7
+## Cuánto del dibujo del enemigo (fracción de su ancho) debe quedar tapado para que el aliado se aclare.
+@export_range(0.05, 0.9, 0.05) var covering_min_overlap: float = 0.2
+@export_group("")
 ## true = la salida "ChapterExit" se queda donde la pusiste (p. ej. a la izquierda, para volver atrás); false = el juego la
 ## pone en el borde derecho del tramo.
 @export var keep_chapter_exit_position: bool = false
@@ -594,6 +605,57 @@ func _prepare_atmosphere() -> void:
 var _depth_nodes: Array[Node2D] = []
 
 
+# --- Ver la pelea: el grupo se aclara cuando tapa a un enemigo ---------------------------------------
+# Rectángulo (mundo) del dibujo actual de un AnimatedSprite2D.
+func _sprite_rect(sprite: AnimatedSprite2D) -> Rect2:
+	if sprite == null or sprite.sprite_frames == null or not sprite.is_visible_in_tree():
+		return Rect2()
+	var tex: Texture2D = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	if tex == null:
+		return Rect2()
+	var size: Vector2 = tex.get_size() * sprite.global_scale.abs()
+	var center: Vector2 = sprite.global_position + sprite.offset * sprite.global_scale
+	if not sprite.centered:
+		center += size * 0.5
+	# Las hojas traen aire alrededor del dibujo: se usa el 70 % central.
+	return Rect2(center - size * 0.35, size * 0.7)
+
+
+func _update_see_through(delta: float) -> void:
+	if not see_through_party:
+		return
+	var enemies: Array[Rect2] = []
+	var enemy_nodes: Array[Node] = []
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		if not (enemy is Node2D) or not is_instance_valid(enemy) or enemy.get("_dead") == true or enemy.get("dormant") == true:
+			continue
+		var visual := enemy.get_node_or_null("Visual") as AnimatedSprite2D
+		var rect: Rect2 = _sprite_rect(visual)
+		if rect.has_area():
+			enemies.append(rect)
+			enemy_nodes.append(enemy)
+	for group_name in ["player", "companion"]:
+		for member in get_tree().get_nodes_in_group(group_name):
+			if not (member is CanvasItem) or not is_instance_valid(member) or member.get_parent() != self:
+				continue
+			var wanted: float = 1.0
+			var sprite := member.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+			var mine: Rect2 = _sprite_rect(sprite)
+			if mine.has_area():
+				for i in enemies.size():
+					var enemy: Node = enemy_nodes[i]
+					# Solo si se dibuja DELANTE del enemigo (más abajo en la lista de hijos).
+					if member.get_index() < enemy.get_index():
+						continue
+					var cut: Rect2 = mine.intersection(enemies[i])
+					if cut.has_area() and cut.size.x >= enemies[i].size.x * covering_min_overlap and cut.size.y >= enemies[i].size.y * 0.3:
+						wanted = covering_player_alpha if group_name == "player" else covering_ally_alpha
+						break
+			var current: Color = (member as CanvasItem).modulate
+			current.a = move_toward(current.a, wanted, delta * 4.0)
+			(member as CanvasItem).modulate = current
+
+
 func _setup_depth_sorting() -> void:
 	for child in get_children():
 		if not child is Node2D:
@@ -620,7 +682,8 @@ func _depth_foot_y(node: Node2D) -> float:
 	return node.global_position.y
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_update_see_through(delta)
 	if _depth_nodes.size() < 2:
 		return
 	var live: Array[Node2D] = []

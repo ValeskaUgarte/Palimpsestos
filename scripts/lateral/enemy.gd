@@ -55,10 +55,12 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(player) and not is_attacking and _stagger_left <= 0:
 		var distance: Vector2 = player.ground_position() - ground_position()
 		_face(distance.x)
+		# Se planta a la distancia en que su dibujo y el del rival quedan juntos pero sin taparse (CombatSpacing).
+		var engage_x: float = engage_distance_to(player)
 		if absf(distance.x) < detection_radius:
-			if absf(distance.x) <= attack_range and absf(distance.y) < 65 and can_attack:
+			if absf(distance.x) <= engage_x + attack_slack and absf(distance.y) < 65 and can_attack:
 				_attack()
-			elif absf(distance.x) > attack_range:
+			elif absf(distance.x) > engage_x:
 				var query := PhysicsRayQueryParameters2D.create(global_position + Vector2(_facing_sign * 55, -5), global_position + Vector2(_facing_sign * 55, 80), 1)
 				var running: bool = run_distance > 0.0 and absf(distance.x) > run_distance
 				if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
@@ -66,6 +68,7 @@ func _physics_process(delta: float) -> void:
 				_play_locomotion("run" if running else "walk")
 			else: _play_locomotion("idle")
 		else: _play_locomotion("idle")
+	_update_slide_fx(delta)
 	if boss_encounter:
 		if _charging and is_attacking and visual.frame == 2: velocity.x = _charge_direction * (440 if _phase_two else 360)
 		_warn.position = Vector2.ZERO
@@ -77,9 +80,10 @@ func _physics_process(delta: float) -> void:
 			get_parent().present_boss_phase()
 			AudioLandscape.hush(.4, .6)
 			AudioLandscape.cue(&"corruption", global_position)
+	velocity.x = CombatSpacing.adjust_velocity_x(self, velocity.x, delta)
 	move_and_slide()
 	if is_on_floor(): _fall_velocity = 0
-	knockback = knockback.move_toward(Vector2.ZERO, 900 * delta)
+	knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if ScenePages.busy: return
 	super._on_hitbox_area_entered(area)

@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/cinematics/cinematic_player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/systems/cinematic_shot.gd" id="2_shot"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/c2_horno/c2_horno.tres" id="3_horno"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/c2_casa_dulces/c2_casa_dulces.tres" id="4_casa"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/c2_rio_pato/c2_rio_pato.tres" id="5_pato"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/c2_reencuentro/c2_reencuentro.tres" id="6_padre"]
+[ext_resource type="SpriteFrames" path="res://assets/cinematicas/c2_bosque_pagina/c2_bosque_pagina.tres" id="7_pagina"]
+[ext_resource type="AudioStream" path="res://assets/audio/original/music_corrupted.wav" id="8_musica"]
+
+[sub_resource type="Resource" id="Shot_horno"]
+script = ExtResource("2_shot")
+frames = ExtResource("3_horno")
+loop_frames = false
+fit = 1
+duration = 8.0
+fade_in = 1.4
+text = "Gretel cerró la puerta del horno. Nadie le había enseñado a hacerlo.
+Lo aprendió esa noche."
+ken_burns = true
+zoom_from = 1.0
+zoom_to = 1.06
+
+[sub_resource type="Resource" id="Shot_casa"]
+script = ExtResource("2_shot")
+frames = ExtResource("4_casa")
+loop_frames = false
+fit = 1
+duration = 7.0
+text = "La casa de dulces se derrumbó como se derrumba el azúcar: sin hacer ruido."
+ken_burns = true
+zoom_from = 1.08
+zoom_to = 1.0
+
+[sub_resource type="Resource" id="Shot_pato"]
+script = ExtResource("2_shot")
+frames = ExtResource("5_pato")
+fit = 1
+duration = 7.0
+text = "Un pato blanco los cruzó al otro lado.
+Los bolsillos pesaban más que el hambre."
+ken_burns = true
+zoom_from = 1.0
+zoom_to = 1.06
+
+[sub_resource type="Resource" id="Shot_padre"]
+script = ExtResource("2_shot")
+frames = ExtResource("6_padre")
+loop_frames = false
+fit = 1
+duration = 8.0
+text = "El padre los esperaba en la puerta. La madre, no.
+Nadie preguntó adónde se había ido."
+ken_burns = true
+zoom_from = 1.0
+zoom_to = 1.08
+
+[sub_resource type="Resource" id="Shot_pagina"]
+script = ExtResource("2_shot")
+frames = ExtResource("7_pagina")
+loop_frames = false
+fit = 1
+duration = 7.0
+fade_out = 1.6
+text = "Entonces la tierra rugió, y el cuento se rompió por la costura."
+text_position = 1
+
+[node name="FinalCuento2" instance=ExtResource("1_player")]
+shots = Array[ExtResource("2_shot")]([SubResource("Shot_horno"), SubResource("Shot_casa"), SubResource("Shot_pato"), SubResource("Shot_padre"), SubResource("Shot_pagina")])
+next_scene = "res://scenes/levels/chapter_end.tscn"
+music = ExtResource("8_musica")

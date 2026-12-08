@@ -314,7 +314,9 @@ func _add_card(member: CharacterBody2D) -> void:
 	# Solo la cara, sin recuadro: se recorta la parte de arriba del retrato (la cabeza).
 	var root := Control.new()
 	root.custom_minimum_size = FACE_SIZE
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Tocar (celular) o hacer clic en la cara cambia a ese personaje.
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.gui_input.connect(_on_card_input.bind(member, root))
 	var portrait := TextureRect.new()
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -360,3 +362,14 @@ func _refresh_ui() -> void:
 			bar.value = health.current_health
 		if not alive:
 			(card["root"] as Control).modulate = Color(0.45, 0.45, 0.48, 0.8)
+
+
+# Toque o clic sobre un retrato: cambia el control a ese personaje (en el celular no hay teclas 1-2-3 ni L1).
+func _on_card_input(event: InputEvent, member: CharacterBody2D, card: Control) -> void:
+	var pressed: bool = (event is InputEventScreenTouch and event.pressed) \
+		or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
+	if not pressed:
+		return
+	card.accept_event()
+	if _can_switch_input():
+		select(member)

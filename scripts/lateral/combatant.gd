@@ -82,6 +82,13 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if ScenePages.busy: return
 	super._on_hitbox_area_entered(area)
 
+# Dirección pulsada y zona de golpe: versión del modo lateral (los pies están en el origen del cuerpo).
+func _attack_input_axis() -> float:
+	return super._horizontal_axis() if not is_companion else 0.0
+func _place_attack_hitbox() -> void:
+	if _attack_profile == null: return
+	var offset: Vector2 = _attack_profile.hitbox_offset
+	hitbox.position = Vector2(offset.x * facing.x, offset.y)
 func _horizontal_axis() -> float:
 	if not is_companion: return super._horizontal_axis()
 	var target = get_tree().get_first_node_in_group("player")
@@ -102,7 +109,7 @@ func _before_lateral_move(delta: float, _grounded: bool) -> bool:
 		else:
 			_interaction_time = maxf(0,_interaction_time-delta)
 			velocity.x = knockback.x
-			move_and_slide()
+			_spacing_slide()
 			if _interaction_time == 0: _play_ground_animation("idle")
 			return true
 	if not is_attacking and _hurt_presentation_time <= 0:
@@ -116,6 +123,8 @@ func _before_lateral_move(delta: float, _grounded: bool) -> bool:
 			_attack_progress = minf(_fallback_elapsed / _attack_duration, 1)
 		else: _attack_progress = _attack_profile.clip_progress(anim)
 		_refresh_attack_contact()
+		# Giro rápido y cancelación de la recuperación (ver player.gd).
+		if _attack_turn_and_cancel(): return true
 		var advance: float = _attack_profile.advance_pixels / maxf(_attack_duration * (_attack_profile.contact_end - 0.15), 0.01) if _attack_progress >= 0.15 and _attack_progress < _attack_profile.contact_end else 0.0
 		velocity.x = facing.x * advance + knockback.x
 		if controls_enabled:
@@ -125,8 +134,8 @@ func _before_lateral_move(delta: float, _grounded: bool) -> bool:
 		_hurt_presentation_time = maxf(0, _hurt_presentation_time - delta)
 		velocity.x = knockback.x
 		if _hurt_presentation_time == 0: _play_ground_animation("idle")
-	move_and_slide()
-	knockback = knockback.move_toward(Vector2.ZERO, 900 * delta)
+	_spacing_slide()
+	knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 	is_jumping = not is_on_floor()
 	if _contact_active:
 		for area in hitbox.get_overlapping_areas(): _on_hitbox_area_entered(area)
@@ -148,7 +157,7 @@ func _after_lateral_move() -> void:
 		var target = get_tree().get_first_node_in_group("player")
 		if is_on_floor() and is_instance_valid(target) and target.position.y < position.y - 30 and absf(target.position.x - position.x) < 250: _begin_jump()
 		return
-	knockback = knockback.move_toward(Vector2.ZERO, 900 * get_physics_process_delta_time())
+	knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * get_physics_process_delta_time())
 	if not is_on_floor() or _await_action_release: return
 	if Input.is_action_just_pressed("attack"): _do_hit("attack")
 	elif Input.is_action_just_pressed("kick"): _do_hit("kick")

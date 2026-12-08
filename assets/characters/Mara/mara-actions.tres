@@ -1,9 +1,18 @@
 [gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://23do5fupch6t"]
 
-[ext_resource type="Texture2D" uid="uid://cn7cguix28vqk" path="res://assets/characters/Mara/mara-idle.png" id="1_c6ch8"]
-[ext_resource type="Texture2D" uid="uid://wt6sqa5kx0is" path="res://assets/characters/Mara/mara-talk.png" id="2_g2bls"]
-[ext_resource type="Texture2D" uid="uid://bf02fotvldquf" path="res://assets/characters/Mara/mara-walk.png" id="3_ctdri"]
-[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="4_owr0e"]
+[ext_resource type="Texture2D" path="res://assets/characters/Mara/mara-idle.png" id="1_c6ch8"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_mara/frame_008.png" id="1_ow4j2"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_mara/frame_007.png" id="2_e5sxe"]
+[ext_resource type="Texture2D" path="res://assets/characters/Mara/mara-talk.png" id="2_g2bls"]
+[ext_resource type="Texture2D" path="res://assets/characters/Mara/mara-walk.png" id="3_ctdri"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_mara/frame_006.png" id="3_l5alf"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_mara/frame_005.png" id="4_8e5wh"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="4_owr0e"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_mara/frame_004.png" id="5_mhe68"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_mara/frame_003.png" id="6_deiw6"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_mara/frame_002.png" id="7_1nv6v"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_mara/frame_001.png" id="8_vh1u0"]
+[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_mara/frame_000.png" id="9_2kg07"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xkobb"]
 atlas = ExtResource("1_c6ch8")
@@ -383,6 +392,70 @@ filter_clip = true
 [resource]
 animations = [{
 "frames": [{
+"duration": 2.5357,
+"texture": ExtResource("1_ow4j2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e5sxe")
+}, {
+"duration": 0.8929,
+"texture": ExtResource("3_l5alf")
+}, {
+"duration": 0.9286,
+"texture": ExtResource("4_8e5wh")
+}, {
+"duration": 1.25,
+"texture": ExtResource("5_mhe68")
+}, {
+"duration": 1.25,
+"texture": ExtResource("6_deiw6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1nv6v")
+}, {
+"duration": 0.9643,
+"texture": ExtResource("8_vh1u0")
+}, {
+"duration": 1.7857,
+"texture": ExtResource("9_2kg07")
+}],
+"loop": 0,
+"name": &"desmayo",
+"speed": 3.571
+}, {
+"frames": [{
+"duration": 1.7857,
+"texture": ExtResource("9_2kg07")
+}, {
+"duration": 0.9643,
+"texture": ExtResource("8_vh1u0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1nv6v")
+}, {
+"duration": 1.25,
+"texture": ExtResource("6_deiw6")
+}, {
+"duration": 1.25,
+"texture": ExtResource("5_mhe68")
+}, {
+"duration": 0.9286,
+"texture": ExtResource("4_8e5wh")
+}, {
+"duration": 0.8929,
+"texture": ExtResource("3_l5alf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e5sxe")
+}, {
+"duration": 2.5357,
+"texture": ExtResource("1_ow4j2")
+}],
+"loop": 0,
+"name": &"despertar",
+"speed": 3.571
+}, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xkobb")
 }, {
@@ -625,10 +698,14 @@ animations = [{
 script = ExtResource("4_owr0e")
 sprite_scale = 1.2815
 animation_scale = {
+"desmayo": 0.667,
+"despertar": 0.667,
 "talk": 1.03,
 "walk": 1.017
 }
 animation_feet = {
+"desmayo": Vector2(262, 394),
+"despertar": Vector2(262, 394),
 "idle": Vector2(127, 248),
 "talk": Vector2(129, 244),
 "walk": Vector2(136, 247)

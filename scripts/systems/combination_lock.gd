@@ -49,6 +49,44 @@ signal solved
 @export var panel_texture: Texture2D
 @export var interaction_radius: float = 150.0
 
+## --- TABLERO CON DISCOS (opcional) ---------------------------------------------------------------------------------
+## Si board_texture y disc_texture tienen imagen, el panel es un tablero con una ventana por cada cerrojo (el largo de
+## "solution"). Detrás de cada ventana hay un disco con cuatro dibujos y solo se ve uno a la vez. El botón del agujero chico
+## de cada ventana gira ese disco un cuarto de vuelta (con el sol) y muestra el siguiente dibujo. La solución sigue siendo
+## "solution" (índices de symbol_textures). Si board_texture está vacío se usa el panel de ruletas de siempre.
+## Las posiciones están en píxeles de la imagen del tablero (board_texture).
+@export_group("Tablero con discos")
+@export var board_texture: Texture2D
+@export var disc_texture: Texture2D
+@export var rotate_texture: Texture2D
+@export var rotate_pressed_texture: Texture2D
+@export var confirm_texture: Texture2D
+@export var confirm_pressed_texture: Texture2D
+@export var cancel_texture: Texture2D
+@export var cancel_pressed_texture: Texture2D
+## Centro de cada ventana grande del tablero (en el mismo orden que "solution").
+@export var board_windows: PackedVector2Array = PackedVector2Array([Vector2(164, 248), Vector2(510, 248), Vector2(164, 508), Vector2(510, 508)])
+## Centro del agujero chico donde va el botón que gira cada disco (mismo orden).
+@export var board_buttons: PackedVector2Array = PackedVector2Array([Vector2(306, 251), Vector2(652, 251), Vector2(306, 509), Vector2(652, 509)])
+## Radio de las ventanas y tamaño del botón que gira (px de la imagen del tablero).
+@export var window_radius: float = 88.0
+@export var rotate_button_size: float = 86.0
+## Distancia del centro del disco a sus dibujos (px de la imagen del disco): el dibujo de arriba queda en la ventana.
+@export var disc_icon_radius: float = 128.0
+## Dibujo (índice de symbol_textures) que se ve en la ventana tras 0, 1, 2 y 3 giros, en el orden en que va saliendo.
+## Con el disco de la bruja: 0 = saco de harina, 1 = carne, 2 = tazón de cerezas, 3 = pastel.
+@export var disc_symbols: PackedInt32Array = PackedInt32Array([0, 3, 2, 1])
+## Giros con que empieza cada disco (ninguno debería empezar resuelto).
+@export var disc_start_steps: PackedInt32Array = PackedInt32Array([2, 0, 1, 3])
+## Tamaño del tablero en pantalla (1 = tamaño de la imagen) y duración del giro de un disco.
+@export_range(0.3, 1.5, 0.01) var board_scale: float = 0.82
+@export_range(0.05, 1.0, 0.01) var turn_seconds: float = 0.28
+@export_group("")
+
+var _prev_process_mode: Node.ProcessMode = Node.PROCESS_MODE_INHERIT
+var _disc_steps: Array = []
+var _disc_nodes: Array = []
+var _disc_angle: Array = []
 var _solved: bool = false
 var _near: bool = false
 var _layer: CanvasLayer = null
@@ -113,14 +151,47 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint() or _solved or not _near or _layer != null:
 		return
 	if DialogueManager.visible or ScenePages.busy or get_tree().paused:
+		_quiet_until = Time.get_ticks_msec() + QUIET_AFTER_DIALOGUE_MS
+		return
+	# Mientras una escena (ScriptedSequence) está en curso, o justo después de un diálogo, E/B solo sirve para
+	# avanzar el texto: no abre el puzzle (antes se abría encima de la conversación de la vieja con los niños).
+	if _story_running() or Time.get_ticks_msec() < _quiet_until:
 		return
 	if event.is_action_pressed("interact") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		_open_panel()
 
 
+const QUIET_AFTER_DIALOGUE_MS := 500
+var _quiet_until: int = 0
+
+
+func _process(_delta: float) -> void:
+	# Cualquier diálogo o escena reinicia la espera: el botón que cerró el último texto no abre el puzzle.
+	if Engine.is_editor_hint():
+		return
+	if DialogueManager.visible or ScenePages.busy or _story_running():
+		_quiet_until = Time.get_ticks_msec() + QUIET_AFTER_DIALOGUE_MS
+
+
+# true si alguna escena guionizada del nivel (Banquete, Pelea...) se está reproduciendo.
+func _story_running() -> bool:
+	var level := get_tree().current_scene
+	if level == null:
+		return false
+	for node in level.get_children():
+		if node.has_method("is_running") and bool(node.call("is_running")):
+			return true
+	return false
+
+
 func _open_panel() -> void:
+	if board_texture != null and disc_texture != null and board_windows.size() >= solution.size() and board_buttons.size() >= solution.size():
+		_open_board_panel()
+		return
 	get_tree().paused = true
+	_prev_process_mode = process_mode
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_layer = CanvasLayer.new()
 	_layer.layer = 80
 	_layer.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -207,6 +278,176 @@ func _open_panel() -> void:
 	actions.add_child(close)
 
 
+func _open_board_panel() -> void:
+	get_tree().paused = true
+	_prev_process_mode = process_mode
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_layer = CanvasLayer.new()
+	_layer.layer = 80
+	_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_layer)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.78)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_layer.add_child(dim)
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	var board_px: Vector2 = board_texture.get_size()
+	var s: float = minf(board_scale, (view.y - 30.0) / board_px.y)
+	s = minf(s, (view.x * 0.62) / board_px.x)
+	var board_size: Vector2 = board_px * s
+	var text_width: float = clampf(view.x - board_size.x - 120.0, 260.0, 520.0)
+	var total_width: float = board_size.x + 40.0 + text_width
+	var origin := Vector2((view.x - total_width) * 0.5, (view.y - board_size.y) * 0.5)
+	var holder := Control.new()
+	holder.position = origin
+	holder.size = board_size
+	_layer.add_child(holder)
+	if _wheels.size() != solution.size():
+		_wheels = []
+		for i in solution.size():
+			_wheels.append(0)
+	_disc_steps = []
+	_disc_nodes = []
+	_disc_angle = []
+	var disc_px: Vector2 = disc_texture.get_size()
+	var radius: float = window_radius * s
+	# Los discos van DETRÁS del tablero; cada uno solo se ve por su propia ventana (el recuadro de la ventana recorta el resto).
+	for i in solution.size():
+		var steps: int = posmod(int(disc_start_steps[i]) if i < disc_start_steps.size() else 0, 4)
+		_disc_steps.append(steps)
+		_disc_angle.append(steps * 90.0)
+		var clip := Control.new()
+		clip.clip_contents = true
+		clip.position = board_windows[i] * s - Vector2(radius, radius)
+		clip.size = Vector2(radius, radius) * 2.0
+		holder.add_child(clip)
+		var disc := TextureRect.new()
+		disc.texture = disc_texture
+		disc.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		disc.stretch_mode = TextureRect.STRETCH_SCALE
+		disc.size = disc_px * s
+		disc.pivot_offset = disc_px * s * 0.5
+		# El centro del disco queda debajo de la ventana, a la distancia a la que están sus dibujos: el de arriba se ve en la ventana.
+		disc.position = Vector2(radius, radius + disc_icon_radius * s) - disc_px * s * 0.5
+		disc.rotation_degrees = float(_disc_angle[i])
+		clip.add_child(disc)
+		_disc_nodes.append(disc)
+		_wheels[i] = int(disc_symbols[steps])
+	var board := TextureRect.new()
+	board.texture = board_texture
+	board.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	board.stretch_mode = TextureRect.STRETCH_SCALE
+	board.size = board_size
+	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(board)
+	var button_px: float = rotate_button_size * s
+	for i in solution.size():
+		var turn_button := _picture_button(rotate_texture, rotate_pressed_texture, Vector2(button_px, button_px))
+		turn_button.position = board_buttons[i] * s - Vector2(button_px, button_px) * 0.5
+		turn_button.pressed.connect(_turn_disc.bind(i))
+		holder.add_child(turn_button)
+		if i == 0:
+			turn_button.call_deferred("grab_focus")
+	# Texto y botones a la derecha del tablero.
+	var column := VBoxContainer.new()
+	column.position = Vector2(origin.x + board_size.x + 40.0, origin.y + 24.0)
+	column.custom_minimum_size = Vector2(text_width, 0)
+	column.size = Vector2(text_width, board_size.y - 48.0)
+	column.add_theme_constant_override("separation", 16)
+	_layer.add_child(column)
+	var heading := _label(title, 28, Color(0.96, 0.86, 0.7))
+	heading.custom_minimum_size = Vector2(text_width, 0)
+	column.add_child(heading)
+	var riddle := _label(instructions, 18, Color(0.88, 0.84, 0.76))
+	riddle.custom_minimum_size = Vector2(text_width, 0)
+	column.add_child(riddle)
+	_feedback = _label("", 17, Color(1.0, 0.62, 0.5))
+	_feedback.custom_minimum_size = Vector2(text_width, 0)
+	column.add_child(_feedback)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 28)
+	column.add_child(actions)
+	var ok_button := _picture_button(confirm_texture, confirm_pressed_texture, Vector2(96, 87))
+	ok_button.pressed.connect(_test)
+	actions.add_child(ok_button)
+	var cancel_button := _picture_button(cancel_texture, cancel_pressed_texture, Vector2(96, 87))
+	cancel_button.pressed.connect(_close_panel)
+	actions.add_child(cancel_button)
+	var hint := _label("Mando: A gira / acepta · Y prueba · B cierra", 14, Color(0.7, 0.66, 0.58))
+	hint.custom_minimum_size = Vector2(text_width, 0)
+	column.add_child(hint)
+	# Foco con la cruceta o el stick: los cuatro botones de giro en cuadrícula, luego ✓ y ✕.
+	var turners: Array = []
+	for child in holder.get_children():
+		if child is TextureButton:
+			turners.append(child)
+	if turners.size() >= 4:
+		_link_focus(turners[0], turners[1], SIDE_RIGHT)
+		_link_focus(turners[1], turners[0], SIDE_LEFT)
+		_link_focus(turners[2], turners[3], SIDE_RIGHT)
+		_link_focus(turners[3], turners[2], SIDE_LEFT)
+		_link_focus(turners[0], turners[2], SIDE_BOTTOM)
+		_link_focus(turners[2], turners[0], SIDE_TOP)
+		_link_focus(turners[1], turners[3], SIDE_BOTTOM)
+		_link_focus(turners[3], turners[1], SIDE_TOP)
+		_link_focus(turners[1], ok_button, SIDE_RIGHT)
+		_link_focus(turners[3], ok_button, SIDE_RIGHT)
+	_link_focus(ok_button, cancel_button, SIDE_RIGHT)
+	_link_focus(cancel_button, ok_button, SIDE_LEFT)
+	_link_focus(ok_button, turners[1] if turners.size() > 1 else ok_button, SIDE_LEFT)
+
+
+# Mando: B (ui_cancel) cierra el panel e Y prueba la combinación. A (ui_accept) pulsa el botón enfocado y la cruceta mueve el foco.
+func _input(event: InputEvent) -> void:
+	if _layer == null:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_close_panel()
+	elif event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_Y:
+		get_viewport().set_input_as_handled()
+		_test()
+
+
+# Une dos botones para que el foco (cruceta / flechas) pase de uno a otro.
+func _link_focus(from: Control, to: Control, side: Side) -> void:
+	var path: NodePath = from.get_path_to(to)
+	match side:
+		SIDE_LEFT: from.focus_neighbor_left = path
+		SIDE_RIGHT: from.focus_neighbor_right = path
+		SIDE_TOP: from.focus_neighbor_top = path
+		SIDE_BOTTOM: from.focus_neighbor_bottom = path
+
+
+# Botón con dibujo propio (tablero de discos): se oscurece al pulsarlo y se aclara al tener el foco.
+func _picture_button(normal: Texture2D, pressed: Texture2D, size_px: Vector2) -> TextureButton:
+	var button := TextureButton.new()
+	button.texture_normal = normal
+	button.texture_pressed = pressed if pressed != null else normal
+	button.ignore_texture_size = true
+	button.stretch_mode = TextureButton.STRETCH_SCALE
+	button.custom_minimum_size = size_px
+	button.size = size_px
+	button.focus_entered.connect(func(): button.modulate = Color(1.3, 1.25, 1.1))
+	button.focus_exited.connect(func(): button.modulate = Color.WHITE)
+	return button
+
+
+# Gira el disco un cuarto de vuelta con el sol y deja a la vista el dibujo siguiente.
+func _turn_disc(index: int) -> void:
+	if index < 0 or index >= _disc_nodes.size():
+		return
+	_disc_steps[index] = posmod(int(_disc_steps[index]) + 1, 4)
+	_disc_angle[index] = float(_disc_angle[index]) + 90.0
+	_wheels[index] = int(disc_symbols[int(_disc_steps[index])])
+	if _feedback != null:
+		_feedback.text = ""
+	var disc := _disc_nodes[index] as Control
+	var tween := _layer.create_tween()
+	tween.tween_property(disc, "rotation_degrees", float(_disc_angle[index]), turn_seconds).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 func _turn(index: int, step: int) -> void:
 	if symbol_textures.is_empty():
 		return
@@ -285,6 +526,10 @@ func _apply_solved(animated: bool) -> void:
 
 
 func _close_panel() -> void:
+	process_mode = _prev_process_mode
+	_disc_nodes = []
+	_disc_steps = []
+	_disc_angle = []
 	if _layer != null:
 		_layer.queue_free()
 		_layer = null

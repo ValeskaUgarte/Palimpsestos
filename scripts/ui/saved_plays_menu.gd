@@ -4,7 +4,7 @@ extends Control
 ## Elegir una escena empieza en su inicio, igual que el mapa. Si hay partida guardada, arriba aparece "Continuar".
 ## Volver regresa al menú principal. Los títulos de cada cuento están en STORY_TITLES.
 
-const STORY_TITLES := {1: "Cuento I · Caperucita Roja", 2: "Cuento II · Hansel y Gretel"}
+const STORY_TITLES := {1: "Cuento I · Caperucita Roja", 2: "Cuento II · Hansel y Gretel", 3: "Cuento III · La Bella Durmiente"}
 const MAP_TILE := "res://assets/ui/kit/mapa_cuento%d.png"
 const CARD_SIZE := Vector2(230, 150)
 

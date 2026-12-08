@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	if not is_zero_approx(axis):
 		facing = Vector2.LEFT if axis < 0 else Vector2.RIGHT
 		anim.flip_h = axis < 0
-	move_and_slide()
+	_spacing_slide()
 	is_jumping = not is_on_floor()
 	jump_height = 0.0 # Body is physically elevated; never offset the sprite/hurtbox again.
 	if is_on_floor() and not was_grounded:

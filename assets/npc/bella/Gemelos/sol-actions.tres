@@ -1,0 +1,235 @@
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/npc/bella/Gemelos/sol-walk.png" id="1_j7k88"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="2_2uifa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyodl"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s2ad"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85agv"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0juc"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1svdy"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mj081"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(1024, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6x3k"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6evta"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(256, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt5jk"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(512, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xewoy"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(768, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eiv46"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(1024, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30swo"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytk6w"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(256, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwuos"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(512, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd3re"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(768, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5n0si"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(1024, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7ng6"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twb8i"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(256, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_087i6"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(512, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3obb"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(768, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_167wr"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(1024, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_taakx"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(0, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e24g"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(256, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idwe1"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(512, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxxn1"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(768, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylra6"]
+atlas = ExtResource("1_j7k88")
+region = Rect2(1024, 1024, 256, 256)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pyodl")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0s2ad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85agv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0juc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1svdy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mj081")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6x3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6evta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jt5jk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xewoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eiv46")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30swo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytk6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwuos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd3re")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5n0si")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7ng6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twb8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_087i6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3obb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_167wr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_taakx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7e24g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idwe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxxn1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ylra6")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 16.0
+}]
+script = ExtResource("2_2uifa")
+sprite_scale = 0.6
+animation_scale = {
+"idle": 0.926,
+"walk": 0.93
+}
+animation_feet = {
+"idle": Vector2(124, 235),
+"walk": Vector2(128, 236)
+}

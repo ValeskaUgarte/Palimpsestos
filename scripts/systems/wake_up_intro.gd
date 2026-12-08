@@ -84,6 +84,8 @@ func _run() -> void:
 		GameSession.mark_dialogue_seen(_session_key)
 	_make_camera()
 	await _wait(lie_still_time)
+	if not is_inside_tree():
+		return
 	# 1) Despertar y levantarse.
 	if not _skipped and _player.call("play_cutscene_animation", wake_animation):
 		await _wait_animation()
@@ -91,6 +93,9 @@ func _run() -> void:
 	if not _skipped:
 		_player.call("play_cutscene_animation", look_animation)
 		await _look_around()
+	# Si se salió de la escena a mitad del despertar (mapa, menú...), no queda nada que terminar.
+	if not is_inside_tree():
+		return
 	_release_camera()
 	_player.call("end_cutscene_animation")
 	_pause_story_triggers(false)
@@ -109,7 +114,8 @@ func _run() -> void:
 
 func _wait(seconds: float) -> void:
 	var left := seconds
-	while left > 0.0 and not _skipped:
+	# is_inside_tree: al cambiar de escena a mitad de la espera, el nodo ya no tiene árbol (get_tree() sería null).
+	while left > 0.0 and not _skipped and is_inside_tree():
 		await get_tree().process_frame
 		left -= get_process_delta_time()
 
@@ -134,7 +140,7 @@ func _look_around() -> void:
 		await _wait_animation()
 	else:
 		for target in targets:
-			if _skipped:
+			if _skipped or not is_inside_tree():
 				break
 			if face_targets:
 				var to_target: float = target.global_position.x - _player.global_position.x
@@ -149,7 +155,7 @@ func _look_around() -> void:
 			if tween.is_valid():
 				tween.kill()
 	# La cámara se abre al encuadre del juego.
-	if not _skipped and _camera != null:
+	if not _skipped and _camera != null and is_inside_tree():
 		var back := create_tween().set_parallel(true)
 		back.tween_property(_camera, "global_position", _game_center, pan_time * 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		back.tween_property(_camera, "zoom", _base_zoom, pan_time * 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

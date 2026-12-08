@@ -14,15 +14,11 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="11_pause"]
 [ext_resource type="Script" uid="uid://2go41el7ernn" path="res://scripts/systems/level_exit.gd" id="12_exit"]
 [ext_resource type="Script" uid="uid://bttj3ypna3gy" path="res://scripts/systems/story_trigger.gd" id="13_story"]
-[ext_resource type="Texture2D" uid="uid://bbrb10y4ayq4l" path="res://assets/characters/Thomas/Thomas.png" id="14_thomas_portrait"]
-[ext_resource type="Texture2D" uid="uid://slfd3fg80ua7" path="res://assets/characters/elliot/Elliot.png" id="15_elliot_portrait"]
-[ext_resource type="Texture2D" uid="uid://nwy5lrb7gtti" path="res://assets/characters/ethan/Ethan.png" id="16_ethan_portrait"]
-[ext_resource type="Texture2D" path="res://assets/characters/John/Jhon.png" id="17_jhon_portrait"]
-[ext_resource type="Texture2D" path="res://assets/ui/acertijos/foto_familiar.png" id="foto_poster"]
 [ext_resource type="PackedScene" uid="uid://bw2lsbac70y7n" path="res://scenes/ui/chapter_presentation.tscn" id="20_presentation"]
 [ext_resource type="Script" uid="uid://ckl6gi28axmih" path="res://scripts/systems/walkable_path.gd" id="21_path"]
 [ext_resource type="Resource" path="res://resources/audio/corrupted_forest.tres" id="30_ambience"]
 [ext_resource type="Script" uid="uid://drhoq75iy3nm4" path="res://scripts/systems/defeat_dialogue.gd" id="defeat_gd"]
+[ext_resource type="Texture2D" uid="uid://be8hke4nnn7u2" path="res://assets/ui/acertijos/foto_familiar.png" id="foto_poster"]
 [ext_resource type="Texture2D" uid="uid://ds6q6v5xahbuk" path="res://assets/ui/items/leche.png" id="it_leche"]
 [ext_resource type="Texture2D" uid="uid://djr7gbywwa1gs" path="res://assets/ui/items/mate.png" id="it_mate"]
 [ext_resource type="Texture2D" uid="uid://b1nry0m0x7fjq" path="res://assets/ui/items/pan.png" id="it_pan"]
@@ -34,12 +30,11 @@
 [ext_resource type="Texture2D" uid="uid://bey2rf4tqpyt7" path="res://assets/ui/diario/cartel_tablero.png" id="pk_tex_2"]
 [ext_resource type="Texture2D" uid="uid://bgk75bkyj3oxs" path="res://assets/ui/tableros/venta_caza.png" id="pk_tex_3"]
 [ext_resource type="Texture2D" uid="uid://cjni5kp2jdmn5" path="res://assets/ui/diario/item_pocion.png" id="pk_tex_4"]
+[ext_resource type="AudioStream" uid="uid://bjstnp2qvikma" path="res://assets/audio/ambiente/aullido_02.wav" id="snd_aullido"]
 [ext_resource type="Script" uid="uid://blsfycm1a7crf" path="res://scripts/systems/story_trail.gd" id="trail_s3"]
-[ext_resource type="PackedScene" path="res://scenes/characters/enemies/Gnomo.tscn" id="wave_gnomo"]
 [ext_resource type="PackedScene" uid="uid://drlittrjn26le" path="res://scenes/characters/enemies/Wolf1.tscn" id="wave_wolf1"]
 [ext_resource type="PackedScene" uid="uid://b5hulsa2v6cik" path="res://scenes/characters/enemies/Wolf2.tscn" id="wave_wolf2"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/WolfWhite.tscn" id="wave_wolfwhite"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambiente/aullido_02.wav" id="snd_aullido"]
 
 [sub_resource type="RectangleShape2D" id="WallH3"]
 size = Vector2(13432, 40)
@@ -111,8 +106,7 @@ shape = SubResource("WallV3")
 position = Vector2(450, 230)
 
 [node name="AnimatedSprite2D" parent="Elliot" index="0" unique_id=2041307235]
-frame = 22
-frame_progress = 0.0
+frame = 18
 
 [node name="Jhon" parent="." unique_id=166489790 instance=ExtResource("4_jhon")]
 position = Vector2(250, 280)
@@ -145,8 +139,8 @@ position = Vector2(5330, 296)
 auto_start = false
 
 [node name="Motion" parent="Ethan" index="0" unique_id=606193905]
-position = Vector2(-13.743243, -173.1892)
-scale = Vector2(0.24324325, 0.24324325)
+position = Vector2(-12.862278, -160.66565)
+scale = Vector2(0.225654, 0.225654)
 animation = &"idle"
 talk_when_near = 480.0
 idle_face_direction = -1.0
@@ -155,26 +149,26 @@ idle_face_direction = -1.0
 position = Vector2(218, 142)
 
 [node name="Stephy" parent="." unique_id=1808651330 instance=ExtResource("7_stephy")]
-position = Vector2(7529, 296)
+position = Vector2(6584, 328)
 
 [node name="Motion" parent="Stephy" index="0" unique_id=1542141713]
-position = Vector2(8.823529, -150.80214)
-scale = Vector2(1.6042781, 1.6042781)
+position = Vector2(1.259064, -151.08768)
+scale = Vector2(1.259064, 1.259064)
 animation = &"idle"
 frame = 0
 frame_progress = 0.0
 
 [node name="Caperucita" parent="." unique_id=538501278 instance=ExtResource("7b_caperucita")]
-position = Vector2(7938, 296)
+position = Vector2(6993, 328)
 dialogue_lines = Array[String]([])
 
 [node name="Motion" parent="Caperucita" index="0" unique_id=822710853]
-position = Vector2(-0.16129032, -76.29032)
-scale = Vector2(0.16129032, 0.16129032)
+position = Vector2(9.10077, -149.51265)
+scale = Vector2(1.30011, 1.30011)
 animation = &"idle"
 
 [node name="RangerWood2" parent="." unique_id=1737031192 instance=ExtResource("8_ranger")]
-position = Vector2(8794, 200)
+position = Vector2(8117, 179)
 
 [node name="Lobo" parent="." unique_id=1525697113 instance=ExtResource("9_lobo")]
 position = Vector2(10503, 27)
@@ -182,7 +176,7 @@ arena_min_x = 9700.0
 arena_max_x = 12192.1
 
 [node name="Oleada5_WolfWhite" parent="." unique_id=440918539 instance=ExtResource("wave_wolfwhite")]
-position = Vector2(9432, 290)
+position = Vector2(8755, 269)
 
 [node name="Oleada8_WolfWhite" parent="." unique_id=1662316271 instance=ExtResource("wave_wolfwhite")]
 position = Vector2(10071, 290)
@@ -191,7 +185,7 @@ position = Vector2(10071, 290)
 position = Vector2(1300, 300)
 
 [node name="Oleada19_Wolf2" parent="." unique_id=1270465696 instance=ExtResource("wave_wolf2")]
-position = Vector2(9100, 300)
+position = Vector2(8423, 279)
 
 [node name="HUD" parent="." unique_id=1066236678 instance=ExtResource("10_hud")]
 
@@ -231,7 +225,8 @@ key = "escena3_0"
 icon_texture = ExtResource("pk_tex_1")
 
 [node name="Tablero_venta_caza" type="Area2D" parent="RutaCuento" unique_id=273276358]
-position = Vector2(6342, 373)
+position = Vector2(6339, 328)
+scale = Vector2(0.8, 0.8)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Cuidado con los lobos del camino de las flores. Anoche atacaron dos ovejas al atardecer."])
 key = "escena3_1"
@@ -263,7 +258,7 @@ icon_texture = ExtResource("it_mate")
 draw_width = 34.0
 
 [node name="Objeto_sopa_n2" type="Area2D" parent="RutaCuento" unique_id=1012348797]
-position = Vector2(7899, 320)
+position = Vector2(6954, 352)
 script = ExtResource("pickup_gd")
 item_id = "sopa"
 key = "escena3_n2"
@@ -279,7 +274,7 @@ icon_texture = ExtResource("it_leche")
 draw_width = 44.0
 
 [node name="Objeto_sello_azul_n4" type="Area2D" parent="RutaCuento" unique_id=1986388232]
-position = Vector2(9177, 320)
+position = Vector2(8500, 299)
 script = ExtResource("pickup_gd")
 item_id = "sello_azul"
 key = "escena3_n4"
@@ -299,11 +294,11 @@ position = Vector2(760, 230)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("13_story")
+poster = ExtResource("foto_poster")
+sets_flag = "thomas_se_une"
 conversation_speakers = Array[String](["", "Thomas", "Elliot", "Thomas"])
 conversation_lines = Array[String](["Junto a la entrada de la cueva, un hombre sostiene una foto familiar. Tras ella, un mensaje escrito a mano.", "«En la salud y en la pobreza...» Esta casa... hacía años que no la recordaba.", "Ninguno de nosotros llegó aquí por casualidad. ¿Vienes?", "Si esta foto es una pista, la seguiré hasta el final."])
 conversation_portraits = Array[Texture2D]([null, null, null, null])
-poster = ExtResource("foto_poster")
-sets_flag = "thomas_se_une"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="S3_FotoAviso" unique_id=1503163969]
 shape = SubResource("TrigShape3")
@@ -394,14 +389,14 @@ enemy_path = NodePath("../Lobo")
 lines = Array[String](["La bestia cae por fin y su último aullido se apaga entre los árboles.", "Elliot-Se acabó.", "Al fondo de la cueva hay una salida, y al otro lado, una casa con la puerta abierta."])
 delay = 1.6
 
-[node name="S3_LoboPresagio" type="Area2D" parent="."]
-position = Vector2(8950, 230)
+[node name="S3_LoboPresagio" type="Area2D" parent="." unique_id=1038213043]
+position = Vector2(8273, 209)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("13_story")
 conversation_lines = Array[String](["El suelo tiembla bajo sus pies. Un gruñido grave rueda por la roca, tan hondo que se siente en el pecho.", "Jhon-Eso no es un perro...", "Elliot-Díganme que es el eco."])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="S3_LoboPresagio"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="S3_LoboPresagio" unique_id=2085181480]
 shape = SubResource("TrigShape3")
 
 [editable path="Elliot"]

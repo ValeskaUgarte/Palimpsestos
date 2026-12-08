@@ -1,0 +1,345 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://resources/audio/bella_exterior.tres" id="amb_bella"]
+[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_nfhcb"]
+[ext_resource type="Texture2D" path="res://assets/escenas/cuento3/casa_talia.png" id="2_o58ir"]
+[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="3_ow2ge"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Senor.tscn" id="4_08xtf"]
+[ext_resource type="Script" path="res://scripts/characters/npc.gd" id="5_yu22y"]
+[ext_resource type="Texture2D" path="res://assets/npc/bella/Noble/noble-retrato.png" id="6_hj1du"]
+[ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="7_oomym"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="8_iagmc"]
+[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy.png" id="9_wcfup"]
+[ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="10_trmpf"]
+[ext_resource type="Texture2D" path="res://assets/ui/pack_gotico/obj_pergamino.png" id="11_cfsvp"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/SoldadoEscudo.tscn" id="12_hjut7"]
+[ext_resource type="Script" path="res://scripts/characters/enemy_ai.gd" id="13_mgtux"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/Soldado.tscn" id="14_hrlxh"]
+[ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="15_ujygm"]
+[ext_resource type="Script" path="res://scripts/systems/flag_gate.gd" id="16_tsvnt"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="17_1kt3h"]
+[ext_resource type="Script" path="res://scripts/characters/player.gd" id="18_5fc68"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="19_balnk"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="20_w3ytg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="21_ad3cw"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="22_q0gug"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="23_0pqdf"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="24_dhfsw"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="25_s3y8n"]
+[ext_resource type="Script" path="res://scripts/ui/chapter_presentation.gd" id="26_am7ui"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvaow"]
+size = Vector2(2788, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mu7ei"]
+size = Vector2(40, 1100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85ta6"]
+size = Vector2(140, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uss64"]
+size = Vector2(140, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wifg4"]
+size = Vector2(170, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80il1"]
+size = Vector2(140, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y3lw2"]
+size = Vector2(140, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pa3q3"]
+size = Vector2(60, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hp34p"]
+size = Vector2(60, 1000)
+
+[node name="Cuento3_Casa" type="Node2D" unique_id=1959232238]
+script = ExtResource("1_nfhcb")
+ambience_profile = ExtResource("amb_bella")
+camera_bounds = Rect2(0, -400, 2388, 796)
+interior = true
+fog_zones = PackedVector2Array()
+fog_zone_densities = PackedFloat32Array()
+rain_zones = PackedVector2Array()
+
+[node name="Ground" type="ColorRect" parent="." unique_id=974734423]
+offset_left = -200.0
+offset_top = -420.0
+offset_right = 2588.0
+offset_bottom = 440.0
+color = Color(0.09, 0.06, 0.05, 1)
+
+[node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=1912443710]
+position = Vector2(200, 43)
+scale = Vector2(1.0994475, 1.0994475)
+texture = ExtResource("2_o58ir")
+centered = false
+
+[node name="Walls" type="Node2D" parent="." unique_id=580602004]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls" unique_id=1363371982]
+position = Vector2(0, -400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop" unique_id=1245993240]
+position = Vector2(1194, 0)
+shape = SubResource("RectangleShape2D_gvaow")
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls" unique_id=1291426753]
+position = Vector2(0, 400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom" unique_id=418066681]
+position = Vector2(1194, 0)
+shape = SubResource("RectangleShape2D_gvaow")
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls" unique_id=138268693]
+position = Vector2(-20, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft" unique_id=1440797836]
+shape = SubResource("RectangleShape2D_mu7ei")
+
+[node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=3610842]
+position = Vector2(2408, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=701329933]
+shape = SubResource("RectangleShape2D_mu7ei")
+
+[node name="WalkablePath" type="StaticBody2D" parent="." unique_id=2016157030]
+collision_mask = 0
+script = ExtResource("3_ow2ge")
+upper_edge = PackedVector2Array(-250, 139.74033, 2638, 139.74033)
+lower_edge = PackedVector2Array(-250, 370.6243, 2638, 370.6243)
+
+[node name="Entrada" type="Marker2D" parent="." unique_id=1468104314]
+position = Vector2(300, 255.18233)
+
+[node name="DesdeAdelante" type="Marker2D" parent="." unique_id=963727319]
+position = Vector2(2058, 255.18233)
+
+[node name="Abandono" type="ColorRect" parent="." unique_id=616703008]
+offset_left = -200.0
+offset_top = -420.0
+offset_right = 2588.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.12, 0.38)
+
+[node name="DesdeRecibidor" type="Marker2D" parent="." unique_id=1887176950]
+position = Vector2(1099.4475, 255.18233)
+
+[node name="Senor" type="Area2D" parent="." unique_id=827827699 instance=ExtResource("4_08xtf")]
+position = Vector2(879.558, 247.18233)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_yu22y")
+dialogue_lines = Array[String](["Señor-Los sabios dicen que mi hija correrá peligro por una astilla de lino.", "Señor-Por eso en esta casa no entra nada que se hile."])
+portrait = ExtResource("6_hj1du")
+repeatable = true
+speaker_label = "El gran señor"
+
+[node name="E_Senor" type="Area2D" parent="." unique_id=1898828157]
+position = Vector2(615.6906, 119.74033)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_oomym")
+conversation_lines = Array[String](["Señor-¡Revisen cada carreta! Si alguien trae lino o un huso, que se vaya por donde vino.", "Stephy-Su padre. En vez de explicarle a Talía qué es una rueca, se las esconde todas."])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Senor" unique_id=1646312667]
+shape = SubResource("RectangleShape2D_85ta6")
+
+[node name="Stephy" type="Area2D" parent="." unique_id=2034331994 instance=ExtResource("8_iagmc")]
+position = Vector2(439.779, 260.1823)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_yu22y")
+dialogue_lines = Array[String](["Stephy-Una casa entera sin un solo hilo. Así se cría a alguien que no sabe de qué cuidarse."])
+portrait = ExtResource("9_wcfup")
+repeatable = true
+
+[node name="Bando" type="Area2D" parent="." unique_id=1784999574]
+position = Vector2(703.6464, 255.18233)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("10_trmpf")
+lines = Array[String](["«Por orden del señor de esta casa: prohibido entrar lino, cáñamo, ruecas y husos.»"])
+key = "bd3_bando"
+icon_texture = ExtResource("11_cfsvp")
+draw_width = 56.0
+
+[node name="E_Guardias" type="Area2D" parent="." unique_id=1634243789]
+position = Vector2(1264.3646, 119.74033)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_oomym")
+conversation_lines = Array[String](["«¡Alto! ¿Traen lino? ¡Revísenlos!»"])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Guardias" unique_id=58287742]
+shape = SubResource("RectangleShape2D_uss64")
+
+[node name="Guardia1" type="CharacterBody2D" parent="." unique_id=1544096521 instance=ExtResource("12_hjut7")]
+position = Vector2(1374.3094, 255.18233)
+collision_layer = 4
+script = ExtResource("13_mgtux")
+speed = 80.0
+attack_damage = 14
+attack_range = 100.0
+impact_resistance = 0.3
+block_chance = 0.45
+patrol_range = 120.0
+
+[node name="Guardia2" type="CharacterBody2D" parent="." unique_id=703331830 instance=ExtResource("14_hrlxh")]
+position = Vector2(1495.2487, 280.1823)
+collision_layer = 4
+script = ExtResource("13_mgtux")
+speed = 95.0
+attack_damage = 12
+attack_range = 100.0
+heavy_attack_chance = 0.15
+patrol_range = 160.0
+
+[node name="Guardia3" type="CharacterBody2D" parent="." unique_id=1043630870 instance=ExtResource("14_hrlxh")]
+position = Vector2(1627.1824, 240.18233)
+collision_layer = 4
+script = ExtResource("13_mgtux")
+speed = 95.0
+attack_damage = 12
+attack_range = 100.0
+heavy_attack_chance = 0.15
+patrol_range = 160.0
+
+[node name="Leche_c" type="Area2D" parent="." unique_id=1861259218]
+position = Vector2(1264.3646, 285.1823)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("10_trmpf")
+item_id = "leche"
+key = "bd3_leche_casa"
+
+[node name="PuertaCasa" type="Area2D" parent="." unique_id=1037831920]
+position = Vector2(1099.4475, 255.18233)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_ujygm")
+next_scene_path = "res://scenes/levels/cuento3_recibidor.tscn"
+arrive_at = "Entrada"
+interact_to_enter = true
+door_hint = "E · entrar a la casa"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaCasa" unique_id=52815984]
+shape = SubResource("RectangleShape2D_wifg4")
+
+[node name="Montero1" type="CharacterBody2D" parent="." unique_id=1121474573 instance=ExtResource("14_hrlxh")]
+position = Vector2(1924.0332, 255.18233)
+collision_layer = 4
+script = ExtResource("13_mgtux")
+speed = 95.0
+attack_damage = 12
+attack_range = 100.0
+heavy_attack_chance = 0.15
+patrol_range = 160.0
+
+[node name="Montero2" type="CharacterBody2D" parent="." unique_id=1844916437 instance=ExtResource("12_hjut7")]
+position = Vector2(2066.9614, 280.1823)
+collision_layer = 4
+script = ExtResource("13_mgtux")
+speed = 80.0
+attack_damage = 14
+attack_range = 100.0
+impact_resistance = 0.3
+block_chance = 0.45
+patrol_range = 120.0
+
+[node name="E_Todavia" type="Area2D" parent="." unique_id=1692005961]
+position = Vector2(1814.0884, 119.74033)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_oomym")
+conversation_lines = Array[String](["Elliot-Talía sigue adentro. No podemos irnos todavía."])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Todavia" unique_id=1505685063]
+shape = SubResource("RectangleShape2D_80il1")
+
+[node name="E_Camino" type="Area2D" parent="." unique_id=2052789777]
+position = Vector2(1814.0884, 119.74033)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_oomym")
+conversation_lines = Array[String](["Thomas-El rey volvió a su castillo, en la colina. Lo que falta del cuento pasa allá."])
+requires_flag = "bd3_rey_vencido"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Camino" unique_id=50534782]
+shape = SubResource("RectangleShape2D_y3lw2")
+
+[node name="ChapterExit" type="Area2D" parent="." unique_id=1739055763]
+position = Vector2(2358, 20)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_ujygm")
+next_scene_path = "res://scenes/levels/cuento3_camino.tscn"
+required_trigger = NodePath("../E_Camino")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit" unique_id=611700997]
+shape = SubResource("RectangleShape2D_pa3q3")
+
+[node name="Volver" type="Area2D" parent="." unique_id=945124838]
+position = Vector2(30, 20)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_ujygm")
+next_scene_path = "res://scenes/levels/cuento3_bosque.tscn"
+arrive_at = "DesdeAdelante"
+arrive_facing = -1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Volver" unique_id=1899735148]
+shape = SubResource("RectangleShape2D_hp34p")
+
+[node name="CasaAbandonada" type="Node" parent="." unique_id=2041367273]
+script = ExtResource("16_tsvnt")
+flag = "bd3_rueca"
+show_nodes = Array[NodePath]([NodePath("../Abandono")])
+hide_nodes = Array[NodePath]([NodePath("../Senor"), NodePath("../E_Senor")])
+
+[node name="ReyVencido" type="Node" parent="." unique_id=1758269373]
+script = ExtResource("16_tsvnt")
+flag = "bd3_rey_vencido"
+show_nodes = Array[NodePath]([NodePath("../Montero1"), NodePath("../Montero2"), NodePath("../E_Camino")])
+hide_nodes = Array[NodePath]([NodePath("../E_Todavia")])
+
+[node name="Elliot" type="CharacterBody2D" parent="." unique_id=760189373 instance=ExtResource("17_1kt3h")]
+position = Vector2(300, 255.18233)
+collision_layer = 2
+script = ExtResource("18_5fc68")
+jump_art_scale = 0.57536765
+jump_art_baseline = 200.0
+
+[node name="Jhon" type="CharacterBody2D" parent="." unique_id=2025477696 instance=ExtResource("19_balnk")]
+position = Vector2(150, 275.1823)
+collision_layer = 2
+script = ExtResource("18_5fc68")
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+fixed_feet_clips = Array[StringName]([&"kick"])
+
+[node name="Thomas" type="CharacterBody2D" parent="." unique_id=366295946 instance=ExtResource("20_w3ytg")]
+position = Vector2(210, 265.1823)
+collision_layer = 2
+script = ExtResource("18_5fc68")
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=654659599 instance=ExtResource("21_ad3cw")]
+script = ExtResource("22_q0gug")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=714966898 instance=ExtResource("23_0pqdf")]
+script = ExtResource("24_dhfsw")
+
+[node name="ChapterPresentation" type="CanvasLayer" parent="." unique_id=2107301005 instance=ExtResource("25_s3y8n")]
+layer = 0
+script = ExtResource("26_am7ui")
+chapter_title = "La casa del gran señor"
+chapter_subtitle = "Aquí no entra el lino."

@@ -54,6 +54,16 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 @export var companion_wait_for_flag: String = ""
 ## Distancia (px) antes de un obstáculo a la que el compañero salta.
 @export var companion_jump_gap: float = 60.0
+## --- Peleas contra JEFES (la Vieja, el Lobo, el Rey, la Reina...) y enemigos grandes ---
+## true = los aliados se TURNAN: uno pelea junto a ti mientras el otro espera un poco más atrás, listo, y cambian cada
+## companion_boss_turn_time segundos. Así cada uno pelea su parte y el jefe no queda tapado por tres cuerpos a la vez.
+@export var companion_boss_turns: bool = false
+@export var companion_boss_turn_time: float = 4.0
+## Distancia extra (px) a la que espera su turno el aliado que no está peleando.
+@export var companion_boss_wait_gap: float = 140.0
+## Contra un jefe, el aliado se pone esta cantidad de px DETRÁS de la línea del jefe (más arriba en pantalla): se dibuja
+## detrás de él y no tapa sus movimientos.
+@export var companion_boss_lane_back: float = 0.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hitbox: Area2D = $Hitbox
@@ -73,9 +83,39 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 ## Bloquear: L (teclado) o gatillo derecho RT (mando), mantenido. Fracción del daño que pasa al bloquear un golpe de frente.
 @export_range(0.0, 1.0, 0.05) var block_damage_factor: float = 0.25
 ## Un golpe que quita al menos esto (o un golpe "fuerte" de un enemigo) derriba al personaje: cae al suelo y se levanta.
-@export var knockdown_damage: int = 24
+@export var knockdown_damage: int = 90
 ## Segundos que se queda en el suelo antes de levantarse.
 @export var knockdown_hold: float = 0.65
+## true = al caer por un golpe fuerte usa el tramo de la animación "death" (se veía como morir y algunos quedaban en el aire).
+## false = recibe el golpe con la animación "hurt", sale despedido por el suelo y se reincorpora.
+@export var knockdown_uses_death: bool = false
+## --- Espacio entre cuerpos (ver CombatSpacing): el personaje no se mete dentro del enemigo ni lo tapa ---
+## Espacio (px) que queda entre su dibujo y el del enemigo cuando están juntos.
+@export var combat_spacing_gap: float = 14.0
+## Cuánto sobresale su dibujo por delante / detrás de los pies (px). 0 = se mide solo del dibujo en reposo.
+@export var body_front_override: float = 0.0
+@export var body_back_override: float = 0.0
+## --- GOLPE PODEROSO: se carga al pegar. Con la barra llena NO sale solo: lo activa el jugador ---
+## Activarlo: tecla U, stick derecho (R3) del mando, Golpe + Patada a la vez, o tocar la barra de poder en el celular.
+## La barra se ve arriba a la izquierda, bajo las de vida, energía y miedo (scripts/ui/hud.gd).
+## Carga que suma cada golpe que conecta (el remate suma más).
+@export var power_charge_per_hit: float = 12.0
+@export var power_charge_finisher: float = 20.0
+@export var power_charge_max: float = 100.0
+## El golpe poderoso hace este múltiplo del daño del remate.
+@export var power_damage_multiplier: float = 2.0
+## Tiempo (s) entre Golpe y Patada para que cuenten como "a la vez" y activen el poder.
+@export var power_combo_window: float = 0.15
+## --- Giro rápido para seguir al enemigo ---
+## Si no pulsas ninguna dirección al golpear y el enemigo quedó a tu espalda, Elliot se gira solo hacia él (distancia máx., px).
+@export var aim_assist_range: float = 520.0
+## Desde qué punto de la animación de un golpe (0 a 1) se puede cancelar la recuperación para girar o encadenar.
+@export_range(0.3, 1.0, 0.05) var recovery_cancel_at: float = 0.7
+## --- Empuje al recibir golpes (px/s; distancia = velocidad² / (2 × fricción)) ---
+## Golpe normal: sin empuje. Golpe fuerte (derribo): sale despedido lejos.
+@export var hit_push_light: float = 0.0
+@export var hit_push_heavy: float = 820.0
+@export var knockback_friction: float = 1300.0
 ## true = el jugador no controla al personaje (escenas: un enemigo grita, beber la poción...). Lo pone el juego.
 var input_locked: bool = false
 var is_blocking: bool = false
@@ -84,6 +124,7 @@ const LOCOMOTION_CLIPS: Array[StringName] = [&"walk", &"run"]
 ## Compañero: true mientras se apura para alcanzar al personaje que juegas (se apaga recién al acercarse bien,
 ## así no alterna caminar/correr cuadro a cuadro justo en el límite de distancia).
 var _companion_catching_up: bool = false
+var _knockdown_start: int = 0   # cuadro de "death" desde el que empieza la caída (solo el tramo final)
 var _knockdown_phase: int = 0  # 0 de pie · 1 cayendo · 2 en el suelo · 3 levantándose
 var _knockdown_timer: float = 0.0
 var _knockdown_frame: int = 0
@@ -94,6 +135,16 @@ var _jump_buffer: float = 0.0
 var _jump_cut_done: bool = false
 var _jump_cut_armed: bool = false  # true solo cuando el salto lo inició el jugador con el botón (no por código ni IA)
 var is_attacking: bool = false
+var power_charge: float = 0.0
+var active_hit_powerful: bool = false
+var _power_requested: bool = false   # el jugador pidió el poder: el próximo golpe es el golpe poderoso
+var _attack_pressed_at: int = -100000
+var _kick_pressed_at: int = -100000
+signal power_changed(charge: float, maximum: float)
+var _body_front: float = 0.0
+var _body_back: float = 0.0
+var _body_measured: bool = false
+var _push_fx_clock: float = 0.0
 var facing: Vector2 = Vector2.RIGHT
 var knockback: Vector2 = Vector2.ZERO
 var _companion_attack_cooldown: float = 0.0
@@ -181,6 +232,37 @@ func _ready() -> void:
 	anim.frame_changed.connect(_fit_pose)
 	if anim.sprite_frames.get_meta("aligned_companion", false):
 		_play_ground_animation("idle")
+	# Diferido: espera a que el nivel termine de dimensionar y colocar a los actores.
+	call_deferred("_measure_combat_body")
+
+# Mide cuánto sobresale el dibujo en reposo por delante y por detrás de los pies (para no taparse con los enemigos).
+func _measure_combat_body() -> void:
+	if not is_inside_tree() or anim == null:
+		return
+	var front: float = body_front_override
+	var back: float = body_back_override
+	if front <= 0.0 or back <= 0.0:
+		var measured: Vector2 = CombatSpacing.measure_body(self, anim, Callable(self, "_fit_pose"), facing.x)
+		if measured != Vector2.ZERO:
+			front = front if front > 0.0 else measured.x
+			back = back if back > 0.0 else measured.y
+	_body_front = front if front > 0.0 else CombatSpacing.DEFAULT_EXTENT
+	_body_back = back if back > 0.0 else CombatSpacing.DEFAULT_EXTENT
+	_body_measured = true
+
+## Cuánto sobresale su dibujo hacia el lado donde está `world_x`.
+func combat_extent_toward(world_x: float) -> float:
+	if not _body_measured:
+		return CombatSpacing.DEFAULT_EXTENT
+	var toward: float = signf(world_x - ground_position().x)
+	if toward == 0.0 or toward == signf(facing.x):
+		return _body_front
+	return _body_back
+
+# Mueve respetando el espacio entre cuerpos: no atraviesa a los enemigos y se separa si empezó solapado.
+func _spacing_slide() -> void:
+	velocity.x = CombatSpacing.adjust_velocity_x(self, velocity.x, get_physics_process_delta_time())
+	move_and_slide()
 
 
 ## Animación de escena (despertar, mirar alrededor...): mientras dura, el personaje no se mueve y nada la cambia.
@@ -221,12 +303,15 @@ func _physics_process(delta: float) -> void:
 	anim.rotation = _damage_recoil
 	if _await_action_release and not (Input.is_action_pressed("jump") or Input.is_action_pressed("attack") or Input.is_action_pressed("kick")):
 		_await_action_release=false
+	# Poder: se lee una vez por cuadro (anota cuándo se pulsaron Golpe y Patada para detectar "a la vez").
+	var power_now: bool = not is_companion and not input_locked and _power_pressed() and power_ready() and not _await_action_release
 	# Salto con buffer: el botón pulsado un instante antes (en pleno golpe o aturdimiento) no se pierde.
 	if not is_companion and Input.is_action_just_pressed("jump") and not _await_action_release:
 		_jump_buffer = jump_buffer_time
 	else:
 		_jump_buffer = maxf(0.0, _jump_buffer - delta)
 	_update_jump(delta)
+	_update_push_fx(delta)
 	if _knockdown_phase > 0:
 		_update_knockdown(delta)
 		return
@@ -238,14 +323,14 @@ func _physics_process(delta: float) -> void:
 		if not Input.is_action_just_pressed("attack") and not Input.is_action_just_pressed("kick"):
 			velocity=knockback
 			_move_on_path()
-			knockback=knockback.move_toward(Vector2.ZERO,900*delta)
+			knockback=knockback.move_toward(Vector2.ZERO,knockback_friction*delta)
 			return
 		_interaction_time=0
 	if _hurt_presentation_time > 0.0:
 		_hurt_presentation_time = maxf(0.0, _hurt_presentation_time - delta)
 		velocity = knockback
 		_move_on_path()
-		knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 		if _hurt_presentation_time == 0.0:
 			_play_ground_animation("idle")
 		return
@@ -262,6 +347,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			_attack_progress = _attack_profile.clip_progress(anim)
 		_refresh_attack_contact()
+		if _attack_turn_and_cancel():
+			return
 		var advance: float = 0.0
 		if not is_companion and _attack_progress >= 0.15 and _attack_progress < _attack_profile.contact_end:
 			advance = _attack_profile.advance_pixels / maxf(_attack_duration * (_attack_profile.contact_end - 0.15), 0.01)
@@ -273,13 +360,15 @@ func _physics_process(delta: float) -> void:
 		if _fallback_attack and _attack_progress >= 1.0:
 			_end_attack()
 			return
-		knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 		# NOTA IMPORTANTE: antes acá se hacía "return" sin leer más inputs.
 		# Eso era lo que impedía los combos: cualquier tecla pulsada mientras
 		# Elliot seguía en animación de golpe se perdía. Ahora la guardamos
 		# en "buffered_action" y se dispara automáticamente en _end_attack().
 		if not is_companion:
-			if Input.is_action_just_pressed("attack") and not _await_action_release:
+			if power_now:
+				buffered_action = "power"
+			elif Input.is_action_just_pressed("attack") and not _await_action_release:
 				buffered_action = "attack"
 			elif Input.is_action_just_pressed("kick") and not _await_action_release:
 				buffered_action = "kick"
@@ -296,7 +385,7 @@ func _physics_process(delta: float) -> void:
 		_locomotion = _locomotion.move_toward(Vector2.ZERO, movement_braking * delta)
 		velocity = _locomotion + knockback
 		_move_on_path()
-		knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 		if not is_jumping:
 			_play_ground_animation("walk" if _locomotion.length() > 8.0 else "idle")
 		return
@@ -308,7 +397,7 @@ func _physics_process(delta: float) -> void:
 			_play_ground_animation("block")
 		velocity = knockback
 		_move_on_path()
-		knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 		var turn: float = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
 		if absf(turn) > 0.5:
 			facing = Vector2.LEFT if turn < 0.0 else Vector2.RIGHT
@@ -346,8 +435,12 @@ func _physics_process(delta: float) -> void:
 	_locomotion = _locomotion.move_toward(input_vector * top_speed, response * (1.3 if running else 1.0) * delta)
 	velocity = _locomotion + knockback
 	_move_on_path()
-	knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+	knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 
+	# El giro es inmediato al pulsar la dirección (antes esperaba a que el personaje ya estuviera en marcha).
+	if absf(input_vector.x) > 0.1 and not is_jumping:
+		facing = Vector2.LEFT if input_vector.x < 0 else Vector2.RIGHT
+		anim.flip_h = facing.x < 0
 	if _locomotion.length() > 8.0:
 		if absf(input_vector.x)>0.1:
 			facing = Vector2.LEFT if input_vector.x<0 else Vector2.RIGHT
@@ -361,7 +454,9 @@ func _physics_process(delta: float) -> void:
 	if is_jumping:
 		return
 
-	if Input.is_action_just_pressed("attack") and not _await_action_release:
+	if power_now:
+		_do_power()
+	elif Input.is_action_just_pressed("attack") and not _await_action_release:
 		_do_hit("attack")
 	elif Input.is_action_just_pressed("kick") and not _await_action_release:
 		_do_hit("kick")
@@ -440,7 +535,7 @@ func _apply_companion_pose() -> void:
 
 
 func _move_on_path() -> void:
-	move_and_slide()
+	_spacing_slide()
 	var path := get_parent().get_node_or_null("WalkablePath")
 	if path != null:
 		var foot: Vector2 = ground_position()
@@ -448,6 +543,56 @@ func _move_on_path() -> void:
 		global_position += constrained - foot
 		if not is_equal_approx(constrained.y, foot.y):
 			knockback.y = 0.0
+
+
+# Suma carga al golpe poderoso y avisa cuando queda lista (la barra del HUD la muestra; no se usa sola).
+func _add_power_charge(amount: float) -> void:
+	var was_full: bool = power_charge >= power_charge_max
+	power_charge = minf(power_charge + amount, power_charge_max)
+	if power_charge >= power_charge_max and not was_full:
+		AudioLandscape.cue(&"finisher_hit", ground_position())
+	power_changed.emit(power_charge, power_charge_max)
+
+
+func power_ready() -> bool:
+	return power_charge >= power_charge_max
+
+
+# true el cuadro en que el jugador pide el poder: tecla/botón "power", o Golpe y Patada casi a la vez.
+func _power_pressed() -> bool:
+	var now: int = Time.get_ticks_msec()
+	if Input.is_action_just_pressed("attack"):
+		_attack_pressed_at = now
+	if Input.is_action_just_pressed("kick"):
+		_kick_pressed_at = now
+	if InputMap.has_action("power") and Input.is_action_just_pressed("power"):
+		return true
+	var window_ms: int = int(power_combo_window * 1000.0)
+	var both: bool = absi(_attack_pressed_at - _kick_pressed_at) <= window_ms
+	var fresh: bool = Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("kick")
+	if both and fresh:
+		_attack_pressed_at = -100000
+		_kick_pressed_at = -100000
+		return true
+	return false
+
+
+## Lanza el golpe poderoso si la barra está llena (lo usa también el botón táctil de la barra).
+func activate_power() -> bool:
+	if is_companion or _dead or not power_ready():
+		return false
+	if is_attacking:
+		buffered_action = "power"
+		return true
+	_do_power()
+	return true
+
+
+func _do_power() -> void:
+	_power_requested = true
+	combo_step = 2  # el golpe que sigue es el remate (finisher): animación fuerte y derriba
+	_do_hit("attack")
+	_power_requested = false
 
 
 func _process(_delta: float) -> void:
@@ -584,6 +729,15 @@ func _do_hit(action: String) -> void:
 	active_hit_damage = (punch_damage if action == "attack" else kick_damage) + (combo_damage_bonus if active_hit_finisher else 0)
 	# Habilidad, combo, cansancio y miedo del personaje que controla el jugador (los compañeros no cambian).
 	active_hit_damage = PlayerStatus.damage_out(active_hit_damage, self, active_hit_finisher)
+	# GOLPE PODEROSO (más daño, derriba al enemigo): solo cuando el jugador lo activa con la barra llena
+	# (activate_power). Los compañeros, que maneja la IA, lo siguen usando solos en su remate.
+	active_hit_powerful = false
+	var wants_power: bool = _power_requested or (is_companion and active_hit_finisher)
+	if wants_power and power_charge >= power_charge_max:
+		active_hit_powerful = true
+		active_hit_damage = int(round(active_hit_damage * power_damage_multiplier))
+		power_charge = 0.0
+		power_changed.emit(power_charge, power_charge_max)
 	_attack_profile = kick_profile if action == "kick" else (finisher_profile if active_hit_finisher else (attack_2_profile if combo_step == 2 else attack_1_profile))
 	# Companions retain their current cadence, poses and reach.
 	if is_companion:
@@ -601,6 +755,7 @@ func _do_hit(action: String) -> void:
 		if action == "kick" and SpriteFit.has_clip(anim.sprite_frames, "kick"):
 			var natural: float = _attack_profile.clip_duration(anim.sprite_frames, &"kick")
 			_attack_profile.playback_speed = maxf(1.0, natural / COMPANION_KICK_MAX_TIME)
+	_face_for_attack()
 	anim.flip_h = facing.x < 0
 	# Combat is horizontal even when walking in depth or approaching diagonally.
 	facing = Vector2.LEFT if anim.flip_h else Vector2.RIGHT
@@ -641,6 +796,58 @@ func _do_hit(action: String) -> void:
 		combo_timer = 0.0
 
 
+# Hacia dónde se golpea: 1) hacia donde pulsas; 2) si no pulsas nada, hacia el enemigo cercano que quedó a tu espalda.
+# Así el golpe (y los golpes encadenados del combo) siempre salen hacia el enemigo aunque te haya pasado de largo.
+func _face_for_attack() -> void:
+	if is_companion or input_locked:
+		return
+	var axis: float = _attack_input_axis()
+	if absf(axis) > 0.3:
+		facing = Vector2.LEFT if axis < 0.0 else Vector2.RIGHT
+		return
+	var best: Node2D = null
+	var best_distance: float = aim_assist_range
+	for other in CombatSpacing.opponents_of(self):
+		if not CombatSpacing.is_solid(other) or absf(other.ground_position().y - ground_position().y) > CombatSpacing.LANE_DEPTH:
+			continue
+		var distance: float = absf(other.ground_position().x - ground_position().x)
+		if distance < best_distance:
+			best_distance = distance
+			best = other
+	if best != null:
+		var side: float = signf(best.ground_position().x - ground_position().x)
+		if side != 0.0:
+			facing = Vector2.LEFT if side < 0.0 else Vector2.RIGHT
+
+# Dirección horizontal pulsada (-1, 0, 1). El modo lateral la redefine con sus propios controles.
+func _attack_input_axis() -> float:
+	return Input.get_axis("move_left", "move_right")
+
+# Coloca la zona de golpe del ataque según hacia dónde mira. El modo lateral la redefine.
+func _place_attack_hitbox() -> void:
+	if is_companion or _attack_profile == null:
+		return
+	var offset: Vector2 = _attack_profile.hitbox_offset
+	hitbox.position = $CollisionShape2D.position + Vector2(offset.x * facing.x, 12 + offset.y)
+
+# Mientras golpeas: si pulsas hacia el otro lado puedes girar en la preparación y en la recuperación del golpe
+# (no en el instante del contacto) y, pasada cierta parte de la recuperación, cancelarla para girar o encadenar.
+# Devuelve true si cortó el ataque.
+func _attack_turn_and_cancel() -> bool:
+	if is_companion or input_locked:
+		return false
+	var axis: float = _attack_input_axis()
+	var wants_turn: bool = absf(axis) > 0.5 and signf(axis) != signf(facing.x)
+	if wants_turn and attack_phase != &"contact":
+		facing = Vector2.LEFT if axis < 0.0 else Vector2.RIGHT
+		anim.flip_h = facing.x < 0
+		_place_attack_hitbox()
+	var cancel_from: float = maxf(recovery_cancel_at, _attack_profile.contact_end + 0.05)
+	if attack_phase == &"recovery" and _attack_progress >= cancel_from and (buffered_action != "" or absf(axis) > 0.5):
+		_end_attack()
+		return true
+	return false
+
 func _on_attack_pose() -> void:
 	_apply_companion_pose()
 	if is_attacking and not _fallback_attack and anim.animation == _attack_clip:
@@ -670,7 +877,11 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			_hit_targets.append(area)
 			_hit_actor_ids[area.get_parent().get_instance_id()] = true
 			if area.has_method("receive_combat_hit"):
-				area.receive_combat_hit(active_hit_damage, ground_position(), active_hit_finisher)
+				# power: 1 golpe normal · 1.6 patada · 2 remate del combo. Los fuertes mandan lejos al enemigo.
+				var hit_power: float = 3.0 if active_hit_powerful else (2.0 if active_hit_finisher else (1.6 if active_hit_action == &"kick" else 1.0))
+				area.receive_combat_hit(active_hit_damage, ground_position(), active_hit_finisher, hit_power)
+				if not active_hit_powerful:
+					_add_power_charge(power_charge_finisher if active_hit_finisher else power_charge_per_hit)
 			else:
 				area.take_damage(active_hit_damage, ground_position())
 			var contact: Vector2 = hitbox_shape.global_position
@@ -682,7 +893,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			# La fuerza escala con el daño para que el finisher del combo se sienta más fuerte.
 			var impact_axis: Vector2 = _attack_profile.impact_direction
 			impact_axis.x *= facing.x
-			CombatFX.hit_impact(contact, 1.8 if active_hit_finisher else _attack_profile.impact_strength, impact_axis)
+			CombatFX.hit_impact(contact, 2.8 if active_hit_powerful else (1.8 if active_hit_finisher else _attack_profile.impact_strength), impact_axis)
 
 # Fin de recuperación del clip real; encadena el input retenido sin pausa adicional.
 func _end_attack() -> void:
@@ -701,7 +912,10 @@ func _end_attack() -> void:
 	# lo encadenamos ya mismo: esto es lo que arma el combo.
 	if buffered_action != "":
 		var next_action := buffered_action
-		_do_hit(next_action)
+		if next_action == "power":
+			_do_power()
+		else:
+			_do_hit(next_action)
 
 
 func _on_animation_finished() -> void:
@@ -742,7 +956,7 @@ func take_damage(amount: int, from_position: Vector2 = Vector2.INF) -> void:
 		return
 	# El impacto empuja lateralmente sobre el suelo, nunca eleva al actor.
 	if from_position != Vector2.INF:
-		knockback = Vector2(direction * 300.0, 0.0)
+		knockback = Vector2(direction * hit_push_light, 0.0)
 	# Recoil is visual only: never raises the body or grants invulnerability.
 	if not is_companion:
 		_damage_recoil = 0.05 * (-1.0 if knockback.x < 0 else 1.0)
@@ -772,20 +986,25 @@ func _begin_knockdown(direction: float) -> void:
 	is_blocking = false
 	_hurt_presentation_time = 0.0
 	_locomotion = Vector2.ZERO
-	knockback = Vector2(direction * 380.0, 0.0)
+	knockback = Vector2(direction * hit_push_heavy, 0.0)
 	_knockdown_phase = 1
 	_damage_recoil = 0.0
 	anim.rotation = 0.0
 	CombatFX.hit_impact(ground_position() + Vector2(0, -140), 1.6)
-	if SpriteFit.has_clip(anim.sprite_frames, &"death"):
+	if knockdown_uses_death and SpriteFit.has_clip(anim.sprite_frames, &"death"):
 		var count: int = anim.sprite_frames.get_frame_count(&"death")
 		var target: int = count / 2
 		if anim.sprite_frames is CharacterFrames and (anim.sprite_frames as CharacterFrames).knockdown_frame >= 0:
 			target = (anim.sprite_frames as CharacterFrames).knockdown_frame
 		_knockdown_frame = clampi(target, 1, count - 1)
+		# Solo el tramo final de "death" (caer de espaldas y quedar en el suelo): no se ve como morir.
+		var start: int = _knockdown_frame / 2
+		if anim.sprite_frames is CharacterFrames and (anim.sprite_frames as CharacterFrames).knockdown_start_frame >= 0:
+			start = (anim.sprite_frames as CharacterFrames).knockdown_start_frame
+		_knockdown_start = clampi(start, 0, _knockdown_frame - 1)
 		anim.play(&"death")
 		anim.speed_scale = 1.8
-		anim.set_frame_and_progress(0, 0.0)
+		anim.set_frame_and_progress(_knockdown_start, 0.0)
 		_fit_pose()
 	else:
 		_knockdown_frame = -1
@@ -796,7 +1015,7 @@ func _begin_knockdown(direction: float) -> void:
 func _update_knockdown(delta: float) -> void:
 	velocity = knockback
 	_move_on_path()
-	knockback = knockback.move_toward(Vector2.ZERO, 700.0 * delta)
+	knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * 0.85 * delta)
 	match _knockdown_phase:
 		1:
 			if _knockdown_frame < 0 or anim.frame >= _knockdown_frame:
@@ -814,9 +1033,19 @@ func _update_knockdown(delta: float) -> void:
 					anim.speed_scale = 2.0
 					anim.play_backwards(&"death")
 		3:
-			if anim.frame <= 0 or not anim.is_playing():
+			if anim.frame <= _knockdown_start or not anim.is_playing():
 				_end_knockdown()
 
+
+# Estela de polvo mientras el personaje sale despedido por un golpe fuerte.
+func _update_push_fx(delta: float) -> void:
+	if absf(knockback.x) < 360.0 or _dead:
+		_push_fx_clock = 0.0
+		return
+	_push_fx_clock -= delta
+	if _push_fx_clock <= 0.0:
+		_push_fx_clock = 0.05
+		CombatFX.skid_dust(ground_position(), signf(knockback.x), clampf(absf(knockback.x) / 650.0, 0.6, 1.5))
 
 func _end_knockdown() -> void:
 	_knockdown_phase = 0
@@ -829,7 +1058,7 @@ func is_knocked_down() -> bool:
 
 
 # --- Beber una poción: el personaje se detiene, levanta el frasco y bebe; al terminar emite drink_finished. ---
-func drink_potion(potion_texture: Texture2D = null, duration: float = 1.3) -> void:
+func drink_potion(potion_texture: Texture2D = null, duration: float = 1.3, bottle_size: float = 46.0) -> void:
 	if _dead or _drink_time > 0.0:
 		return
 	_drink_time = duration
@@ -841,7 +1070,7 @@ func drink_potion(potion_texture: Texture2D = null, duration: float = 1.3) -> vo
 		var bottle := Sprite2D.new()
 		bottle.texture = potion_texture
 		var size: float = maxf(potion_texture.get_width(), potion_texture.get_height())
-		bottle.scale = Vector2.ONE * (46.0 / maxf(size, 1.0))
+		bottle.scale = Vector2.ONE * (bottle_size / maxf(size, 1.0))
 		bottle.z_index = 1
 		bottle.position = Vector2(facing.x * 34.0, $CollisionShape2D.position.y - 150.0)
 		bottle.modulate.a = 0.0
@@ -859,7 +1088,7 @@ func drink_potion(potion_texture: Texture2D = null, duration: float = 1.3) -> vo
 func _update_drink(delta: float) -> void:
 	velocity = knockback
 	_move_on_path()
-	knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+	knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 	# Leve inclinación hacia atrás mientras bebe (se lee el gesto aunque el dibujo sea una sola pose).
 	anim.rotation = -0.06 * facing.x * sin(clampf(1.0 - _drink_time / 1.3, 0.0, 1.0) * PI)
 	_drink_time = maxf(0.0, _drink_time - delta)
@@ -891,7 +1120,7 @@ func _companion_ai_step(delta: float) -> void:
 				facing = Vector2.LEFT if watched.global_position.x < global_position.x else Vector2.RIGHT
 				anim.flip_h = facing.x < 0
 		_move_on_path()
-		knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 		return
 
 	var leader := get_node_or_null(follow_target_path) as Node2D
@@ -921,6 +1150,11 @@ func _companion_ai_step(delta: float) -> void:
 		var reach := _companion_reach_to(target)
 		var standoff: float = minf(maxf(companion_min_engage_distance, _enemy_half_width(target) + companion_engage_gap), reach - 20.0)
 		var engage_side := _companion_engage_side(target, engage_slot, leader)
+		# Jefe o enemigo grande: espera su turno un poco más atrás (sin dejar de mirarlo) y pelea en la línea de detrás.
+		var big_enemy: bool = _is_big_enemy(target)
+		var waiting_turn: bool = big_enemy and companion_boss_turns and not _my_boss_turn()
+		if waiting_turn:
+			standoff += companion_boss_wait_gap
 		var on_side: bool = signf(me.x - tp.x) == engage_side
 		# No logra rodearlo (pared, borde del tramo): tras 2,5 s pelea del lado en que está.
 		_engage_wait = 0.0 if (on_side or absf(dx) > standoff * 2.0) else _engage_wait + delta
@@ -929,14 +1163,14 @@ func _companion_ai_step(delta: float) -> void:
 			engage_side = _engage_side
 			on_side = true
 			_engage_wait = 0.0
-		if absf(dx) <= minf(standoff + 25.0, reach - 5.0) and absf(dy) <= 45.0 and on_side and not is_jumping:
+		if not waiting_turn and absf(dx) <= minf(standoff + 25.0, reach - 5.0) and absf(dy) <= 45.0 and on_side and not is_jumping:
 			# Al alcance y alineado: se queda y ataca.
 			facing = Vector2(signf(dx) if dx != 0.0 else facing.x, 0.0)
 			anim.flip_h = facing.x < 0
 			_play_ground_animation("idle")
 			velocity = knockback
 			_move_on_path()
-			knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+			knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 			if _companion_attack_cooldown <= 0.0:
 				_companion_attack_cooldown = combo_window + 0.5
 				_companion_register_swing(target)
@@ -944,8 +1178,14 @@ func _companion_ai_step(delta: float) -> void:
 			return
 		# Todavía no está en su puesto: va hasta él (a su lado, nunca encima del enemigo).
 		var engage_y: float = companion_engage_y_offset if engage_slot % 2 == 0 else -companion_engage_y_offset
+		if big_enemy and companion_boss_lane_back > 0.0:
+			engage_y = -companion_boss_lane_back
 		move_target_pos = Vector2(tp.x + engage_side * standoff, tp.y + engage_y)
 		should_move = me.distance_to(move_target_pos) > 8.0
+		if waiting_turn and not should_move and not is_jumping:
+			# Esperando su turno: quieto, de frente al jefe.
+			facing = Vector2(signf(dx) if dx != 0.0 else facing.x, 0.0)
+			anim.flip_h = facing.x < 0
 		hurry = me.distance_to(move_target_pos) > maxf(standoff * 2.0, companion_attack_range * 4.0)
 	elif leader:
 		if leader_moving and absf(leader_dir_x) > 0.2:
@@ -999,7 +1239,7 @@ func _companion_ai_step(delta: float) -> void:
 			_play_ground_animation("run" if hurry else "walk")
 		anim.flip_h = facing.x < 0
 	_move_on_path()
-	knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+	knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 
 
 # true si hay un obstáculo saltable (grupo "jump_obstacle") justo delante en la dirección en que camina.
@@ -1088,6 +1328,29 @@ func _companion_engage_side(enemy: Node2D, slot: int, leader: Node2D) -> float:
 	_engage_side = side
 	_engage_wait = 0.0
 	return _engage_side
+
+
+# Jefe (grupo "story_boss") o enemigo agrandado (size_multiplier) o de cuerpo muy ancho.
+func _is_big_enemy(enemy: Node2D) -> bool:
+	if enemy.is_in_group("story_boss"):
+		return true
+	if float(enemy.get("size_multiplier") if enemy.get("size_multiplier") != null else 1.0) >= 1.3:
+		return true
+	return _enemy_half_width(enemy) >= 120.0
+
+
+# Contra un jefe los aliados se turnan: le toca a este aliado si su número coincide con el turno actual.
+# Solo cuentan los aliados en pie; si queda uno solo, siempre es su turno.
+func _my_boss_turn() -> bool:
+	var alive: Array = []
+	for c in get_tree().get_nodes_in_group("companion"):
+		if is_instance_valid(c) and c.get("_dead") != true:
+			alive.append(c)
+	if alive.size() <= 1:
+		return true
+	alive.sort_custom(func(a: Node, b: Node) -> bool: return a.get_instance_id() < b.get_instance_id())
+	var turn: int = int(float(Time.get_ticks_msec()) / 1000.0 / maxf(companion_boss_turn_time, 0.5)) % alive.size()
+	return alive[turn] == self
 
 
 # Número de compañero (0, 1, 2...) para repartir las posiciones detrás del personaje.

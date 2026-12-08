@@ -1,11 +1,11 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://qgfbos1w8aj8"]
 
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="6_ehhgx"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Lobo/Lobo-death-v1.png" id="S_death"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Lobo/Lobo-hurt.png" id="S_hurt"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Lobo/Lobo-idle.png" id="S_idle"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Lobo/Lobo-punch-v1.png" id="S_punch"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Lobo/Lobo-walk.png" id="S_walk"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="6_ehhgx"]
+[ext_resource type="Texture2D" uid="uid://dlova3c3stgn4" path="res://assets/enemies/Lobo/Lobo-death-v1.png" id="S_death"]
+[ext_resource type="Texture2D" uid="uid://bqg4xh1yhojx3" path="res://assets/enemies/Lobo/Lobo-hurt.png" id="S_hurt"]
+[ext_resource type="Texture2D" uid="uid://c000qmsy4a1h6" path="res://assets/enemies/Lobo/Lobo-idle.png" id="S_idle"]
+[ext_resource type="Texture2D" uid="uid://xkqulrv4wuxk" path="res://assets/enemies/Lobo/Lobo-punch-v1.png" id="S_punch"]
+[ext_resource type="Texture2D" uid="uid://d33f46c4yyxgc" path="res://assets/enemies/Lobo/Lobo-walk.png" id="S_walk"]
 
 [sub_resource type="AtlasTexture" id="A_punch_0"]
 atlas = ExtResource("S_punch")

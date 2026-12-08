@@ -3,6 +3,7 @@ extends CanvasLayer
 var boss: Node
 var _panel: VBoxContainer
 var _bar: TextureProgressBar
+var _title: Label
 func _ready() -> void:
 	layer=4
 	_panel=VBoxContainer.new()
@@ -16,6 +17,7 @@ func _ready() -> void:
 	name_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	name_label.add_theme_font_size_override("font_size",17)
 	_panel.add_child(name_label)
+	_title=name_label
 	var frame := Control.new()
 	frame.custom_minimum_size=Vector2(480,37)
 	_panel.add_child(frame)
@@ -61,3 +63,7 @@ func _process(_delta: float) -> void:
 		hide();return
 	var player=get_tree().get_first_node_in_group("player")
 	if player:visible=not DialogueManager.visible and player.ground_position().distance_to(boss.ground_position())<850
+	# El título puede cambiar en la pelea (la vieja pasa a ser la bruja monstruo en su fase 2).
+	var title_now = boss.get("boss_title")
+	if title_now is String and title_now != "" and _title.text != title_now:
+		_title.text = title_now

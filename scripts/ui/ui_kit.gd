@@ -175,6 +175,96 @@ static func skin_button(button: Button, key: String, target_height: float = 0.0,
 	return true
 
 
+## BOTONES CON EL DISEÑO DEL MENÚ INICIAL (placas de assets/ui/menu/ con su ícono a la izquierda y el texto encima).
+## icon: "iniciar" (flecha), "cargar", "config" (engranaje), "mapa", "creditos" o "salir" (puerta).
+## El elegido (mando, teclado o ratón encima) se aclara y lleva un marco dorado, para que se vea cuál está marcado.
+const MENU_DIR := "res://assets/ui/menu/menu_"
+const MENU_TEXT := Color(0.96, 0.88, 0.68, 1)
+const MENU_ICONS := {
+	"continuar": "iniciar", "nueva partida": "iniciar", "comodidad y controles": "config", "salir al menú": "salir",
+	"volver al menú": "salir", "ir al mapa": "mapa", "mapa": "mapa", "créditos": "creditos", "salir": "salir",
+}
+
+
+static func menu_icon_for(text: String) -> String:
+	var key := text.to_lower()
+	if key.begins_with("continuar") or key.begins_with("ir al cuento"):
+		return "iniciar"
+	return MENU_ICONS.get(key, "iniciar")
+
+
+static func skin_menu_button(button: Button, icon: String = "", height: float = 64.0) -> bool:
+	if icon == "":
+		icon = menu_icon_for(button.text)
+	var path := MENU_DIR + icon + ".png"
+	if not ResourceLoader.exists(path):
+		return false
+	var texture := load(path) as Texture2D
+	var factor: float = height / texture.get_height()
+	button.custom_minimum_size = Vector2(texture.get_width() * factor, height)
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	button.flat = false
+	# El texto va a la derecha del ícono redondo (que ocupa el primer cuarto de la placa).
+	var left_pad: float = texture.get_width() * factor * 0.24
+	var normal := _menu_face(texture, Color(1, 1, 1, 1), left_pad)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", _menu_face(texture, Color(1.3, 1.2, 1.05, 1), left_pad))
+	button.add_theme_stylebox_override("focus", _menu_focus(left_pad))
+	button.add_theme_stylebox_override("pressed", _menu_face(texture, Color(0.75, 0.7, 0.65, 1), left_pad))
+	button.add_theme_stylebox_override("hover_pressed", _menu_face(texture, Color(0.85, 0.8, 0.72, 1), left_pad))
+	button.add_theme_stylebox_override("disabled", _menu_face(texture, Color(0.45, 0.45, 0.45, 0.8), left_pad))
+	button.add_theme_color_override("font_color", MENU_TEXT)
+	button.add_theme_color_override("font_hover_color", Color(1, 0.96, 0.82))
+	button.add_theme_color_override("font_focus_color", Color(1, 0.96, 0.82))
+	button.add_theme_color_override("font_pressed_color", Color(0.85, 0.75, 0.55))
+	button.add_theme_color_override("font_hover_pressed_color", Color(0.9, 0.8, 0.6))
+	button.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+	button.add_theme_constant_override("outline_size", 6)
+	# Letra del tamaño del menú inicial, más chica solo si el texto no cabe en la placa (ej. "Comodidad y controles").
+	var font: Font = button.get_theme_font("font")
+	var room: float = button.custom_minimum_size.x - left_pad - 22.0
+	var font_size: int = int(round(height * 0.32))
+	while font != null and font_size > 12 and font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > room:
+		font_size -= 1
+	button.add_theme_font_size_override("font_size", font_size)
+	button.clip_text = false
+	# Al tener el foco (mando o teclado) se ve igual de claro que con el ratón encima.
+	if not button.focus_entered.is_connected(_menu_focus_in.bind(button)):
+		button.focus_entered.connect(_menu_focus_in.bind(button))
+		button.focus_exited.connect(_menu_focus_out.bind(button))
+	return true
+
+
+static func _menu_face(texture: Texture2D, tint: Color, left_pad: float) -> StyleBoxTexture:
+	var box := StyleBoxTexture.new()
+	box.texture = texture
+	box.modulate_color = tint
+	box.content_margin_left = left_pad
+	box.content_margin_right = 18.0
+	return box
+
+
+static func _menu_focus(left_pad: float) -> StyleBoxFlat:
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.border_color = GOLD
+	focus.set_border_width_all(3)
+	focus.set_corner_radius_all(14)
+	focus.set_expand_margin_all(4)
+	focus.content_margin_left = left_pad
+	return focus
+
+
+static func _menu_focus_in(button: Button) -> void:
+	if is_instance_valid(button):
+		button.modulate = Color(1.18, 1.12, 1.0, 1)
+
+
+static func _menu_focus_out(button: Button) -> void:
+	if is_instance_valid(button):
+		button.modulate = Color.WHITE
+
+
 static func skin_by_text(button: Button, target_height: float = 0.0) -> bool:
 	var key: String = BUTTONS.get(button.text.to_lower(), "")
 	if key != "" and skin_button(button, key, target_height):

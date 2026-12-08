@@ -26,6 +26,8 @@ func run() -> void:
 	var wolf = get_first_node_in_group("enemy")
 	wolf.set_physics_process(false)
 	p.set_physics_process(false)
+	# Con CombatSpacing, el lobo que nace a 130 px separa a Elliot unos píxeles en los cuadros previos: se devuelve a su sitio.
+	p.position = Vector2(300, 500)
 	check(p.is_on_floor(),"Controlado no está apoyado")
 	check(p.get_node("Hurtbox/CollisionShape2D").position.y == -125,"Hurtbox no sigue cuerpo lateral")
 	wolf.position = p.position + Vector2(95,0)

@@ -17,6 +17,9 @@ extends Node
 @export var potion_texture: Texture2D
 @export var potion_lines: Array[String] = []
 @export var heal_amount: int = 0
+## Tamaño en pantalla (px) de la poción en el suelo y en la mano al beberla. La primera poción del juego va grande para que
+## se note qué se está bebiendo (también en el celular).
+@export var potion_size: float = 120.0
 ## Quién bebe la poción (por defecto Elliot).
 @export var drinker_path: NodePath = ^"../Elliot"
 
@@ -88,9 +91,9 @@ func _potion(drop: Vector2) -> void:
 	spot.y = drinker.ground_position().y
 	var bottle := Sprite2D.new()
 	bottle.texture = potion_texture
-	bottle.scale = Vector2.ONE * (52.0 / maxf(maxf(potion_texture.get_width(), potion_texture.get_height()), 1.0))
+	bottle.scale = Vector2.ONE * (potion_size / maxf(maxf(potion_texture.get_width(), potion_texture.get_height()), 1.0))
 	bottle.z_index = 1
-	bottle.global_position = spot + Vector2(0, -40)
+	bottle.global_position = spot + Vector2(0, -potion_size * 0.7)
 	bottle.modulate.a = 0.0
 	get_parent().add_child(bottle)
 	var appear := bottle.create_tween()
@@ -115,7 +118,7 @@ func _potion(drop: Vector2) -> void:
 		drinker.facing = Vector2.LEFT if spot.x < drinker.ground_position().x else Vector2.RIGHT
 	bob.kill()
 	bottle.queue_free()
-	drinker.drink_potion(potion_texture)
+	drinker.drink_potion(potion_texture, 1.8, potion_size * 0.8)
 	await drinker.drink_finished
 	if not is_inside_tree() or not is_instance_valid(drinker):
 		_unlock(locked)

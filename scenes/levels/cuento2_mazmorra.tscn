@@ -21,6 +21,25 @@
 [ext_resource type="Texture2D" uid="uid://c2xmnbwwf5hk2" path="res://assets/props/hyg/jaula_abierta.png" id="jaula_a"]
 [ext_resource type="Texture2D" uid="uid://ct6jpl1nyrftt" path="res://assets/props/hyg/jaula_cerrada.png" id="jaula_c"]
 [ext_resource type="Script" uid="uid://cshxp3645d0xx" path="res://scripts/systems/combination_lock.gd" id="lock_gd"]
+[ext_resource type="Script" path="res://scripts/systems/cerradura_pasador.gd" id="pasador_gd"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_marco.png" id="j_marco"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_pasador.png" id="j_pasador"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_argolla.png" id="j_argolla"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_hueso.png" id="j_hueso"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_roja.png" id="j_roja"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_h1.png" id="j_h1"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_h2.png" id="j_h2"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_h3.png" id="j_h3"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_h4.png" id="j_h4"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_v1.png" id="j_v1"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_v2.png" id="j_v2"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_v3.png" id="j_v3"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_v4.png" id="j_v4"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_placa_larga.png" id="j_larga"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_reiniciar.png" id="j_rein"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_reiniciar_pulsado.png" id="j_rein_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_cerrar.png" id="j_cer"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_cerrar_pulsado.png" id="j_cer_p"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca04.tscn" id="m04"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Hansel.tscn" id="n_hansel"]
 [ext_resource type="Script" uid="uid://d1wb2ekkvc6r5" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
@@ -166,7 +185,7 @@ position = Vector2(1250, 230)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("15_story")
-conversation_lines = Array[String](["Un sótano de piedra. En el centro, una jaula de hierro oxidado.", "Dentro, un niño muy quieto, con un hueso de pollo en la mano.", "Hansel-¿Ya es de mañana? ¿Tengo que sacar el dedo?", "Elliot-Tranquilo. Venimos a sacarte.", "Mara-El candado tiene cuatro caras de trapo. Hay que ponerlas en el orden en que llegaron los niños."])
+conversation_lines = Array[String](["Un sótano de piedra. En el centro, una jaula de hierro oxidado.", "Dentro, un niño muy quieto, con un hueso de pollo en la mano.", "Hansel-¿Ya es de mañana? ¿Tengo que sacar el dedo?", "Elliot-Tranquilo. Venimos a sacarte.", "Mara-La jaula se cierra con un pasador de hierro. Hay que correr las placas del cerrojo para sacarlo."])
 lock_player = true
 face_node = NodePath("../Hansel")
 
@@ -175,20 +194,31 @@ shape = SubResource("TrigShape")
 
 [node name="CandadoJaula" type="Area2D" parent="." unique_id=1662579301]
 position = Vector2(1400, 300)
-script = ExtResource("lock_gd")
+script = ExtResource("pasador_gd")
 solved_flag = "hyg_jaula"
-title = "El candado de las caras"
-instructions = "Cuatro ruletas, cada una con una cara de trapo cosida. Una placa dice: «Cada uno en su lugar, como llegaron a la mesa.»
-Ordénalas de la primera a la última."
+title = "El cerrojo de la jaula"
+instructions = "Un pasador de hierro sujeta la puerta de la jaula. Está pegado a una placa roja que solo puede correr hacia la izquierda, pero las placas oscuras le cierran el camino. Desliza cada placa en su sentido (las horizontales de lado, las verticales de arriba abajo) hasta despejar el recorrido; después tira de la placa roja con el hueso hasta el borde izquierdo para sacar el pasador de la argolla."
 symbol_textures = Array[Texture2D]([ExtResource("d_encaje"), ExtResource("d_gorra"), ExtResource("d_trenzas"), ExtResource("d_bufon"), ExtResource("d_melena")])
 symbol_names = Array[String](["Encaje", "Gorra", "Trenzas", "Cascabeles", "Melena"])
 solution = PackedInt32Array(2, 1, 0, 3)
-fail_text = "El candado no se abre. Una de las caras parece sonreír."
-success_lines = Array[String](["El candado se abre con un chasquido. Detrás de las caras cosidas, algo suspira.", "Hansel-¿Quiénes son ustedes? ¿Los mandó mi papá?", "Elliot-Nadie nos mandó. Vinimos solos.", "Hansel-Entonces no le digan que salí. Ella todavía cree que estoy flaco: le mostraba un hueso.", "Hansel-¡Gretel está en la cocina! La vieja la obliga a cocinar para ella.", "Hansel sale corriendo escaleras arriba, hacia la cocina, antes de que nadie pueda detenerlo."])
-near_hint = "E · examinar el candado de la jaula"
+fail_text = "El pasador sigue trabado."
+success_lines = Array[String](["El pasador sale de la argolla con un chirrido y la puerta de la jaula cede. Detrás, algo suspira.", "Hansel-¿Quiénes son ustedes? ¿Los mandó mi papá?", "Elliot-Nadie nos mandó. Vinimos solos.", "Hansel-Entonces no le digan que salí. Ella todavía cree que estoy flaco: le mostraba un hueso.", "Hansel-¡Gretel está en la cocina! La vieja la obliga a cocinar para ella.", "Hansel sale corriendo escaleras arriba, hacia la cocina, antes de que nadie pueda detenerlo."])
+near_hint = "E · examinar el cerrojo de la jaula"
 reveal_nodes = Array[NodePath]([NodePath("../Jaula/Abierta")])
 hide_nodes = Array[NodePath]([NodePath("../Jaula/Motion"), NodePath("../Hansel")])
 panel_texture = ExtResource("jaula_c")
+frame_texture = ExtResource("j_marco")
+pin_texture = ExtResource("j_pasador")
+ring_texture = ExtResource("j_argolla")
+bone_texture = ExtResource("j_hueso")
+red_plate_texture = ExtResource("j_roja")
+plates_h = Array[Texture2D]([ExtResource("j_h1"), ExtResource("j_h2"), ExtResource("j_h3"), ExtResource("j_h4")])
+plates_v = Array[Texture2D]([ExtResource("j_v1"), ExtResource("j_v2"), ExtResource("j_v3"), ExtResource("j_v4")])
+plate_v_long = ExtResource("j_larga")
+restart_texture = ExtResource("j_rein")
+restart_pressed_texture = ExtResource("j_rein_p")
+close_texture = ExtResource("j_cer")
+close_pressed_texture = ExtResource("j_cer_p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CandadoJaula" unique_id=142441447]
 position = Vector2(100, -60)

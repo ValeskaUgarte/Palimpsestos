@@ -137,7 +137,8 @@ func _process(delta: float) -> void:
 		return
 	if _npc == null:
 		return
-	_update_wander(delta)
+	if _scene_clip == &"":
+		_update_wander(delta)
 	_refresh()
 
 
@@ -202,6 +203,35 @@ func is_walking() -> bool:
 	return _guided
 
 
+## Animación de escena (ej. "despertar", "desmayo"): se reproduce una vez y queda en su último cuadro hasta
+## end_scene_clip(). Mientras dura, el NPC no pasea ni cambia a hablar o caminar. Devuelve false si no la tiene.
+var _scene_clip: StringName = &""
+
+
+func play_scene_clip(clip: StringName) -> bool:
+	if not SpriteFit.has_clip(sprite_frames, clip):
+		return false
+	_scene_clip = clip
+	_guided = false
+	_moving = false
+	visible = true
+	if _legacy != null:
+		_legacy.visible = false
+	play(clip)
+	set_frame_and_progress(0, 0.0)
+	if auto_fit:
+		_fit()
+	return true
+
+
+func end_scene_clip() -> void:
+	_scene_clip = &""
+
+
+func has_scene_clip() -> bool:
+	return _scene_clip != &""
+
+
 func _update_guided(delta: float) -> void:
 	var here: float = _npc.global_position.x
 	_dir = signf(_guided_x - here) if not is_equal_approx(_guided_x, here) else _dir
@@ -243,6 +273,11 @@ func _update_wander(delta: float) -> void:
 
 # Elige la animación según lo que hace el NPC y muestra Motion o el dibujo fijo.
 func _refresh() -> void:
+	if _scene_clip != &"":
+		_face()
+		if auto_fit:
+			_fit()
+		return
 	var wanted: StringName = &"idle"
 	if _guided:
 		wanted = &"run" if _running else &"walk"

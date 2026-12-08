@@ -325,56 +325,58 @@ position = Vector2(0.33846155, -109.323074)
 scale = Vector2(0.6769231, 0.6769231)
 
 [node name="Obstaculo1_pila" parent="." unique_id=1548712512 instance=ExtResource("jump_obstacle")]
-position = Vector2(3600, 275)
-region = Rect2(439, 18, 247, 168)
-target_height = 80.0
+position = Vector2(3600, 262)
+region = Rect2(1188, 62, 251, 119)
+target_height = 165.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Obstaculo2_tronco1" parent="." unique_id=2083604362 instance=ExtResource("jump_obstacle")]
-position = Vector2(5200, 275)
-region = Rect2(1188, 62, 251, 119)
+position = Vector2(5200, 262)
+region = Rect2(1481, 59, 250, 113)
+target_height = 160.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Obstaculo3_losa" parent="." unique_id=1988238150 instance=ExtResource("jump_obstacle")]
-position = Vector2(6700, 275)
-region = Rect2(702, 91, 157, 72)
-target_height = 45.0
+position = Vector2(6700, 262)
+region = Rect2(1937, 96, 219, 89)
+target_height = 145.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Obstaculo5_tronco2" parent="." unique_id=2000013728 instance=ExtResource("jump_obstacle")]
-position = Vector2(9700, 275)
-region = Rect2(1481, 59, 250, 113)
-target_height = 58.0
+position = Vector2(9700, 262)
+region = Rect2(1188, 62, 251, 119)
+target_height = 165.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Obstaculo6_plana" parent="." unique_id=1840822992 instance=ExtResource("jump_obstacle")]
-position = Vector2(11100, 275)
-region = Rect2(1044, 109, 125, 50)
-target_height = 38.0
+position = Vector2(11100, 262)
+region = Rect2(1481, 59, 250, 113)
+target_height = 160.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Obstaculo8_tronco3" parent="." unique_id=1864498168 instance=ExtResource("jump_obstacle")]
-position = Vector2(13800, 275)
+position = Vector2(13800, 262)
 region = Rect2(1937, 96, 219, 89)
-target_height = 50.0
+target_height = 145.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Obstaculo9_roca" parent="." unique_id=1496919745 instance=ExtResource("jump_obstacle")]
-position = Vector2(15200, 275)
-region = Rect2(882, 97, 141, 71)
-target_height = 55.0
+position = Vector2(15200, 262)
+region = Rect2(1188, 62, 251, 119)
+target_height = 165.0
 clear_height = 10.0
 half_width = 10.0
 
 [node name="Obstaculo10_tronco1" parent="." unique_id=1923689818 instance=ExtResource("jump_obstacle")]
-position = Vector2(17300, 275)
-region = Rect2(1188, 62, 251, 119)
+position = Vector2(17300, 262)
+region = Rect2(1481, 59, 250, 113)
+target_height = 160.0
 clear_height = 10.0
 half_width = 10.0
 

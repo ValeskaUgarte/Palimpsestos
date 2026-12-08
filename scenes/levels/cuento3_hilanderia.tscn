@@ -1,0 +1,305 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_nccju"]
+[ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="2_lb3bo"]
+[ext_resource type="Texture2D" path="res://assets/escenas/cuento3/hilanderia.png" id="3_aqja7"]
+[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="4_cdcpa"]
+[ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="5_41v7s"]
+[ext_resource type="PackedScene" path="res://scenes/props/bella/Rueca.tscn" id="6_s3ghk"]
+[ext_resource type="Script" path="res://scripts/systems/breakable_prop.gd" id="7_oium5"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/rueca/banquito.png" id="8_y7tk3"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Hilandera.tscn" id="9_7ib1e"]
+[ext_resource type="Script" path="res://scripts/characters/npc.gd" id="10_ob1t4"]
+[ext_resource type="Texture2D" path="res://assets/npc/bella/Hilandera/hilandera-retrato.png" id="11_b2jv0"]
+[ext_resource type="Script" path="res://scripts/systems/spindle_riddle.gd" id="12_tlkfv"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/acertijo/laminas/lamina_1.png" id="13_yrove"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/acertijo/laminas/lamina_2.png" id="14_4psdy"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/acertijo/laminas/lamina_3.png" id="15_k6j7d"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/acertijo/laminas/lamina_4.png" id="16_u83yc"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/acertijo/laminas/lamina_5.png" id="17_sed4r"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/acertijo/laminas/lamina_6.png" id="18_7uyhh"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/acertijo/laminas/lamina_7.png" id="19_qslld"]
+[ext_resource type="Texture2D" path="res://assets/props/bella/hojas/rueca_banquito.png" id="20_ccp6a"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Talia.tscn" id="21_exo3o"]
+[ext_resource type="Texture2D" path="res://assets/characters/Talia/Talia.png" id="22_6rouw"]
+[ext_resource type="Texture2D" path="res://assets/characters/Talia/talia_dormida_sin_fondo.png" id="23_wroiy"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="24_3mild"]
+[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy.png" id="25_qroby"]
+[ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="26_j0l7e"]
+[ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="27_8b7ug"]
+[ext_resource type="Texture2D" path="res://assets/ui/pack_gotico/obj_pergamino.png" id="28_32dtf"]
+[ext_resource type="Script" path="res://scripts/systems/flag_gate.gd" id="29_tk2pa"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="30_a6gbs"]
+[ext_resource type="Script" path="res://scripts/characters/player.gd" id="31_nlt8o"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="32_i7dry"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="33_v8jlq"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="34_sd41n"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="35_6u0x6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="36_uh15w"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="37_gl676"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="38_x3rme"]
+[ext_resource type="Script" path="res://scripts/ui/chapter_presentation.gd" id="39_rpj67"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vw761"]
+size = Vector2(2788, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bipk"]
+size = Vector2(40, 1100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_da4wm"]
+size = Vector2(170, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5itvl"]
+size = Vector2(140, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eee2x"]
+size = Vector2(60, 1000)
+
+[node name="Cuento3_Hilanderia" type="Node2D" unique_id=640537715]
+script = ExtResource("1_nccju")
+camera_bounds = Rect2(0, -400, 2388, 796)
+ambience_profile = ExtResource("2_lb3bo")
+interior = true
+fog_zones = PackedVector2Array()
+fog_zone_densities = PackedFloat32Array()
+rain_zones = PackedVector2Array()
+keep_chapter_exit_position = true
+
+[node name="Ground" type="ColorRect" parent="." unique_id=11591881]
+offset_left = -200.0
+offset_top = -420.0
+offset_right = 2588.0
+offset_bottom = 440.0
+color = Color(0.09, 0.06, 0.05, 1)
+
+[node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=193939734]
+position = Vector2(200, 43)
+scale = Vector2(1.0994475, 1.0994475)
+texture = ExtResource("3_aqja7")
+centered = false
+
+[node name="Walls" type="Node2D" parent="." unique_id=1346093978]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls" unique_id=1619592412]
+position = Vector2(0, -400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop" unique_id=709777883]
+position = Vector2(1194, 0)
+shape = SubResource("RectangleShape2D_vw761")
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls" unique_id=1405165584]
+position = Vector2(0, 400)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom" unique_id=672691801]
+position = Vector2(1194, 0)
+shape = SubResource("RectangleShape2D_vw761")
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls" unique_id=684870501]
+position = Vector2(-20, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft" unique_id=1795096603]
+shape = SubResource("RectangleShape2D_1bipk")
+
+[node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=1084034462]
+position = Vector2(2408, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=592370612]
+shape = SubResource("RectangleShape2D_1bipk")
+
+[node name="WalkablePath" type="StaticBody2D" parent="." unique_id=1209828621]
+collision_mask = 0
+script = ExtResource("4_cdcpa")
+upper_edge = PackedVector2Array(-250, 315.65195, 2638, 315.65195)
+lower_edge = PackedVector2Array(-250, 390, 2638, 390)
+
+[node name="Entrada" type="Marker2D" parent="." unique_id=1118768169]
+position = Vector2(300, 352.82596)
+
+[node name="DesdeAdelante" type="Marker2D" parent="." unique_id=1694560870]
+position = Vector2(2058, 352.82596)
+
+[node name="Abandono" type="ColorRect" parent="." unique_id=298468320]
+offset_left = -200.0
+offset_top = -420.0
+offset_right = 2588.0
+offset_bottom = 440.0
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.12, 0.42)
+
+[node name="ChapterExit" type="Area2D" parent="." unique_id=90320881]
+position = Vector2(263.8674, 352.82596)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_41v7s")
+next_scene_path = "res://scenes/levels/cuento3_recibidor.tscn"
+arrive_at = "DesdeHilanderia"
+interact_to_enter = true
+door_hint = "E · volver al recibidor"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChapterExit" unique_id=1796979522]
+shape = SubResource("RectangleShape2D_da4wm")
+
+[node name="Rueca" type="Node2D" parent="." unique_id=1428018557 instance=ExtResource("6_s3ghk")]
+position = Vector2(1297.348, 319.65195)
+scale = Vector2(0.5, 0.5)
+
+[node name="Banquito" type="Area2D" parent="." unique_id=990306429]
+position = Vector2(1147.348, 321.65195)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("7_oium5")
+texture = ExtResource("8_y7tk3")
+draw_width = 95.0
+breakable = false
+push_distance = 3.0
+
+[node name="Hilandera" type="Area2D" parent="." unique_id=715142528 instance=ExtResource("9_7ib1e")]
+position = Vector2(1157.348, 319.65195)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("10_ob1t4")
+dialogue_lines = Array[String](["Hilandera-Respóndeme tres cosas y te dejo hilar."])
+portrait = ExtResource("11_b2jv0")
+repeatable = true
+speaker_label = "Hilandera"
+
+[node name="RuecaAcertijo" type="Area2D" parent="." unique_id=1985973521]
+position = Vector2(1257.348, 325.65195)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("12_tlkfv")
+riddle_texts = Array[String](["Tengo una rueda y no soy carro; tengo un pie y no camino; giro sin moverme y lo que toco lo vuelvo camino.", "Delgado en las puntas y panzón al medio, bailo colgado de un hilo y engordo mientras giro.", "Fui flor azul en el campo; me golpearon, me peinaron y me tendieron al sol. Hoy soy pelo de vieja; mañana, tu sábana.", "Soy más pequeña que un grano de trigo y derribé a una dama; no tengo filo ni veneno: me escondí bajo una uña.", "La vieja me tuerce, las Parcas me cortan; si me sigues, sales del laberinto.", "Soy hermano de la muerte y no mato; cierro los ojos sin quitar la vida; quien me tiene no sabe que me tiene.", "El padre la prohibió en toda la casa, pero entró por la puerta del brazo de una vieja."])
+riddle_options = Array[String](["Un molino|Una carreta|La rueca|Un reloj", "El huso|Un trompo|Una aguja|Un péndulo", "La lana|El lino|La seda|El algodón", "Una espina|Una aguja|Un alfiler|Una astilla de lino", "Una cadena|El camino|El hilo|Una cuerda", "La noche|El sueño|El olvido|El veneno", "La rueca|La muerte|Una carta|La lluvia"])
+riddle_answers = PackedInt32Array(2, 0, 1, 3, 2, 1, 0)
+riddle_cards = Array[Texture2D]([ExtResource("13_yrove"), ExtResource("14_4psdy"), ExtResource("15_k6j7d"), ExtResource("16_u83yc"), ExtResource("17_sed4r"), ExtResource("18_7uyhh"), ExtResource("19_qslld")])
+solved_flag = "bd3_rueca"
+title = "La rueca de la hilandera"
+solution = PackedInt32Array(0, 1, 2, 3)
+success_lines = Array[String](["Hilandera-Ahora hila tú.", "Talía toma el lino. Una astilla se le clava bajo la uña y cae al suelo, como muerta.", "Elliot-¡Respondimos todo bien!", "Thomas-El cuento ya estaba escrito. Su padre la llevará a su cama y cerrará la casa."])
+near_hint = "E · responder a la hilandera"
+reveal_nodes = Array[NodePath]([NodePath("../Pinchazo/TaliaDormida")])
+hide_nodes = Array[NodePath]([NodePath("../Talia")])
+panel_texture = ExtResource("20_ccp6a")
+board_windows = PackedVector2Array(164, 248, 510, 248, 164, 508, 510, 508)
+board_buttons = PackedVector2Array(306, 251, 652, 251, 306, 509, 652, 509)
+disc_symbols = PackedInt32Array(0, 3, 2, 1)
+disc_start_steps = PackedInt32Array(2, 0, 1, 3)
+
+[node name="Talia" type="Area2D" parent="." unique_id=2116961642 instance=ExtResource("21_exo3o")]
+position = Vector2(1507.348, 323.65195)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("10_ob1t4")
+dialogue_lines = Array[String](["Talía-Nunca había visto nada girar así. ¿Me dejas probar?"])
+portrait = ExtResource("22_6rouw")
+repeatable = true
+speaker_label = "Talía"
+
+[node name="Pinchazo" type="Node2D" parent="." unique_id=813066140]
+
+[node name="TaliaDormida" type="Sprite2D" parent="Pinchazo" unique_id=510625973]
+position = Vector2(1567.348, 304.8597)
+scale = Vector2(0.17657445, 0.17657445)
+texture = ExtResource("23_wroiy")
+
+[node name="Stephy" type="Area2D" parent="." unique_id=2034331994 instance=ExtResource("24_3mild")]
+position = Vector2(615.6906, 352.82596)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("10_ob1t4")
+dialogue_lines = Array[String](["Stephy-La vieja no es una bruja. Lo peligroso es lo que nadie le explicó a Talía."])
+portrait = ExtResource("25_qroby")
+repeatable = true
+
+[node name="E_Hilandera" type="Area2D" parent="." unique_id=1652504452]
+position = Vector2(769.6133, 295.65195)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("26_j0l7e")
+conversation_lines = Array[String](["Junto a la rueca, una vieja hila. Talía la mira como si fuera magia.", "Thomas-En Basile no hay maldición. Solo una vieja, un huso... y una niña a la que nadie le explicó qué era."])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E_Hilandera" unique_id=714205651]
+shape = SubResource("RectangleShape2D_5itvl")
+
+[node name="Estante" type="Area2D" parent="." unique_id=132542308]
+position = Vector2(747.6243, 352.82596)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("27_8b7ug")
+lines = Array[String](["En el estante, lana y cuero. Ni una hebra de lino."])
+key = "bd3_estante"
+icon_texture = ExtResource("28_32dtf")
+draw_width = 56.0
+
+[node name="Astilla" type="Area2D" parent="." unique_id=520138258]
+position = Vector2(1417.348, 345.65195)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("27_8b7ug")
+item_id = "astilla"
+key = "bd3_astilla"
+
+[node name="PocionVerde_h" type="Area2D" parent="." unique_id=192359847]
+position = Vector2(439.779, 372.82596)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("27_8b7ug")
+item_id = "pocion_verde"
+key = "bd3_pocion_hilandera"
+
+[node name="Volver" type="Area2D" parent="." unique_id=1752917029]
+position = Vector2(30, 20)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_41v7s")
+next_scene_path = "res://scenes/levels/cuento3_recibidor.tscn"
+arrive_at = "DesdeHilanderia"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Volver" unique_id=237142070]
+shape = SubResource("RectangleShape2D_eee2x")
+
+[node name="Anos" type="Node" parent="." unique_id=1354036856]
+script = ExtResource("29_tk2pa")
+flag = "bd3_anos"
+show_nodes = Array[NodePath]([NodePath("../Abandono")])
+hide_nodes = Array[NodePath]([NodePath("../Hilandera"), NodePath("../Pinchazo"), NodePath("../E_Hilandera")])
+
+[node name="Elliot" type="CharacterBody2D" parent="." unique_id=760189373 instance=ExtResource("30_a6gbs")]
+position = Vector2(300, 352.82596)
+collision_layer = 2
+script = ExtResource("31_nlt8o")
+jump_art_scale = 0.57536765
+jump_art_baseline = 200.0
+
+[node name="Jhon" type="CharacterBody2D" parent="." unique_id=2025477696 instance=ExtResource("32_i7dry")]
+position = Vector2(150, 372.82596)
+collision_layer = 2
+script = ExtResource("31_nlt8o")
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+fixed_feet_clips = Array[StringName]([&"kick"])
+
+[node name="Thomas" type="CharacterBody2D" parent="." unique_id=366295946 instance=ExtResource("33_v8jlq")]
+position = Vector2(210, 362.82596)
+collision_layer = 2
+script = ExtResource("31_nlt8o")
+is_companion = true
+follow_target_path = NodePath("../Elliot")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=654659599 instance=ExtResource("34_sd41n")]
+script = ExtResource("35_6u0x6")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=2051807951 instance=ExtResource("36_uh15w")]
+script = ExtResource("37_gl676")
+
+[node name="ChapterPresentation" type="CanvasLayer" parent="." unique_id=2107301005 instance=ExtResource("38_x3rme")]
+layer = 0
+script = ExtResource("39_rpj67")
+chapter_title = "La hilandería"
+chapter_subtitle = "Lo que no se nombra, no se aprende a temer."

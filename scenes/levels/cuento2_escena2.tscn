@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="4_jhon"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="5_thomas"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="6_stephy"]
-[ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Mara.tscn" id="7_mara"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc/Ethan.tscn" id="7_ethan"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Hansel.tscn" id="10_hansel"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Gretel.tscn" id="11_gretel"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Vieja.tscn" id="11_vieja"]
@@ -30,6 +30,14 @@
 [ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/dulce_carne.png" id="s_carne"]
 [ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/dulce_frasco.png" id="s_frasco"]
 [ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/dulce_huesos.png" id="s_huesos"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/puerta_tablero.png" id="t_tablero"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/puerta_disco.png" id="t_disco"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/puerta_girar.png" id="t_girar"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/puerta_girar_pulsado.png" id="t_girar_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/puerta_ok.png" id="t_ok"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/puerta_ok_pulsado.png" id="t_ok_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/puerta_cancelar.png" id="t_cancel"]
+[ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/puerta_cancelar_pulsado.png" id="t_cancel_p"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(10000, 40)
@@ -105,7 +113,7 @@ seconds = 0.8
 [sub_resource type="Resource" id="C10"]
 script = ExtResource("20_step")
 action = 0
-lines = Array[String](["La puerta se cierra. Desde fuera se oye correr un cerrojo... y después otro, y otro más.", "Elliot-¡Esperen!", "Thomas-Tarde. En este cuento siempre llegamos tarde.", "Mara-Mira la puerta. Los cerrojos no son de hierro: son de azúcar. Y tienen dibujos."])
+lines = Array[String](["La puerta se cierra. Desde fuera se oye correr un cerrojo... y después otro, y otro más.", "Elliot-¡Esperen!", "Thomas-Tarde. En este cuento siempre llegamos tarde.", "Ethan-Mira la puerta. Los cerrojos no son de hierro: son de azúcar. Y tienen dibujos."])
 
 [sub_resource type="Resource" id="C11"]
 script = ExtResource("20_step")
@@ -184,7 +192,7 @@ upper_edge = PackedVector2Array(-250, 245, 10050, 245)
 lower_edge = PackedVector2Array(-250, 345, 10050, 345)
 
 [node name="PuertaCerrada" type="StaticBody2D" parent="."]
-position = Vector2(9380, 0)
+position = Vector2(9275, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaCerrada"]
 shape = SubResource("WallV")
@@ -221,11 +229,11 @@ dialogue_lines = Array[String](["Stephy-Esperaron aquí hasta que se apagó el f
 wander_range = 0.0
 run_chance = 0.0
 
-[node name="Mara" parent="." instance=ExtResource("7_mara")]
-position = Vector2(7000, 270)
-dialogue_lines = Array[String](["Mara-En el cuento escrito, el padre les dice que volverá a buscarlos. Nunca dice cuándo."])
+[node name="Ethan" parent="." instance=ExtResource("7_ethan")]
+position = Vector2(7000, 290)
+dialogue_lines = Array[String](["Ethan-En el cuento escrito, el padre les dice que volverá a buscarlos. Nunca dice cuándo."])
 
-[node name="Motion" parent="Mara" index="0"]
+[node name="Motion" parent="Ethan" index="0"]
 idle_face_direction = -1.0
 
 [node name="Hansel" parent="." instance=ExtResource("10_hansel")]
@@ -353,7 +361,7 @@ position = Vector2(3600, 230)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("15_story")
-conversation_lines = Array[String](["Las raíces del camino se mueven. Algo se levanta de entre ellas, con ramas por brazos.", "Mara-En algunas versiones el bosque mismo cuida la casa. Nadie que entra sale por donde vino."])
+conversation_lines = Array[String](["Las raíces del camino se mueven. Algo se levanta de entre ellas, con ramas por brazos.", "Ethan-En algunas versiones el bosque mismo cuida la casa. Nadie que entra sale por donde vino."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="E2_Raices"]
 shape = SubResource("TrigShape")
@@ -363,7 +371,7 @@ position = Vector2(6500, 230)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("15_story")
-conversation_lines = Array[String](["Una fogata casi apagada y un trozo de pan duro junto a las brasas.", "Aquí los dejó su padre. Les dijo que volvería a buscarlos cuando terminara de cortar leña.", "Stephy-Y ellos esperaron.", "Mara-Hasta que se apagó el fuego. Y entonces olieron el azúcar."])
+conversation_lines = Array[String](["Una fogata casi apagada y un trozo de pan duro junto a las brasas.", "Aquí los dejó su padre. Les dijo que volvería a buscarlos cuando terminara de cortar leña.", "Stephy-Y ellos esperaron.", "Ethan-Hasta que se apagó el fuego. Y entonces olieron el azúcar."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="E2_Fogata"]
 shape = SubResource("TrigShape")
@@ -373,7 +381,7 @@ position = Vector2(8500, 230)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("15_story")
-conversation_lines = Array[String](["La cerca es de bizcocho y los postes, de caramelo. Huele a canela... y por debajo, a algo que se pudre.", "Elliot-Una casa hecha de comida, en medio de un bosque donde todos se mueren de hambre.", "Mara-No es una casa. Es un anzuelo."])
+conversation_lines = Array[String](["La cerca es de bizcocho y los postes, de caramelo. Huele a canela... y por debajo, a algo que se pudre.", "Elliot-Una casa hecha de comida, en medio de un bosque donde todos se mueren de hambre.", "Ethan-No es una casa. Es un anzuelo."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="E2_Cerca"]
 shape = SubResource("TrigShape")
@@ -390,7 +398,7 @@ position = Vector2(9300, 300)
 script = ExtResource("23_lock")
 solved_flag = "hyg_puerta_dulces"
 title = "La puerta de dulces"
-instructions = "Cuatro cerrojos de azúcar, cada uno con una ruleta de dulces. Sobre la puerta, escrito con glaseado:
+instructions = "Cuatro cerrojos de azúcar. Detrás de cada ventana hay un disco de dulces: el botón de al lado lo gira y deja ver el siguiente. Sobre la puerta, escrito con glaseado:
 
 «Primero lo blanco que en casa faltó,
 después lo dulce que a la puerta llamó,
@@ -400,17 +408,25 @@ symbol_textures = Array[Texture2D]([ExtResource("s_harina"), ExtResource("s_past
 symbol_names = Array[String](["Harina", "Pastel", "Cerezas", "Carne", "Frasco rojo", "Huesos"])
 solution = PackedInt32Array(0, 1, 2, 3)
 fail_text = "Un cerrojo cruje, pero no cede. Vuelve a leer el glaseado."
-success_lines = Array[String](["Los cerrojos de azúcar se quiebran uno por uno. La puerta se abre hacia dentro, sin un solo crujido.", "Mara-Harina, pastel, fruta... y carne. La receta de la casa.", "Elliot-No me gusta cómo termina esa receta."])
+success_lines = Array[String](["Los cerrojos de azúcar se quiebran uno por uno. La puerta se abre hacia dentro, sin un solo crujido.", "Ethan-Harina, pastel, fruta... y carne. La receta de la casa.", "Elliot-No me gusta cómo termina esa receta."])
 near_hint = "E · examinar la puerta de dulces"
 exit_path = NodePath("../ChapterExit")
 blocker_path = NodePath("../PuertaCerrada")
+board_texture = ExtResource("t_tablero")
+disc_texture = ExtResource("t_disco")
+rotate_texture = ExtResource("t_girar")
+rotate_pressed_texture = ExtResource("t_girar_p")
+confirm_texture = ExtResource("t_ok")
+confirm_pressed_texture = ExtResource("t_ok_p")
+cancel_texture = ExtResource("t_cancel")
+cancel_pressed_texture = ExtResource("t_cancel_p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PuertaDulces"]
 position = Vector2(-60, -60)
 shape = SubResource("LockShape")
 
 [node name="ChapterExit" type="Area2D" parent="."]
-position = Vector2(9440, 20)
+position = Vector2(9235, 20)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("14_exit")
@@ -420,7 +436,7 @@ next_scene_path = "res://scenes/levels/cuento2_escena3.tscn"
 shape = SubResource("ExitShape")
 
 [editable path="Stephy"]
-[editable path="Mara"]
+[editable path="Ethan"]
 [editable path="Hansel"]
 [editable path="Gretel"]
 [editable path="Vieja"]

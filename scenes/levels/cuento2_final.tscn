@@ -176,7 +176,7 @@ lines = Array[String](["Y todo se volvió negro.", "En algún lugar, una página
 [sub_resource type="Resource" id="F27"]
 script = ExtResource("20_step")
 action = 18
-scene_path = "res://scenes/levels/chapter_end.tscn"
+scene_path = "res://scenes/cinematics/final_cuento2.tscn"
 
 [node name="Cuento2_Final" type="Node2D"]
 script = ExtResource("1_level")

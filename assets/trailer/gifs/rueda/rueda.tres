@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/trailer/gifs/rueda/frame_000.png" id="f0"]
+[ext_resource type="Texture2D" path="res://assets/trailer/gifs/rueda/frame_001.png" id="f1"]
+[ext_resource type="Texture2D" path="res://assets/trailer/gifs/rueda/frame_002.png" id="f2"]
+[ext_resource type="Texture2D" path="res://assets/trailer/gifs/rueda/frame_003.png" id="f3"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1,
+"texture": ExtResource("f0")
+}, {
+"duration": 1,
+"texture": ExtResource("f1")
+}, {
+"duration": 1,
+"texture": ExtResource("f2")
+}, {
+"duration": 1,
+"texture": ExtResource("f3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.333
+}]

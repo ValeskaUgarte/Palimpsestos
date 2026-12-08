@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/npc.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/enemies/Rey/rey-fase1-retrato.png" id="2_portrait"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/Rey/rey-actions.tres" id="3_frames"]
+[ext_resource type="Script" path="res://scripts/characters/npc_motion.gd" id="4_motion"]
+
+[sub_resource type="CircleShape2D" id="Circle_npc"]
+radius = 140.0
+
+[node name="ReyNPC" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_npc")
+dialogue_lines = Array[String]([])
+portrait = ExtResource("2_portrait")
+speaker_label = "Rey"
+
+[node name="Motion" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+script = ExtResource("4_motion")
+face_player = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("Circle_npc")

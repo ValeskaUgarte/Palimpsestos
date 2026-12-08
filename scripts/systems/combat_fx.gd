@@ -24,9 +24,9 @@ extends Node
 # Autoload (Project > Project Settings > Autoload) con el nombre "CombatFX".
 # Ya lo dejamos configurado en project.godot.
 
-@export var default_hitstop_time: float = 0.06
-@export var default_shake_strength: float = 2.0
-@export var default_shake_duration: float = 0.18
+@export var default_hitstop_time: float = 0.07
+@export var default_shake_strength: float = 3.5
+@export var default_shake_duration: float = 0.2
 
 var _shake_timer: float = 0.0
 var _shake_duration: float = 0.001
@@ -72,6 +72,9 @@ func hit_impact(global_pos: Vector2, strength: float = 1.0, direction: Vector2 =
 	if strength >= 1.6 or randf() < leaf_chance:
 		_spawn_leaves(global_pos, strength)
 	_spawn_ink_drops(global_pos, strength, direction)
+	# Golpe fuerte (patada o remate): lluvia de escombros lanzada hacia donde sale despedido el rival y onda en el suelo.
+	if strength >= 1.2:
+		_spawn_debris(global_pos, strength, direction)
 	if strength >= 1.6:
 		_spawn_shockwave(global_pos, strength)
 	var scene := get_tree().current_scene
@@ -172,15 +175,15 @@ func _spawn_spark(global_pos: Vector2, strength: float) -> void:
 	p.emitting = false
 	p.one_shot = true
 	p.explosiveness = 1.0
-	p.amount = int(8 + 6 * strength)
-	p.lifetime = 0.22
+	p.amount = int(12 + 9 * strength)
+	p.lifetime = 0.3
 	p.direction = Vector2.ZERO
 	p.spread = 180.0
 	p.gravity = Vector2.ZERO
-	p.initial_velocity_min = 90.0 * strength
-	p.initial_velocity_max = 200.0 * strength
-	p.scale_amount_min = 3.0
-	p.scale_amount_max = 5.0 * strength
+	p.initial_velocity_min = 160.0 * strength
+	p.initial_velocity_max = 380.0 * strength
+	p.scale_amount_min = 5.0
+	p.scale_amount_max = 9.0 * strength
 	p.color = Color(0.84, 0.75, 0.52)
 	var ink := Gradient.new()
 	ink.colors = PackedColorArray([Color(0.88,0.8,0.57,1), Color(0.12,0.1,0.075,0)])
@@ -201,15 +204,15 @@ func _spawn_dust(global_pos: Vector2, strength: float) -> void:
 	p.emitting = false
 	p.one_shot = true
 	p.explosiveness = 0.9
-	p.amount = int(7 + 5 * strength)
-	p.lifetime = 0.75
+	p.amount = int(10 + 8 * strength)
+	p.lifetime = 0.85
 	p.direction = Vector2(0, -1)
 	p.spread = 70.0
 	p.gravity = Vector2(0, -12)
-	p.initial_velocity_min = 25.0 * strength
-	p.initial_velocity_max = 70.0 * strength
-	p.scale_amount_min = 3.0
-	p.scale_amount_max = 7.0 * strength
+	p.initial_velocity_min = 40.0 * strength
+	p.initial_velocity_max = 130.0 * strength
+	p.scale_amount_min = 7.0
+	p.scale_amount_max = 16.0 * strength
 	p.color = Color(0.55, 0.5, 0.42, 0.55)
 	var fade := Gradient.new()
 	fade.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(1, 1, 1, 0)])
@@ -275,8 +278,8 @@ func _get_leaf_texture() -> Texture2D:
 
 # --- Pool de partículas: en vez de crear y destruir un nodo por golpe, se reutilizan (menos picos de memoria/CPU).
 # Además hay un tope de efectos vivos a la vez para peleas con muchos enemigos.
-const MAX_LIVE_EFFECTS := 24
-const MAX_POOLED := 32
+const MAX_LIVE_EFFECTS := 36
+const MAX_POOLED := 44
 var _live_effects: int = 0
 var _pool: Array[CPUParticles2D] = []
 
@@ -337,19 +340,81 @@ func _spawn_ink_drops(global_pos: Vector2, strength: float, direction: Vector2) 
 	p.emitting = false
 	p.one_shot = true
 	p.explosiveness = 1.0
-	p.amount = int(6 + 5 * strength)
-	p.lifetime = 0.55
+	p.amount = int(10 + 8 * strength)
+	p.lifetime = 0.6
 	var dir: Vector2 = direction.normalized() if direction.length() > 0.01 else Vector2.RIGHT
 	p.direction = Vector2(dir.x, -0.45).normalized()
 	p.spread = 38.0
 	p.gravity = Vector2(0, 520)
-	p.initial_velocity_min = 140.0 * strength
-	p.initial_velocity_max = 320.0 * strength
-	p.scale_amount_min = 1.6
-	p.scale_amount_max = 3.4 * minf(strength, 1.5)
+	p.initial_velocity_min = 220.0 * strength
+	p.initial_velocity_max = 520.0 * strength
+	p.scale_amount_min = 3.0
+	p.scale_amount_max = 6.5 * minf(strength, 1.5)
 	p.color = Color(0.1, 0.07, 0.05, 0.95)
 	var fade := Gradient.new()
 	fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.9), Color(1, 1, 1, 0)])
+	p.color_ramp = fade
+	p.emitting = true
+	_release_after(p, p.lifetime + 0.2)
+
+
+# --- Escombros: trocitos oscuros de tierra y corteza que saltan en la dirección del golpe y caen con peso.
+func _spawn_debris(global_pos: Vector2, strength: float, direction: Vector2) -> void:
+	var root := get_tree().current_scene
+	if root == null or not _effect_slot_free():
+		return
+	var p := _acquire()
+	p.global_position = global_pos
+	p.z_index = 98
+	p.emitting = false
+	p.one_shot = true
+	p.explosiveness = 1.0
+	p.amount = int(8 + 8 * strength)
+	p.lifetime = 0.8
+	var dir: Vector2 = direction.normalized() if direction.length() > 0.01 else Vector2.RIGHT
+	p.direction = Vector2(dir.x, -0.7).normalized()
+	p.spread = 55.0
+	p.gravity = Vector2(0, 900)
+	p.initial_velocity_min = 260.0 * strength
+	p.initial_velocity_max = 620.0 * strength
+	p.angular_velocity_min = -540.0
+	p.angular_velocity_max = 540.0
+	p.angle_min = 0.0
+	p.angle_max = 360.0
+	p.scale_amount_min = 5.0
+	p.scale_amount_max = 11.0
+	p.color = Color(0.22, 0.17, 0.12, 1.0)
+	var fade := Gradient.new()
+	fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
+	p.color_ramp = fade
+	p.emitting = true
+	_release_after(p, p.lifetime + 0.2)
+
+
+# --- Estela de polvo: nube baja que queda atrás de alguien que sale despedido (llámala cada ~0.05 s mientras se desliza).
+# direction = hacia dónde se desliza el personaje (1 derecha, -1 izquierda).
+func skid_dust(global_pos: Vector2, direction: float, strength: float = 1.0) -> void:
+	var root := get_tree().current_scene
+	if root == null or not _effect_slot_free():
+		return
+	var p := _acquire()
+	p.global_position = global_pos + Vector2(-direction * 20.0, -4.0)
+	p.z_index = 70
+	p.emitting = false
+	p.one_shot = true
+	p.explosiveness = 0.8
+	p.amount = int(4 + 3 * strength)
+	p.lifetime = 0.55
+	p.direction = Vector2(-direction, -0.35).normalized()
+	p.spread = 35.0
+	p.gravity = Vector2(0, -20)
+	p.initial_velocity_min = 40.0 * strength
+	p.initial_velocity_max = 130.0 * strength
+	p.scale_amount_min = 8.0
+	p.scale_amount_max = 17.0 * strength
+	p.color = Color(0.55, 0.5, 0.42, 0.5)
+	var fade := Gradient.new()
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0.8), Color(1, 1, 1, 0)])
 	p.color_ramp = fade
 	p.emitting = true
 	_release_after(p, p.lifetime + 0.2)
@@ -366,18 +431,18 @@ func _spawn_shockwave(global_pos: Vector2, strength: float) -> void:
 	p.emitting = false
 	p.one_shot = true
 	p.explosiveness = 1.0
-	p.amount = 18
-	p.lifetime = 0.4
+	p.amount = 28
+	p.lifetime = 0.5
 	p.direction = Vector2.RIGHT
 	p.spread = 180.0
 	p.gravity = Vector2.ZERO
-	p.initial_velocity_min = 170.0 * strength
-	p.initial_velocity_max = 190.0 * strength
-	p.damping_min = 160.0
-	p.damping_max = 190.0
+	p.initial_velocity_min = 300.0 * strength
+	p.initial_velocity_max = 340.0 * strength
+	p.damping_min = 300.0
+	p.damping_max = 340.0
 	# Aplastado en horizontal: se lee como un anillo sobre el piso, no como una explosión esférica.
-	p.scale_amount_min = 3.0
-	p.scale_amount_max = 4.0
+	p.scale_amount_min = 6.0
+	p.scale_amount_max = 9.0
 	p.color = Color(0.84, 0.75, 0.52, 0.8)
 	var fade := Gradient.new()
 	fade.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(1, 1, 1, 0)])

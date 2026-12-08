@@ -17,6 +17,7 @@ extends SpriteFrames
 ##   frame_feet        → lo mismo pero cuadro por cuadro (nombre → lista de Vector2). Para la muerte (el cuerpo cae al
 ##                       suelo) y para hojas con cuadros recortados de distinto tamaño.
 ##   animation_offset  → corrimiento fino en píxeles de pantalla por animación (X positivo = hacia donde mira).
+##   knockdown_start_frame → cuadro de "death" desde el que empieza la caída (solo se usa el tramo final)
 ##   knockdown_frame   → cuadro de la animación "death" en que queda en el suelo al caer por un golpe fuerte
 ##                       (cae hasta ese cuadro y se levanta). -1 = la mitad de la animación.
 ##
@@ -45,6 +46,13 @@ extends SpriteFrames
 	set(value):
 		frame_feet = value
 		emit_changed()
+## Tamaño cuadro por cuadro (nombre → lista de números, 1 = igual), multiplicado sobre animation_scale. Sirve para
+## animaciones donde el personaje CRECE o se encoge (ej. "transform" de la bruja: empieza del tamaño de la vieja y
+## termina del tamaño del monstruo). Si la lista es más corta que la animación, los cuadros que faltan usan el último valor.
+@export var frame_scale: Dictionary = {}:
+	set(value):
+		frame_scale = value
+		emit_changed()
 ## Corrimiento fino en píxeles de pantalla por animación (nombre → Vector2). X positivo = hacia donde mira.
 @export var animation_offset: Dictionary = {}:
 	set(value):
@@ -52,6 +60,14 @@ extends SpriteFrames
 		emit_changed()
 ## Cuadro de "death" en que el personaje queda en el suelo al caer por un golpe fuerte (-1 = la mitad).
 @export var knockdown_frame: int = -1
+## Cuadro de la animación "death" desde el que EMPIEZA la caída por un golpe muy fuerte (-1 = automático: la mitad del camino
+## hasta knockdown_frame). Solo se usa la parte final de "death" (caer de espaldas y quedar en el suelo): no se ve como morir.
+## Al levantarse, los cuadros se reproducen al revés hasta este mismo cuadro.
+@export var knockdown_start_frame: int = -1
+## ENEMIGOS: cuadro de la animación "attack" en que el golpe pega (-1 = el tercero, como siempre).
+## Los cuadros anteriores se reparten en la preparación y los siguientes en la recuperación; así un ataque puede
+## tener 4 cuadros (preparación, preparación, golpe, recuperación) o muchos más (ej. el cuervo).
+@export var attack_contact_frame: int = -1
 ## AJUSTE ANTIGUO (solo si sprite_scale es 0): alto en pantalla (px) de la figura de pie.
 @export_range(0.0, 900.0, 1.0, "or_greater") var character_height: float = 0.0:
 	set(value):
@@ -73,9 +89,19 @@ func uses_editor_pose() -> bool:
 	return sprite_scale > 0.0
 
 
-## Escala final de una animación (sprite_scale × animation_scale).
-func pose_scale(animation: StringName) -> float:
-	return sprite_scale * scale_of(animation)
+## Escala final de una animación (sprite_scale × animation_scale × frame_scale del cuadro, si lo hay).
+func pose_scale(animation: StringName, frame: int = -1) -> float:
+	return sprite_scale * scale_of(animation) * frame_scale_of(animation, frame)
+
+
+## Multiplicador de tamaño de un cuadro (frame_scale). 1 si la animación no lo tiene.
+func frame_scale_of(animation: StringName, frame: int) -> float:
+	if frame < 0:
+		return 1.0
+	var list: Variant = frame_scale.get(String(animation), null)
+	if not (list is Array or list is PackedFloat32Array or list is PackedFloat64Array) or list.size() == 0:
+		return 1.0
+	return float(list[mini(frame, list.size() - 1)])
 
 
 ## Pies de una animación en píxeles del cuadro (o el centro de abajo del cuadro si no hay valor).

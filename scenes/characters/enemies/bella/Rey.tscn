@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/phased_boss.gd" id="1_ai"]
+[ext_resource type="Script" path="res://scenes/characters/player/hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Script" path="res://scripts/systems/health_component.gd" id="3_health"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/Rey/rey-actions.tres" id="4_frames"]
+[ext_resource type="Script" path="res://scripts/characters/boss_phase.gd" id="5_phase"]
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(64, 24)
+
+[sub_resource type="RectangleShape2D" id="HurtShape"]
+size = Vector2(110, 220)
+
+[sub_resource type="RectangleShape2D" id="HitShape"]
+size = Vector2(130, 120)
+
+[sub_resource type="CircleShape2D" id="DetectShape"]
+radius = 420.0
+
+[sub_resource type="Resource" id="F1"]
+script = ExtResource("5_phase")
+title = "EL REY · Señor de la cacería"
+size_scale = 1.35
+
+[sub_resource type="Resource" id="F2"]
+script = ExtResource("5_phase")
+health_at = 0.5
+title = "EL REY LUJURIOSO · El que tomó lo que dormía"
+size_scale = 1.6
+tint = Color(1, 0.7, 0.74, 1)
+transform_tint = Color(1.7, 0.35, 0.5, 1)
+smoke_color = Color(0.35, 0.02, 0.12, 0.85)
+speed_multiplier = 1.2
+damage_multiplier = 1.3
+reach_multiplier = 1.25
+charge_every = 2
+presentation_text = "La corona pesa menos que el deseo."
+lines = Array[String](["El cuento dice que el rey «recogió los frutos del amor» mientras ella dormía. El cuento usa palabras bonitas para lo que no las tiene.", "Rey-Era mía la cacería. Era mío el bosque. Todo lo que duerme en mis tierras es mío.", "Elliot-Nada de lo que duerme te pertenece."])
+
+[node name="Rey" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_ai")
+faces_right_by_default = true
+speed = 80.0
+attack_damage = 34
+attack_range = 160.0
+impact_resistance = 0.7
+block_chance = 0.1
+damage_taken_scale = 4.0
+melee_range = 160.0
+charge_range = 280.0
+phases = Array[ExtResource("5_phase")]([SubResource("F1"), SubResource("F2")])
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("4_frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("BodyShape")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("2_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -110)
+shape = SubResource("HurtShape")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(60, -80)
+shape = SubResource("HitShape")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 2600
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("DetectShape")

@@ -19,6 +19,10 @@ const PATHS := {
 		Vector2(117, 220), Vector2(137, 215), Vector2(157, 208), Vector2(165, 200), Vector2(158, 193),
 		Vector2(143, 188), Vector2(127, 183), Vector2(110, 177), Vector2(107, 170), Vector2(120, 165),
 		Vector2(140, 162), Vector2(157, 157), Vector2(162, 148)],
+	# Cuento III · La Bella Durmiente (castillo entre rosales): el sendero de puntos hasta la entrada del castillo.
+	3: [Vector2(118, 252), Vector2(112, 241), Vector2(124, 233), Vector2(144, 227), Vector2(150, 218),
+		Vector2(136, 210), Vector2(122, 203), Vector2(128, 195), Vector2(145, 188), Vector2(155, 179),
+		Vector2(151, 169), Vector2(150, 158)],
 }
 ## Cuento de esta tarjeta (elige el camino de PATHS).
 var story: int = 1:

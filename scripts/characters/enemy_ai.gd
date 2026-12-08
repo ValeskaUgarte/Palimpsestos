@@ -26,7 +26,9 @@ extends CharacterBody2D
 @export_range(0.0, 1.0, 0.05) var block_chance: float = 0.0
 @export_range(0.0, 1.0, 0.05) var block_damage_factor: float = 0.2
 ## Probabilidad (0 a 1) de caer al suelo al recibir el remate de un combo (cae, se queda un momento y se levanta).
-@export_range(0.0, 1.0, 0.05) var knockdown_chance: float = 0.0
+## Probabilidad de caer de espaldas con el GOLPE PODEROSO (el que se carga al pegar): 1 = siempre. Los enemigos con
+## impact_resistance de 0.75 o más (jefes) nunca caen. Para la caída se usa solo el tramo final de su animación "death".
+@export_range(0.0, 1.0, 0.05) var knockdown_chance: float = 1.0
 ## true = no persigue ni ataca hasta que una escena lo despierte (engage). Para encuentros con diálogo antes de la pelea.
 @export var dormant: bool = false
 ## true = cada golpe alcanza a UNA sola víctima (el objetivo actual si está en la zona; si no, el primero que toque).
@@ -42,6 +44,45 @@ extends CharacterBody2D
 var _patrol_home: float = NAN
 var _patrol_target: float = NAN
 var _patrol_wait: float = 0.0
+
+## --- Espacio entre cuerpos: el enemigo se planta junto a quien ataca, sin taparlo (ver CombatSpacing) ---
+## Espacio (px) que deja entre su dibujo y el del rival al plantarse. Más alto = más separados.
+@export var combat_spacing_gap: float = 14.0
+## Cuánto sobresale su dibujo por DELANTE de los pies (px). 0 = se mide solo del dibujo en reposo (idle).
+@export var body_front_override: float = 0.0
+## Cuánto sobresale su dibujo por DETRÁS de los pies (px). 0 = se mide solo.
+@export var body_back_override: float = 0.0
+## true = su zona de daño (Hurtbox) cubre el dibujo visible y su golpe (Hitbox) llega hasta el rival que tiene delante.
+## Apágalo si prefieres dibujar a mano esas cajas en el editor.
+@export var fit_combat_boxes: bool = true
+## Hasta dónde llega su golpe por delante de su dibujo (px). Sube esto si el enemigo se queda pegando al aire.
+@export var strike_reach_beyond_body: float = 60.0
+## Tolerancia (px) para empezar a atacar un poco antes de llegar a su puesto exacto.
+@export var attack_slack: float = 24.0
+## Diferencia de profundidad (Y) máxima para que pueda golpear.
+@export var attack_lane_depth: float = 70.0
+
+## --- Empuje de los golpes que recibe (px/s; la distancia recorrida es velocidad² / (2 × fricción)) ---
+## Golpe normal: casi sin empuje (solo los golpes fuertes mandan lejos).
+@export var knockback_light: float = 120.0
+## Golpe fuerte (remate del combo): sale despedido lejos. La patada empuja el 80 % de esto.
+@export var knockback_heavy: float = 980.0
+## Qué tan rápido se frena el deslizamiento. Más bajo = resbala más lejos.
+@export var knockback_friction: float = 1400.0
+## Inclinación (radianes) del cuerpo al recibir un golpe normal / fuerte, para que la reacción se lea.
+@export var hit_lean_light: float = 0.0
+@export var hit_lean_heavy: float = 0.17
+
+var _body_front: float = 0.0
+var _body_back: float = 0.0
+var _body_measured: bool = false
+var _hurt_body_x: float = 0.0
+var _hurt_fitted: bool = false
+var _hurt_center_offset: float = 0.0
+var _slide_fx_clock: float = 0.0
+var _lean_tween: Tween = null
+var _extents_by_facing: Dictionary = {}   # +1/-1 -> Vector2(delante, detrás) medidos mirando a ese lado
+var _last_hit_push: float = 0.0   # velocidad (con signo) del último golpe recibido: se usa también al morir
 
 @onready var visual: AnimatedSprite2D = $Visual
 @onready var hitbox_shape: CollisionShape2D = $Hitbox/CollisionShape2D
@@ -69,9 +110,12 @@ var _attack_generation: int = 0
 var _attack_is_heavy: bool = false
 var _rushing: bool = false          # embestida al despertar (engage): corre hacia el jugador
 var _guard_left: float = 0.0        # tiempo que mantiene la guardia tras bloquear
+var _down_start: int = 0            # cuadro de "death" desde el que empieza la caída (solo el tramo final)
 var _down_phase: int = 0            # 0 de pie · 1 cayendo · 2 en el suelo · 3 levantándose
 var _down_timer: float = 0.0
 var _down_frame: int = 0
+## Animación que usa el próximo ataque (un jefe puede cambiarla, p. ej. la embestida "dash" de la vieja).
+var attack_clip: StringName = &"attack"
 
 func _ready() -> void:
 	_walkable_path = get_parent().get_node_or_null("WalkablePath")
@@ -95,6 +139,106 @@ func _ready() -> void:
 	detection_shape.shape = detection_shape.shape.duplicate()
 	if detection_shape.shape is CircleShape2D:
 		detection_shape.shape.radius = detection_radius
+	# Diferido: espera a que el nivel termine de colocar y dimensionar a los actores (level.gd, stage.gd, enemy.gd).
+	call_deferred("_setup_combat_body")
+
+# Mide el cuerpo visible en reposo y ajusta las cajas de combate. Se llama una vez, diferido desde _ready.
+func _setup_combat_body() -> void:
+	if _dead or not is_inside_tree() or visual == null:
+		return
+	var original_facing: float = _facing_sign
+	# Se mide mirando a cada lado: si el dibujo está corrido a mano en el editor (el Ranger de la escena 1 está ~390 px
+	# desplazado de sus pies) no se espeja igual que los pies, y delante/detrás cambian según hacia dónde mire.
+	for sign_value in [1.0, -1.0]:
+		_facing_sign = sign_value
+		var front: float = body_front_override
+		var back: float = body_back_override
+		if front <= 0.0 or back <= 0.0:
+			var measured: Vector2 = CombatSpacing.measure_body(self, visual, Callable(self, "_align_for_measure"), sign_value)
+			if measured != Vector2.ZERO:
+				front = front if front > 0.0 else measured.x
+				back = back if back > 0.0 else measured.y
+		_extents_by_facing[sign_value] = Vector2(front if front > 0.0 else CombatSpacing.DEFAULT_EXTENT, back if back > 0.0 else CombatSpacing.DEFAULT_EXTENT)
+	_facing_sign = original_facing
+	_apply_flip()
+	var current: Vector2 = _extents_by_facing[1.0 if original_facing >= 0.0 else -1.0]
+	_body_front = current.x
+	_body_back = current.y
+	_body_measured = true
+	if fit_combat_boxes:
+		_fit_combat_boxes()
+
+# Coloca el sprite como en reposo, solo para medirlo (CombatSpacing.measure_body lo restaura enseguida).
+func _align_for_measure() -> void:
+	_apply_flip()
+	_apply_frame_alignment()
+
+# Lo que se ve es lo que se golpea: la Hurtbox cubre el dibujo y el golpe del enemigo llega hasta el rival que tiene delante.
+# Solo AGRANDA (nunca encoge) lo que ya estaba dibujado a mano, así no pisa los ajustes del editor.
+func _fit_combat_boxes() -> void:
+	var body_x: float = ground_position().x - global_position.x
+	var hurt_node := $Hurtbox/CollisionShape2D as CollisionShape2D
+	if hurt_node != null and hurt_node.shape is RectangleShape2D:
+		var hurt_rect := (hurt_node.shape as RectangleShape2D).duplicate() as RectangleShape2D
+		var wanted: float = (_body_front + _body_back) * 0.92
+		if hurt_rect.size.x < wanted:
+			hurt_rect.size.x = wanted
+		hurt_node.shape = hurt_rect
+		_hurt_body_x = body_x
+		# El centro del dibujo no coincide con los pies (el hocico sobresale más que la cola): la caja lo sigue al girar.
+		_hurt_center_offset = (_body_front - _body_back) * 0.5
+		_hurt_fitted = true
+		_sync_hurtbox_side()
+	var strike_node := $Hitbox/CollisionShape2D as CollisionShape2D
+	if strike_node != null and strike_node.shape is RectangleShape2D:
+		var current_center: float = absf($Hitbox.position.x)
+		var current_half: float = (strike_node.shape as RectangleShape2D).size.x * 0.5
+		var inner: float = minf(current_center - current_half, maxf(_body_front - 90.0, 0.0))
+		var outer: float = maxf(current_center + current_half, _body_front + strike_reach_beyond_body)
+		# También debe llegar hasta donde se planta (attack_range clásico + tolerancia), descontando el medio cuerpo del rival.
+		outer = maxf(outer, attack_range + attack_slack - 30.0)
+		var strike_rect := (strike_node.shape as RectangleShape2D).duplicate() as RectangleShape2D
+		strike_rect.size.x = maxf(outer - inner, 40.0)
+		strike_node.shape = strike_rect
+		strike_node.position.x = body_x
+		$Hitbox.position.x = (inner + outer) * 0.5 * _facing_sign
+
+# La caja de daño sigue al dibujo cuando el enemigo se da vuelta.
+func _sync_hurtbox_side() -> void:
+	if not _hurt_fitted:
+		return
+	var hurt_node := $Hurtbox/CollisionShape2D as CollisionShape2D
+	if hurt_node != null:
+		hurt_node.position.x = _hurt_body_x + _hurt_center_offset * _facing_sign
+
+## Cuánto sobresale su dibujo hacia el lado donde está `world_x` (delante o detrás, según hacia dónde mira ahora).
+func combat_extent_toward(world_x: float) -> float:
+	if not _body_measured:
+		return CombatSpacing.DEFAULT_EXTENT * maxf(size_multiplier, 1.0)
+	var toward: float = signf(world_x - ground_position().x)
+	var extents: Vector2 = _extents_by_facing.get(_facing_sign, Vector2(_body_front, _body_back))
+	if toward == 0.0 or toward == _facing_sign:
+		return extents.x
+	return extents.y
+
+## Distancia (en X, entre pies) a la que se planta frente a `target`: sin taparlo, o el alcance clásico si es mayor.
+func engage_distance_to(target: Node2D) -> float:
+	return maxf(CombatSpacing.min_distance(self, target), attack_range)
+
+# Mueve respetando el espacio entre cuerpos (no se mete dentro de nadie y se separa si empezó solapado).
+func _spacing_slide() -> void:
+	velocity.x = CombatSpacing.adjust_velocity_x(self, velocity.x, get_physics_process_delta_time())
+	move_and_slide()
+
+# Si quería cruzar y alguien le cierra el paso (Elliot delante de Jhon), ataca a ese en vez de quedarse parado empujando.
+func _retarget_if_blocked() -> void:
+	if not is_instance_valid(player):
+		return
+	var direction: float = signf(player.ground_position().x - ground_position().x)
+	var blocker: Node2D = CombatSpacing.blocker_toward(self, direction)
+	if blocker != null and blocker != player:
+		if absf(blocker.ground_position().x - ground_position().x) < absf(player.ground_position().x - ground_position().x):
+			player = blocker
 
 func _play_animation(animation: StringName) -> void:
 	# Ranura sin sprites todavía (0 frames): usa la de respaldo (run -> walk -> idle, hurt -> idle...).
@@ -166,7 +310,8 @@ func _physics_process(delta: float) -> void:
 		_update_down(delta)
 		move_and_slide()
 		_stick_to_path()
-		knockback = knockback.move_toward(Vector2.ZERO, 700.0 * delta)
+		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * 0.8 * delta)
+		_update_slide_fx(delta)
 		return
 	if _guard_left > 0.0:
 		_guard_left -= delta
@@ -183,32 +328,43 @@ func _physics_process(delta: float) -> void:
 		_play_locomotion("idle")
 		move_and_slide()
 		_stick_to_path()
-		knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 		return
 	# Su objetivo cayó (un aliado muerto): pasa a otro miembro del grupo que tenga cerca.
 	if is_instance_valid(player) and _is_unavailable(player):
 		player = _next_target(player, detection_radius)
 	if not is_attacking and _stagger_left <= 0.0 and _guard_left <= 0.0:
 		if is_instance_valid(player):
-			var destination: Vector2 = player.ground_position()
-			var displacement: Vector2 = destination - ground_position()
+			# Si alguien del grupo le cierra el paso hacia su objetivo, pelea con ese (si no, se quedaba caminando en el
+			# sitio, frenado por la separación de cuerpos: le pasaba al Rey grande con los compañeros delante).
+			_retarget_if_blocked()
+			var displacement: Vector2 = player.ground_position() - ground_position()
 			if absf(displacement.x) > 2.0:
 				_face(displacement.x)
-			if displacement.length() <= attack_range:
+			# Se planta a la distancia en que su dibujo y el del rival quedan juntos pero sin taparse.
+			var engage_x: float = engage_distance_to(player)
+			var close_x: float = absf(displacement.x)
+			if close_x <= engage_x + attack_slack and absf(displacement.y) <= attack_lane_depth:
 				_rushing = false
-			if displacement.length() > attack_range:
-				var running: bool = _rushing or (run_distance > 0.0 and displacement.length() > run_distance)
-				velocity += displacement.normalized() * speed * (run_speed_multiplier if running else 1.0)
-				_play_locomotion("run" if running else "walk")
-			elif can_attack:
-				_attack()
+				if can_attack:
+					_attack()
+				else:
+					_play_locomotion("idle")
 			else:
-				_play_locomotion("idle")
+				# Avanza solo lo que falta en X (nunca retrocede) y se alinea en profundidad con el rival.
+				var step := Vector2(maxf(close_x - engage_x, 0.0) * signf(displacement.x), displacement.y)
+				if step.length() > 6.0:
+					var running: bool = _rushing or (run_distance > 0.0 and close_x > run_distance)
+					velocity += step.normalized() * speed * (run_speed_multiplier if running else 1.0)
+					_play_locomotion("run" if running else "walk")
+				else:
+					_play_locomotion("idle")
 		else:
 			_patrol(delta)
-	move_and_slide()
+	_spacing_slide()
 	_stick_to_path()
-	knockback = knockback.move_toward(Vector2.ZERO, 900.0 * delta)
+	knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
+	_update_slide_fx(delta)
 
 # Sin objetivo: patrulla (o reposo si patrol_range es 0).
 func _patrol(delta: float) -> void:
@@ -284,6 +440,7 @@ func _face(direction_x: float) -> void:
 	_facing_sign = -1.0 if direction_x < 0.0 else 1.0
 	_apply_flip()
 	$Hitbox.position.x = absf($Hitbox.position.x) * _facing_sign
+	_sync_hurtbox_side()
 
 func _attack() -> void:
 	if _dead or is_attacking:
@@ -296,23 +453,28 @@ func _attack() -> void:
 	if not _attack_is_heavy:
 		_attack_is_heavy = heavy_attack_chance > 0.0 and randf() < heavy_attack_chance
 	var windup: float = attack_windup * (1.9 if _attack_is_heavy else 1.0)
-	_play_animation("attack")
+	_play_animation(attack_clip if SpriteFit.has_clip(visual.sprite_frames, attack_clip) else &"attack")
 	# La pose de contacto permanece durante la ventana activa; no se adelanta
 	# por un ciclo automático ni continúa golpeando durante la recuperación.
 	visual.pause()
 	visual.frame = 0
+	# Cuadro del golpe (CharacterFrames.attack_contact_frame; por defecto el tercero). Con 4 cuadros queda como siempre:
+	# 0 y 1 = preparación, 2 = golpe, 3 = recuperación. Con más cuadros, se reparten en el mismo tiempo.
+	var frame_count: int = maxi(visual.sprite_frames.get_frame_count(visual.animation), 1)
+	var contact: int = 2
+	if visual.sprite_frames is CharacterFrames and (visual.sprite_frames as CharacterFrames).attack_contact_frame >= 0:
+		contact = (visual.sprite_frames as CharacterFrames).attack_contact_frame
+	contact = clampi(contact, 0, frame_count - 1)
 	if _attack_is_heavy:
 		# Aviso del golpe fuerte: destello amarillo. Es el momento de bloquear (L / RT) o apartarse.
 		visual.modulate = Color(1.0, 0.85, 0.35) if GamePreferences.flashes else Color.WHITE
 		AudioLandscape.cue(&"swing", ground_position())
-	await get_tree().create_timer(windup * 0.5, false).timeout
-	if _dead or generation != _attack_generation or not is_inside_tree():
-		return
-	visual.frame = 1
-	await get_tree().create_timer(windup * 0.5, false).timeout
-	if _dead or generation != _attack_generation or not is_inside_tree():
-		return
-	visual.frame = 2
+	for windup_frame in range(contact):
+		visual.frame = windup_frame
+		await get_tree().create_timer(windup / maxf(float(contact), 1.0), false).timeout
+		if _dead or generation != _attack_generation or not is_inside_tree():
+			return
+	visual.frame = contact
 	if _attack_is_heavy:
 		visual.modulate = Color.WHITE
 	AudioLandscape.cue(&"attack", ground_position())
@@ -329,10 +491,18 @@ func _attack() -> void:
 	if _dead or generation != _attack_generation or not is_inside_tree():
 		return
 	hitbox_shape.set_deferred("disabled", true)
-	visual.frame = 3
-	await get_tree().create_timer(0.20, false).timeout
-	if _dead or generation != _attack_generation or not is_inside_tree():
-		return
+	# Recuperación: los cuadros que siguen al golpe (con 4 cuadros, solo el último durante 0,2 s).
+	var recovery_frames: int = frame_count - 1 - contact
+	var recovery_time: float = maxf(0.20, recovery_frames * 0.06)
+	if recovery_frames <= 0:
+		await get_tree().create_timer(recovery_time, false).timeout
+		if _dead or generation != _attack_generation or not is_inside_tree():
+			return
+	for recovery_frame in range(contact + 1, frame_count):
+		visual.frame = recovery_frame
+		await get_tree().create_timer(recovery_time / float(recovery_frames), false).timeout
+		if _dead or generation != _attack_generation or not is_inside_tree():
+			return
 	visual.speed_scale = 1.0
 	is_attacking = false
 	_attack_is_heavy = false
@@ -400,7 +570,8 @@ func _next_target(exclude: Node2D, max_distance: float) -> Node2D:
 				best = actor
 	return best if best != null else fallback
 
-func receive_combat_hit(amount: int, from_position: Vector2, finisher: bool = false) -> void:
+## power: 1 = golpe normal, 1.6 = patada, 2 = remate del combo, 3 = GOLPE PODEROSO cargado (solo este derriba).
+func receive_combat_hit(amount: int, from_position: Vector2, finisher: bool = false, power: float = 1.0) -> void:
 	if _down_phase > 0:
 		# En el suelo los golpes pasan muy debilitados (no se le puede rematar sin fin).
 		take_damage(maxi(1, amount / 4), from_position)
@@ -412,19 +583,33 @@ func receive_combat_hit(amount: int, from_position: Vector2, finisher: bool = fa
 	if not is_attacking and block_chance > 0.0 and randf() < block_chance:
 		_block_hit(amount, from_position)
 		return
+	var strong: bool = finisher or power >= 1.5
+	var powerful: bool = power >= 2.5
+	var response: float = 1.0 - impact_resistance
+	var push_direction: float = 0.0
+	if from_position != Vector2.INF:
+		push_direction = signf(ground_position().x - from_position.x)
+		if is_zero_approx(push_direction):
+			push_direction = -_facing_sign
+	var push: float = knockback_light
+	if powerful:
+		push = knockback_heavy
+	elif finisher:
+		push = knockback_heavy * 0.4
+	elif strong:
+		push = knockback_heavy * 0.25
+	# Se guarda antes de aplicar el daño: si este golpe lo mata, la muerte también lo lanza hacia atrás.
+	_last_hit_push = push_direction * push * response
 	take_damage(amount, from_position)
 	if _dead:
 		return
-	if finisher and knockdown_chance > 0.0 and randf() < knockdown_chance:
+	if powerful and knockdown_chance > 0.0 and impact_resistance < 0.75 and randf() < knockdown_chance:
 		_begin_down(from_position)
 		return
-	var response: float = 1.0 - impact_resistance
-	_stagger_left = maxf(_stagger_left, (0.22 if finisher else 0.09) * response)
+	_stagger_left = maxf(_stagger_left, (0.5 if powerful else (0.28 if finisher else (0.2 if strong else 0.1))) * response)
 	if from_position != Vector2.INF:
-		var direction: float = signf(ground_position().x - from_position.x)
-		if is_zero_approx(direction):
-			direction = -_facing_sign
-		knockback = Vector2(direction * (320.0 if finisher else 190.0) * response, 0)
+		knockback = Vector2(_last_hit_push, 0)
+	_hit_lean(push_direction, strong)
 	if finisher and impact_resistance < 0.75 and is_attacking:
 		# El token invalida TODOS los awaits del ataque anterior.
 		_attack_generation += 1
@@ -442,6 +627,32 @@ func receive_combat_hit(amount: int, from_position: Vector2, finisher: bool = fa
 		_play_hurt()
 		if _hurt_hold <= 0.0:
 			_play_animation("hurt")
+
+# Inclina el cuerpo hacia atrás al recibir el golpe y lo devuelve a su sitio: la reacción se lee aunque no haya
+# animación "hurt" dibujada. Más inclinación cuanto más fuerte el golpe.
+func _hit_lean(direction: float, strong: bool) -> void:
+	if _dead or visual == null or direction == 0.0:
+		return
+	var lean: float = (hit_lean_heavy if strong else hit_lean_light) * (1.0 - impact_resistance)
+	if lean <= 0.001:
+		return
+	if _lean_tween != null and _lean_tween.is_valid():
+		_lean_tween.kill()
+	visual.rotation = lean * direction
+	_lean_tween = create_tween()
+	_lean_tween.tween_property(visual, "rotation", 0.0, 0.3 if strong else 0.17).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+# Mientras sale despedido deja una estela de polvo sobre el suelo.
+func _update_slide_fx(delta: float) -> void:
+	if _dead:
+		return
+	if absf(knockback.x) < 360.0:
+		_slide_fx_clock = 0.0
+		return
+	_slide_fx_clock -= delta
+	if _slide_fx_clock <= 0.0:
+		_slide_fx_clock = 0.05
+		CombatFX.skid_dust(ground_position(), signf(knockback.x), clampf(absf(knockback.x) / 700.0, 0.6, 1.6))
 
 func _block_hit(amount: int, from_position: Vector2) -> void:
 	if from_position != Vector2.INF:
@@ -478,13 +689,20 @@ func _begin_down(from_position: Vector2) -> void:
 	if visual.sprite_frames is CharacterFrames and (visual.sprite_frames as CharacterFrames).knockdown_frame >= 0:
 		target = (visual.sprite_frames as CharacterFrames).knockdown_frame
 	_down_frame = clampi(target, 1, count - 1)
+	# Solo el tramo final de "death": empieza a mitad de camino (o en knockdown_start_frame), no desde que está de pie.
+	var start: int = _down_frame / 2
+	if visual.sprite_frames is CharacterFrames and (visual.sprite_frames as CharacterFrames).knockdown_start_frame >= 0:
+		start = (visual.sprite_frames as CharacterFrames).knockdown_start_frame
+	_down_start = clampi(start, 0, _down_frame - 1)
 	_down_phase = 1
 	_hurt_hold = 0.0
 	if from_position != Vector2.INF:
-		knockback = Vector2(signf(ground_position().x - from_position.x) * 340.0, 0.0)
+		knockback = Vector2(signf(ground_position().x - from_position.x) * knockback_heavy * 0.9, 0.0)
 	_play_animation(&"death")
+	visual.set_frame_and_progress(_down_start, 0.0)
+	_apply_frame_alignment()
 	visual.speed_scale = 1.6
-	CombatFX.hit_impact(ground_position() + Vector2(0, -120), 1.4)
+	CombatFX.hit_impact(ground_position() + Vector2(0, -120), 1.8)
 
 func _update_down(delta: float) -> void:
 	match _down_phase:
@@ -500,7 +718,7 @@ func _update_down(delta: float) -> void:
 				visual.speed_scale = 1.8
 				visual.play_backwards(&"death")
 		3:
-			if visual.frame <= 0 or not visual.is_playing():
+			if visual.frame <= _down_start or not visual.is_playing():
 				_down_phase = 0
 				visual.speed_scale = 1.0
 				can_attack = true
@@ -520,7 +738,8 @@ func take_damage(amount: int, from_position: Vector2 = Vector2.INF) -> void:
 	var flash: int = _flash_generation
 	visual.modulate = Color(1, 0.45, 0.38) if GamePreferences.flashes else Color.WHITE
 	if from_position != Vector2.INF:
-		knockback = (ground_position() - from_position).normalized() * 220.0
+		var away: float = signf(ground_position().x - from_position.x)
+		knockback = Vector2((away if away != 0.0 else -_facing_sign) * knockback_light, 0.0)
 	await get_tree().create_timer(0.12, false).timeout
 	if not _dead and flash == _flash_generation:
 		visual.modulate = Color.WHITE
@@ -535,6 +754,17 @@ func _on_player_lost(body: Node2D) -> void:
 		var next_target: Node2D = _next_target(body, detection_radius)
 		player = next_target if next_target != body else null
 
+# El golpe que lo mata lo manda hacia atrás (un deslizamiento corto, frenado al final); sin él moría clavado en su sitio.
+func _launch_on_death() -> void:
+	if absf(_last_hit_push) < 60.0 or not is_inside_tree():
+		return
+	var distance: float = clampf(_last_hit_push * _last_hit_push / (2.0 * knockback_friction) * 0.55, 0.0, 220.0)
+	if distance < 12.0:
+		return
+	var slide := create_tween()
+	slide.tween_property(self, "global_position:x", global_position.x + signf(_last_hit_push) * distance, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	CombatFX.skid_dust(ground_position(), signf(_last_hit_push), clampf(distance / 120.0, 0.7, 1.6))
+
 func _on_died() -> void:
 	if _dead:
 		return
@@ -545,6 +775,7 @@ func _on_died() -> void:
 	is_attacking = false
 	remove_from_group("enemy")
 	set_physics_process(false)
+	_launch_on_death()
 	hitbox_shape.set_deferred("disabled", true)
 	$Hurtbox/CollisionShape2D.set_deferred("disabled", true)
 	$CollisionShape2D.set_deferred("disabled", true)

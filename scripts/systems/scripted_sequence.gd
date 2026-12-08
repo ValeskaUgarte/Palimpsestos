@@ -298,7 +298,12 @@ func _shake(seconds: float, strength: float) -> void:
 
 # Caída al suelo: los personajes jugables usan su animación "death" (sin morir); los demás se tumban hacia atrás.
 func _fall(actor: Node2D) -> void:
-	if actor.has_method("play_cutscene_animation") and bool(actor.call("play_cutscene_animation", &"death")):
+	# Primero "desmayo" (el despertar al revés: se desploma), si el personaje lo tiene; si no, "death".
+	for clip in [&"desmayo", &"death"]:
+		if actor.has_method("play_cutscene_animation") and bool(actor.call("play_cutscene_animation", clip)):
+			return
+	var motion := actor.get_node_or_null("Motion")
+	if motion != null and motion.has_method("play_scene_clip") and bool(motion.call("play_scene_clip", &"desmayo")):
 		return
 	var sprite := actor.get_node_or_null("Motion") as Node2D
 	if sprite == null:

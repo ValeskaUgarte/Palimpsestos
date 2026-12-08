@@ -15,7 +15,9 @@ extends Control
 
 const STORY_TITLE := "Cuento I · Caperucita Roja"
 ## Título de cada cuento que ya tiene escenas (GameSession.PARTS con "story").
-const STORY_TITLES := {1: "Cuento I · Caperucita Roja", 2: "Cuento II · Hansel y Gretel"}
+const STORY_TITLES := {1: "Cuento I · Caperucita Roja", 2: "Cuento II · Hansel y Gretel", 3: "Cuento III · Sol, Luna y Talía"}
+## Nombre corto bajo cada tarjeta de la vista de todos los cuentos.
+const TILE_NAMES := {1: "I · Caperucita Roja", 2: "II · Hansel y Gretel", 3: "III · Sol, Luna y Talía"}
 const STORY_COUNT := 9
 ## Cuento que muestra la vista de cuento (dentro del juego: el que se está jugando).
 var _story: int = 1
@@ -23,6 +25,8 @@ const ACTIVE_TILE := "res://assets/ui/kit/mapa_cuento1.png"
 const OPEN_TILE := "res://assets/ui/kit/mapa_cuento%d.png"  # %d = 1..9 (cuento desbloqueado)
 const LOCKED_TILE := "res://assets/ui/kit/mapa_bloq%d.png"  # %d = 2..9 (cuento bloqueado)
 const POINT_SIZE := Vector2(30, 30)
+## Tamaño de los puntos del cuento que se ve (más chicos si el cuento tiene muchas escenas, para que no se tapen).
+var _point_size: Vector2 = POINT_SIZE
 
 enum { MODE_STORY, MODE_OVERVIEW }
 
@@ -119,6 +123,7 @@ func _fill_story_view() -> void:
 	_big.progress = StoryTile.overall_progress(_story)
 	var big_marks: Array[float] = []
 	var indexes: Array = GameSession.parts_of_story(_story)
+	_point_size = POINT_SIZE if indexes.size() <= 9 else POINT_SIZE * 0.66
 	for index in indexes:
 		big_marks.append(float(GameSession.PARTS[index].mark))
 	_big.marks = big_marks
@@ -140,11 +145,14 @@ func _build_overview() -> void:
 	for number in range(1, STORY_COUNT + 1):
 		var unlocked: bool = GameSession.story_unlocked(number) or (GameSession.OPEN_ALL_PARTS and not GameSession.parts_of_story(number).is_empty())
 		var tile: Control
-		if number == 1:
-			# El cuento I lleva dibujado el trayecto recorrido (sin los puntos de escena: esos están en su vista de cuento).
+		var playable: bool = unlocked and not GameSession.parts_of_story(number).is_empty()
+		if playable:
+			# Los cuentos que ya se pueden jugar llevan dibujado el trayecto recorrido (sin los puntos de escena: esos
+			# están en su vista de cuento) y su nombre debajo.
 			var first := StoryTile.new()
 			first.texture = load(OPEN_TILE % number) as Texture2D
-			first.progress = StoryTile.overall_progress()
+			first.story = number
+			first.progress = StoryTile.overall_progress(number)
 			tile = first
 		else:
 			var rect := TextureRect.new()
@@ -170,13 +178,26 @@ func _build_overview() -> void:
 		button.focus_entered.connect(_show_story.bind(number))
 		button.mouse_entered.connect(_show_story.bind(number))
 		tile.add_child(button)
+		if TILE_NAMES.has(number) and unlocked:
+			var name_label := Label.new()
+			name_label.text = TILE_NAMES[number]
+			name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			name_label.add_theme_color_override("font_color", UIKit.MENU_TEXT)
+			name_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+			name_label.add_theme_constant_override("outline_size", 6)
+			name_label.add_theme_font_size_override("font_size", 17)
+			name_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+			name_label.offset_top = -34
+			name_label.offset_bottom = -10
+			tile.add_child(name_label)
 		_story_tiles.append({"number": number, "tile": tile, "button": button})
 
 
 func _make_point(index: int, unlocked: bool) -> Dictionary:
 	var marker := Button.new()
-	marker.custom_minimum_size = POINT_SIZE
-	marker.size = POINT_SIZE
+	marker.custom_minimum_size = _point_size
+	marker.size = _point_size
 	marker.focus_mode = Control.FOCUS_ALL
 	marker.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var gold := Color(0.93, 0.78, 0.45) if unlocked else Color(0.4, 0.38, 0.36)
@@ -200,7 +221,7 @@ func _dot_style(color: Color, border: Color, width: int) -> StyleBoxFlat:
 	style.bg_color = color
 	style.border_color = border
 	style.set_border_width_all(width)
-	style.set_corner_radius_all(int(POINT_SIZE.x * 0.5))
+	style.set_corner_radius_all(int(_point_size.x * 0.5))
 	return style
 
 
@@ -294,7 +315,7 @@ func _layout() -> void:
 		_big.size = Vector2(big_w, big_h)
 		for entry in _points:
 			var marker: Button = entry["marker"]
-			marker.position = _big.position + _big.point_at(float(entry["mark"])) - POINT_SIZE * 0.5
+			marker.position = _big.position + _big.point_at(float(entry["mark"])) - _point_size * 0.5
 		return
 	# Cuadrícula de cuentos: 5 arriba y 4 abajo, centradas.
 	var gap := 16.0

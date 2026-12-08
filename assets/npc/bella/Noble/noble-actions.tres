@@ -1,0 +1,38 @@
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/npc/bella/Noble/noble_figura.png" id="1_fig"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="2_cf"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fig")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fig")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fig")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+script = ExtResource("2_cf")
+sprite_scale = 0.2
+animation_feet = {
+"idle": Vector2(381.5, 1534),
+"talk": Vector2(381.5, 1534),
+"walk": Vector2(381.5, 1534)
+}

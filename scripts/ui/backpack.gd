@@ -85,20 +85,26 @@ var _toast_icon: TextureRect = null
 var _toast_name: Label = null
 var _toast_text: Label = null
 var _repeat: Label = null
-## Tarjeta de objetos recogidos: abajo de las barras de cansancio y miedo, en el costado izquierdo.
+## Tarjeta de objetos recogidos: en el costado DERECHO, justo debajo del mapa pequeño y la mochila
+## (el costado izquierdo lo ocupan las barras de vida, energía, miedo y poder).
 const TOAST_SIZE := Vector2(340, 84)
 const TOAST_ICON := 72.0
-const TOAST_LEFT := 30.0
-## Las barras terminan cerca de y=154; la tarjeta empieza justo debajo.
-const TOAST_TOP := 164.0
+## Distancia al borde derecho de la pantalla (la misma que la fila de la mochila).
+const TOAST_RIGHT := 24.0
+## La fila del mapa y la mochila termina en y=88; la tarjeta empieza justo debajo.
+const TOAST_TOP := 100.0
+
+# En celular los íconos de arriba son más grandes (hud.gd, TOUCH_ICON_SCALE): la tarjeta baja lo mismo.
+func _toast_top() -> float:
+	return TOAST_TOP + (22.0 if DisplayServer.is_touchscreen_available() else 0.0)
 ## Cuánto se sube (en píxeles) la tarjeta y el cartel respecto al centro exacto de la pantalla.
 const CENTER_LIFT := 70.0
 ## Alto del cartel de tablero cuando se lee.
 const POSTER_HEIGHT := 340.0
 
 
-## Hallazgo nuevo: tarjeta compacta en el costado izquierdo, debajo de las barras de cansancio y miedo.
-## Si ya lo tenías (una poción, por ejemplo): solo una línea arriba con el total. No tapa la escena.
+## Hallazgo nuevo: tarjeta compacta en el costado derecho, debajo del mapa pequeño y la mochila.
+## Si ya lo tenías (una poción, por ejemplo): solo una línea con el total. No tapa la escena.
 func show_found(id: String, first_time: bool = true, total: int = 1) -> void:
 	if _toast == null:
 		return
@@ -139,13 +145,13 @@ func _hide_repeat() -> void:
 
 func _build_toast() -> void:
 	_toast = Control.new()
-	# TARJETA DE OBJETOS: ahora va en el costado IZQUIERDO, justo debajo de las barras de cansancio y miedo,
+	# TARJETA DE OBJETOS: va en el costado DERECHO, justo debajo del mapa pequeño y la mochila,
 	# en tamaño compacto (icono a la izquierda y texto al lado) para no invadir la pantalla.
-	_toast.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	_toast.offset_left = TOAST_LEFT
-	_toast.offset_top = TOAST_TOP
-	_toast.offset_right = TOAST_LEFT + TOAST_SIZE.x
-	_toast.offset_bottom = TOAST_TOP + TOAST_SIZE.y
+	_toast.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_toast.offset_left = -TOAST_RIGHT - TOAST_SIZE.x
+	_toast.offset_top = _toast_top()
+	_toast.offset_right = -TOAST_RIGHT
+	_toast.offset_bottom = _toast_top() + TOAST_SIZE.y
 	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toast)
 	# Sin caja ni marco: se ve el objeto y, a su lado, el nombre y una línea corta con contorno oscuro.
@@ -169,13 +175,14 @@ func _build_toast() -> void:
 		(text_label as Label).add_theme_constant_override("outline_size", 5)
 		box.add_child(text_label)
 	_toast.hide()
-	# Aviso corto cuando se repite un objeto que ya tenías: también abajo de las barras, a la izquierda.
+	# Aviso corto cuando se repite un objeto que ya tenías: también a la derecha, bajo la mochila.
 	_repeat = _label("", 15, Color(0.96, 0.9, 0.74))
-	_repeat.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	_repeat.offset_left = TOAST_LEFT
-	_repeat.offset_top = TOAST_TOP
-	_repeat.offset_right = TOAST_LEFT + TOAST_SIZE.x
-	_repeat.offset_bottom = TOAST_TOP + 28
+	_repeat.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_repeat.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_repeat.offset_left = -TOAST_RIGHT - TOAST_SIZE.x
+	_repeat.offset_top = _toast_top()
+	_repeat.offset_right = -TOAST_RIGHT
+	_repeat.offset_bottom = _toast_top() + 28
 	_repeat.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
 	_repeat.add_theme_constant_override("outline_size", 5)
 	_repeat.mouse_filter = Control.MOUSE_FILTER_IGNORE

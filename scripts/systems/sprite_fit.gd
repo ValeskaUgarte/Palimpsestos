@@ -49,9 +49,37 @@ static func metrics(texture: Texture2D) -> Dictionary:
 				if counts[y] >= maxi(6, int(0.3 * float(widest))):
 					support = y + 1
 					break
-			result = {"top": top, "bottom": support, "cx": float(min_x + max_x + 1) * 0.5, "w": w, "h": h}
+			# left/right: primer y último píxel con dibujo (en px de la textura). Los usa el combate para saber
+			# cuánto mide de ancho el cuerpo VISIBLE y que personajes y enemigos no se tapen entre sí.
+			result = {"top": top, "bottom": support, "cx": float(min_x + max_x + 1) * 0.5, "w": w, "h": h, "left": float(min_x), "right": float(max_x + 1)}
 	_cache[texture] = result
 	return result
+
+
+## Intervalo X (coordenadas de mundo) que ocupa el dibujo VISIBLE del cuadro actual de un AnimatedSprite2D:
+## x = borde izquierdo, y = borde derecho. Respeta escala, espejo (flip_h) y offset reales del sprite.
+## Vector2.ZERO si el cuadro no tiene dibujo. Lo usa CombatSpacing para medir el ancho del cuerpo.
+static func visible_span_x(sprite: AnimatedSprite2D) -> Vector2:
+	if sprite == null or sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(sprite.animation):
+		return Vector2.ZERO
+	if sprite.sprite_frames.get_frame_count(sprite.animation) == 0:
+		return Vector2.ZERO
+	var texture: Texture2D = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	var measured: Dictionary = metrics(texture)
+	if measured.is_empty() or not measured.has("left"):
+		return Vector2.ZERO
+	var half: float = float(measured["w"]) * 0.5
+	var scale_x: float = absf(sprite.global_scale.x)
+	var center_x: float = sprite.global_position.x + (sprite.offset.x * scale_x * (-1.0 if sprite.flip_h else 1.0))
+	var a: float
+	var b: float
+	if sprite.flip_h:
+		a = center_x + (half - float(measured["right"])) * scale_x
+		b = center_x + (half - float(measured["left"])) * scale_x
+	else:
+		a = center_x + (float(measured["left"]) - half) * scale_x
+		b = center_x + (float(measured["right"]) - half) * scale_x
+	return Vector2(minf(a, b), maxf(a, b))
 
 
 static var _reference_cache: Dictionary = {}
@@ -139,7 +167,7 @@ static func editor_pose(frames: SpriteFrames, animation: StringName, frame: int)
 	var size: Vector2 = texture.get_size()
 	var feet: Vector2 = cf.feet_of(animation, size, frame)
 	return {
-		"scale": cf.pose_scale(animation),
+		"scale": cf.pose_scale(animation, frame),
 		"baseline": feet.y - size.y * 0.5,
 		"offset_x": -(feet.x - size.x * 0.5),
 		"shift": cf.offset_of(animation),

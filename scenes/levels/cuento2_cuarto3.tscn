@@ -49,8 +49,8 @@ offset_bottom = 440.0
 color = Color(0.09, 0.06, 0.05, 1)
 
 [node name="Fondo0" type="Sprite2D" parent="Ground" unique_id=198433999]
-position = Vector2(-2, 20)
-scale = Vector2(1.2877532, 1.1)
+position = Vector2(-2, 43)
+scale = Vector2(1.454, 1.454)
 texture = ExtResource("bg0")
 centered = false
 
