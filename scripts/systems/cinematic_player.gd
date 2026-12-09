@@ -283,5 +283,7 @@ func _finish() -> void:
 		return
 	# Si la página todavía está terminando de pasar (se saltó muy rápido), se espera a que termine.
 	while ScenePages.busy:
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 	ScenePages.travel(next_scene)

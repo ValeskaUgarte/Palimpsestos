@@ -3,6 +3,9 @@ extends Node2D
 @export var camera_bounds: Rect2 = Rect2(-150, -520, 4800, 1080)
 @export_range(0.7, 1.3, 0.01) var camera_zoom: float = 0.92
 @export var ambience_profile: PalimAmbienceProfile = preload("res://resources/audio/forest.tres")
+## Música de fondo del nivel (muy suave, bajo el ambiente). Vacía = sin música.
+@export var background_music: AudioStream = preload("res://assets/audio/original/music_forest.wav")
+@export_range(0.0, 1.0, 0.05) var background_music_gain: float = 0.45
 @export var camera_horizon_y: float = 0.0
 ## true = al cargar, los NPC y enemigos se pegan a la franja del camino (WalkablePath).
 ## false = respeta exactamente la posición que tienen en el editor (recomendado para mover personajes a mano).
@@ -63,6 +66,8 @@ func _ready() -> void:
 	_setup_depth_sorting()
 	_prepare_atmosphere()
 	AudioLandscape.set_profile(ambience_profile)
+	if background_music != null:
+		AudioLandscape.set_music(background_music, background_music_gain)
 	# Jefe de la escena: el Lobo (cuento I) o cualquier enemigo con story_boss.gd (la Vieja del cuento II).
 	var boss := get_node_or_null("Lobo")
 	if boss == null:

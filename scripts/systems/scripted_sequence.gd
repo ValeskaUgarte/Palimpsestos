@@ -105,6 +105,8 @@ func _begin() -> void:
 		if step == null:
 			continue
 		await _run_step(step)
+		if not is_inside_tree():
+			return
 	_finish()
 
 
@@ -129,6 +131,8 @@ func _apply_all_instantly() -> void:
 	for step in steps:
 		if step != null:
 			await _run_step(step)
+			if not is_inside_tree():
+				return
 	if _party_hidden:
 		_set_party_visible(true)
 	if done_flag != "" and GameSession.enabled:
@@ -146,7 +150,8 @@ func _run_step(step: SequenceStep) -> void:
 				if line.strip_edges() != "":
 					entries.append({"text": line, "speaker": "", "portrait": null})
 			while not DialogueManager.can_start_dialogue():
-				await get_tree().process_frame
+				if not await _next_frame():
+					return
 			DialogueManager.show_conversation(entries)
 			await DialogueManager.dialogue_finished
 		SequenceStep.Action.CAMINAR, SequenceStep.Action.CORRER:
@@ -289,7 +294,8 @@ func _shake(seconds: float, strength: float) -> void:
 		if cam != null:
 			var power: float = strength * clampf(left / maxf(seconds, 0.01) * 1.5, 0.25, 1.0) * GamePreferences.shake
 			cam.offset = Vector2(randf_range(-power, power), randf_range(-power, power))
-		await get_tree().process_frame
+		if not await _next_frame():
+			return
 		left -= get_process_delta_time()
 	var cam_end := get_viewport().get_camera_2d()
 	if cam_end != null:
@@ -334,13 +340,15 @@ func _wait_arrival(motion: Node) -> void:
 			if npc != null:
 				npc.global_position.x = float(motion.get("_guided_x"))
 			return
-		await get_tree().process_frame
+		if not await _next_frame():
+			return
 
 
 func _wait(seconds: float) -> void:
 	var left := seconds
 	while left > 0.0 and not _skipping:
-		await get_tree().process_frame
+		if not await _next_frame():
+			return
 		left -= get_process_delta_time()
 
 
@@ -427,3 +435,11 @@ func _pause_story_triggers(paused: bool) -> void:
 			if is_instance_valid(trigger):
 				trigger.set_physics_process(true)
 		_paused_triggers.clear()
+
+
+## Espera un cuadro. false si la escena se cerró (cambio de escena a mitad de la secuencia): get_tree() ya no existe.
+func _next_frame() -> bool:
+	if not is_inside_tree():
+		return false
+	await get_tree().process_frame
+	return is_inside_tree()

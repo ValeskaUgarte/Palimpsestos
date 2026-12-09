@@ -224,7 +224,7 @@ animations = [{
 "speed": 16.0
 }]
 script = ExtResource("2_2uifa")
-sprite_scale = 0.6
+sprite_scale = 0.87
 animation_scale = {
 "idle": 0.926,
 "walk": 0.93

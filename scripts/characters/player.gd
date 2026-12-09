@@ -96,7 +96,7 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 @export var body_front_override: float = 0.0
 @export var body_back_override: float = 0.0
 ## --- GOLPE PODEROSO: se carga al pegar. Con la barra llena NO sale solo: lo activa el jugador ---
-## Activarlo: tecla U, R1 o R3 del mando, Golpe + Patada a la vez, o tocar la barra de poder en el celular.
+## Activarlo: tecla U, R3 del mando, Golpe + Patada a la vez, o tocar la barra de poder en el celular.
 ## La barra se ve arriba a la izquierda, bajo las de vida, energía y miedo (scripts/ui/hud.gd).
 ## Carga que suma cada golpe que conecta (el remate suma más).
 @export var power_charge_per_hit: float = 12.0

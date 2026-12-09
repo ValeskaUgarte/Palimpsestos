@@ -9,6 +9,7 @@ var _music: Array[AudioStreamPlayer] = []
 var _music_gain: Array[float] = [0.0,0.0]
 var _music_slot: int = 0
 var _music_tween: Tween
+var _music_source: AudioStream = null  # pista pedida (la que suena es una copia con bucle)
 var shutting_down: bool = false
 # Capas extra del perfil (viento, lluvia, aullidos), todas en el bus Ambient.
 var _wind: AudioStreamPlayer
@@ -212,9 +213,16 @@ func _process(_delta: float) -> void:
 		if _music[slot].playing:
 			_music[slot].volume_db = -16 + linear_to_db(maxf(_music_gain[slot] * _duck,0.0001))
 
-func set_music(stream: AudioStream) -> void:
+## gain: volumen relativo (1 = normal; los niveles usan uno más bajo, música de fondo tenue).
+func set_music(stream: AudioStream, gain: float = 1.0) -> void:
 	if shutting_down: return
-	if stream != null and _music[_music_slot].stream == stream: return
+	# La misma pista ya sonando (p. ej. al pasar de una escena a otra): sigue sin reiniciarse; solo ajusta el volumen.
+	if stream != null and _music_source == stream and _music[_music_slot].playing:
+		if _music_tween: _music_tween.kill()
+		_music_tween = create_tween()
+		_music_tween.tween_method(_set_music_gain.bind(_music_slot), _music_gain[_music_slot], gain, 0.6)
+		return
+	_music_source = stream
 	if _music_tween: _music_tween.kill()
 	if stream == null:
 		for slot in _music.size():
@@ -235,7 +243,7 @@ func set_music(stream: AudioStream) -> void:
 	incoming.volume_db = -80
 	incoming.play()
 	_music_tween = create_tween().set_parallel(true)
-	_music_tween.tween_method(_set_music_gain.bind(_music_slot),0.0,1.0,.6)
+	_music_tween.tween_method(_set_music_gain.bind(_music_slot),0.0,gain,.6)
 	_music_tween.tween_method(_set_music_gain.bind(old),_music_gain[old],0.0,.6)
 	_music_tween.chain().tween_callback(func():_music[old].stop();_music[old].stream=null)
 

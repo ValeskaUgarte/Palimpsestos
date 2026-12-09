@@ -108,7 +108,7 @@ func _build_status_widgets() -> void:
 
 
 # BARRA DE PODER: bajo energía y miedo. Se llena al pegar; llena, el golpe poderoso NO sale solo:
-# se activa con U, R1 o R3 del mando, Golpe + Patada a la vez, o tocando esta barra (celular).
+# se activa con U, R3 del mando, Golpe + Patada a la vez, o tocando esta barra (celular).
 # Imágenes: barra_poder.png (marco) y barra_poder_relleno.png. POWER_HOLE = hueco negro del marco, en px de la imagen.
 const FRAME_POWER := "res://assets/ui/nuevos/barras/barra_poder.png"
 const FILL_POWER := "res://assets/ui/nuevos/barras/barra_poder_relleno.png"
@@ -140,7 +140,7 @@ func _build_power_bar(parent: Control) -> void:
 	_power_gauge = Control.new()
 	_power_gauge.custom_minimum_size = POWER_FRAME_SIZE * factor
 	_power_gauge.mouse_filter = Control.MOUSE_FILTER_STOP
-	_power_gauge.tooltip_text = "Poder: U · R1 · Golpe + Patada"
+	_power_gauge.tooltip_text = "Poder: U · R3 · Golpe + Patada"
 	_power_gauge.gui_input.connect(_on_power_gauge_input)
 	row.add_child(_power_gauge)
 	var frame := TextureRect.new()
@@ -192,7 +192,7 @@ func _update_power_bar() -> void:
 	_power_fill.modulate = Color(1, 1, 1).lerp(Color(1.6, 1.4, 1.0), 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.01)) if full else Color(1, 1, 1)
 	_power_hint.visible = full
 	if full:
-		_power_hint.text = "¡Toca la barra!" if DisplayServer.is_touchscreen_available() else "¡Poder! U · R1"
+		_power_hint.text = "¡Toca la barra!" if DisplayServer.is_touchscreen_available() else "¡Poder! U · R3"
 
 
 # Tocar o hacer clic en la barra llena lanza el golpe poderoso (pensado para el celular).
@@ -303,8 +303,8 @@ var _l2_down: bool = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	var joy := event as InputEventJoypadButton
-	# El mapa: botón Select / Back (o Share) del mando, o L2. R1 quedó para el PODER (más cómodo que R3).
-	if joy != null and joy.pressed and joy.button_index == JOY_BUTTON_BACK:
+	# El mapa: R1 (hombro derecho) o L2. Select / Back es la mochila (ítems).
+	if joy != null and joy.pressed and joy.button_index == JOY_BUTTON_RIGHT_SHOULDER:
 		get_viewport().set_input_as_handled()
 		_on_map_pressed()
 		return

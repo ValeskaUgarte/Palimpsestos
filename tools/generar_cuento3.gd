@@ -35,6 +35,12 @@ func _initialize() -> void:
 
 
 func run() -> void:
+	# Con "-- patio" se rehace solo el patio de Sol y Luna.
+	if OS.get_cmdline_user_args().has("patio"):
+		escena_patio()
+		print("CUENTO 3 GENERADO (solo patio)")
+		quit()
+		return
 	escena_bosque()
 	escena_casa()
 	escena_recibidor()
@@ -1097,7 +1103,9 @@ func escena_patio() -> void:
 	var mujer: Node = (load(S + "characters/npc/NPC_Vecina.tscn") as PackedScene).instantiate()
 	mujer.name = "MujerCocinero"
 	# La aldeana tiene los pies 122 px más abajo que su posición (su dibujo): quedan junto a los niños.
-	(mujer as Node2D).position = Vector2(px(470), pies() - 75 - 122)
+	(mujer as Node2D).position = Vector2(px(470), pies() - 75 - 122 * 0.85)
+	# El dibujo de la aldeana es más grande que el de Talía: a la misma altura que ella.
+	(mujer as Node2D).scale = Vector2.ONE * 0.85
 	add(ninos, mujer)
 	mujer.set("dialogue_lines", _sa(["Mujer del cocinero-Shh. Aquí detrás de la leña nadie los ve. Mi marido me los trajo envueltos en el delantal.",
 		"Mujer del cocinero-Si la reina pregunta, aquí solo hay leña y una vieja tonta."]))
@@ -1115,13 +1123,26 @@ func escena_patio() -> void:
 		"Con cada prenda que se quita, Talía grita, para que alguien la oiga."], "bd3_patio", "bd3_festin")
 	var reina := inst(EB + "Reina.tscn", "Reina", Vector2(px(1500), mid - 25))
 	reina.set("dormant", true)
-	reina.set("arena_min_x", 150.0)
+	# La reina no entra al rincón de la puerta, donde Talía protege a los niños.
+	reina.set("arena_min_x", px(420))
 	reina.set("arena_max_x", W - 150.0)
 	secuencia("Pelea", [
 		paso(CAMARA, {"target": NodePath("../Reina"), "seconds": 1.2, "zoom": 1.1}),
 		paso(DECIR, {"lines": ["Reina-Mi esposo comió de lo suyo. Ahora el fuego comerá de lo mío.",
 			"Elliot-Los niños están vivos. El cocinero te engañó.",
-			"Stephy-Y ella no te quitó nada. Te lo quitó él."]}),
+			"Stephy-Y ella no te quitó nada. Te lo quitó él.",
+			"Elliot-¡Talía, llévate a los niños! ¡Al rincón, lejos de ella!",
+			"Talía-¡Sol, Luna, conmigo! Detrás de mí."]}),
+		# Talía lleva a Sol, Luna y la mujer del cocinero al rincón junto a la puerta (izquierda, fuera de la pelea) y
+		# se queda delante de ellos, de frente a la reina, protegiéndolos hasta que termina el combate.
+		paso(CAMINAR, {"actor": NodePath("../Ninos/MujerCocinero"), "x": px(80), "speed": 160.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Ninos/Sol"), "x": px(140), "speed": 160.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Ninos/Luna"), "x": px(185), "speed": 160.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Talia"), "x": px(260), "speed": 190.0}),
+		paso(MIRAR, {"actor": NodePath("../Talia"), "x": 1.0}),
+		paso(MIRAR, {"actor": NodePath("../Ninos/Sol"), "x": 1.0}),
+		paso(MIRAR, {"actor": NodePath("../Ninos/Luna"), "x": 1.0}),
+		paso(MIRAR, {"actor": NodePath("../Ninos/MujerCocinero"), "x": 1.0}),
 		paso(CAMARA_JUEGO, {"seconds": 0.8}),
 		paso(PELEA, {"actor": NodePath("../Reina")}),
 	], {"start_on_ready": false, "start_at_x": px(650), "requires_flag": "bd3_patio", "clear_radius": 0.0})
@@ -1147,8 +1168,16 @@ func escena_patio() -> void:
 			"La reina, de rodillas, le escupe la verdad: le dio de comer a sus propios hijos."]}),
 		paso(MOSTRAR, {"actor": NodePath("../CocineroFinal"), "seconds": 0.6}),
 		paso(DECIR, {"lines": ["Cocinero-¡Majestad! Los niños están vivos. Los escondí con mi mujer. Usted comió cabrito."]}),
-		paso(CAMINAR, {"actor": NodePath("../Ninos/Sol"), "x": px(940), "speed": 70.0, "wait_until_done": false}),
-		paso(CAMINAR, {"actor": NodePath("../Ninos/Luna"), "x": px(1060), "speed": 70.0}),
+		# Terminada la pelea, Talía sale del rincón con los niños y vuelven al medio del patio, junto al rey y al cocinero.
+		paso(MOSTRAR, {"actor": NodePath("../Talia"), "seconds": 0.4}),
+		paso(MOSTRAR, {"actor": NodePath("../Ninos/Sol"), "seconds": 0.4}),
+		paso(MOSTRAR, {"actor": NodePath("../Ninos/Luna"), "seconds": 0.4}),
+		paso(MOSTRAR, {"actor": NodePath("../Ninos/MujerCocinero"), "seconds": 0.4}),
+		paso(CAMINAR, {"actor": NodePath("../Talia"), "x": px(760), "speed": 130.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Ninos/MujerCocinero"), "x": px(560), "speed": 120.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Ninos/Sol"), "x": px(700), "speed": 125.0, "wait_until_done": false}),
+		paso(CAMINAR, {"actor": NodePath("../Ninos/Luna"), "x": px(820), "speed": 125.0}),
+		paso(MIRAR, {"actor": NodePath("../Talia"), "target": NodePath("../ReyFinal")}),
 		paso(DECIR, {"lines": ["Sol y Luna caminan hasta su madre.",
 			"El rey manda echar al fuego a la reina y al secretario. Premia al cocinero. Se casa con Talía.",
 			"Thomas-Basile termina así: «A quien tiene suerte, el bien le llega aunque duerma».",

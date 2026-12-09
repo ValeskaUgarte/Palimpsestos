@@ -78,6 +78,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _run() -> void:
 	_running = true
 	# El nivel termina de prepararse después de este nodo: recién ahora se tienden.
+	if not is_inside_tree():
+		return
 	await get_tree().process_frame
 	if not is_inside_tree():
 		return
