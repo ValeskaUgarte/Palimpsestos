@@ -2,7 +2,7 @@ extends Control
 ## FIN DE CAPÍTULO. Se ve igual que los créditos del menú (pergamino con texto que avanza despacio),
 ## pero cuenta cómo termina la historia del Capítulo 1. Abajo hay tres botones:
 ## volver al menú, empezar de nuevo o ir al mapa.
-## El texto se cambia en LINES. Tipos: h = encabezado, t = texto, q = frase destacada, s = espacio.
+## El texto se cambia en LINES. Tipos: h = encabezado, t = texto, q = frase destacada, s = espacio, v = sello de Valkyra.
 
 const SPEED: float = 26.0
 const IDLE_BEFORE_RESUME: float = 3.0
@@ -21,6 +21,9 @@ const LINES := [
 	["s", ""],
 	["h", "La historia terminó. La lucha por cuidarla, no."],
 	["t", "Una página se cierra. Otra espera."],
+	["s", ""],
+	["t", "Un juego de"],
+	["v", ""],
 	["s", ""],
 	["s", ""],
 ]
@@ -41,6 +44,9 @@ const LINES_2 := [
 	["h", "Lo borrado no desaparece. Solo espera."],
 	["t", "Una página se cierra. Otra espera."],
 	["s", ""],
+	["t", "Un juego de"],
+	["v", ""],
+	["s", ""],
 	["s", ""],
 ]
 
@@ -59,6 +65,9 @@ const LINES_3 := [
 	["s", ""],
 	["h", "Lo que se cuenta bonito también se cuenta para que no se vea."],
 	["t", "Una página se cierra. Otra espera."],
+	["s", ""],
+	["t", "Un juego de"],
+	["v", ""],
 	["s", ""],
 	["s", ""],
 ]
@@ -146,6 +155,14 @@ func _make_button(text: String, skin_key: String, action: Callable) -> Button:
 
 
 func _make_line(kind: String, text: String) -> Control:
+	if kind == "v":
+		# Sello de Valkyra Studio (tools/logo_valkyra.gd).
+		var seal := TextureRect.new()
+		seal.texture = load("res://assets/ui/valkyra/valkyra_sello.png") as Texture2D
+		seal.custom_minimum_size = Vector2(380, 170)
+		seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		return seal
 	if kind == "s":
 		var gap := Control.new()
 		gap.custom_minimum_size.y = 26

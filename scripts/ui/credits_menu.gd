@@ -12,6 +12,9 @@ const LINES := [
 	["s", ""],
 	["t", "Un palimpsesto es un manuscrito cuya escritura fue raspada\npara escribir encima, sin llegar a borrarla del todo.\nAsí nace este juego: un cuento escrito sobre otro cuento."],
 	["s", ""],
+	["h", "Un juego de"],
+	["v", ""],
+	["s", ""],
 	["h", "Equipo del proyecto"],
 	["n", "Valeska Ugarte"],
 	["s", ""],
@@ -55,6 +58,7 @@ const LINES := [
 	["t", "La página puede volver a escribirse."],
 	["s", ""],
 	["h", "Gracias por jugar"],
+	["v", ""],
 	["s", ""],
 	["x", "Demo: Antony Bracho"],
 	["s", ""],
@@ -103,6 +107,14 @@ func _ready() -> void:
 var _back_button: Button
 
 func _make_line(kind: String, text: String) -> Control:
+	if kind == "v":
+		# Sello de Valkyra Studio (tools/logo_valkyra.gd).
+		var seal := TextureRect.new()
+		seal.texture = load("res://assets/ui/valkyra/valkyra_sello.png") as Texture2D
+		seal.custom_minimum_size = Vector2(380, 170)
+		seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		return seal
 	if kind == "s":
 		var gap := Control.new()
 		gap.custom_minimum_size.y = 26
