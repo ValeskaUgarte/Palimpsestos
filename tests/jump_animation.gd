@@ -1,6 +1,6 @@
 extends SceneTree
 # Salto: cada personaje usa SU clip 'jump' (o idle si está vacío) durante todo el vuelo, también como compañero,
-# el ápice ronda 130 px y el compañero cruza un obstáculo saltando.
+# el ápice ronda 213 px (botón mantenido) y el compañero cruza un obstáculo saltando.
 
 var failures: int = 0
 func _initialize() -> void:
@@ -21,7 +21,7 @@ func run() -> void:
 	await physics_frame
 	await physics_frame
 	var elliot = level.get_node("Elliot")
-	check(elliot.jump_impulse * elliot.jump_impulse / (2.0 * elliot.jump_gravity) > 120.0, "El apex teórico debe rondar 130 px")
+	check(elliot.jump_impulse * elliot.jump_impulse / (2.0 * elliot.jump_gravity) > 200.0, "El apex teórico debe rondar 213 px")
 	for name in ["Elliot", "Jhon", "Thomas"]:
 		var p = level.get_node(name)
 		if name != "Elliot":
@@ -39,8 +39,8 @@ func run() -> void:
 			if p.is_jumping and (p.anim.animation != expected or not p.anim.visible):
 				wrong += 1
 		check(wrong == 0, "%s: %d ticks sin el clip %s (animación %s)" % [name, wrong, expected, p.anim.animation])
-		check(apex > 120.0 and apex < 140.0, "%s: ápice %.1f fuera de 120-140" % [name, apex])
-		check(ticks > 40 and ticks < 62, "%s: vuelo de %d ticks (esperado ~50)" % [name, ticks])
+		check(apex > 200.0 and apex < 225.0, "%s: ápice %.1f fuera de 200-225" % [name, apex])
+		check(ticks > 56 and ticks < 72, "%s: vuelo de %d ticks (esperado ~64)" % [name, ticks])
 		check(p.anim.scale.length() > 0.1 and p.anim.visible, name + ": sprite oculto o sin escala tras saltar")
 		print("%s clip=%s ápice=%.1f ticks=%d frames_jump=%d" % [name, expected, apex, ticks, p.anim.sprite_frames.get_frame_count("jump")])
 	# El compañero Jhon cruza un obstáculo (clear_height 45) saltando mientras Elliot camina.

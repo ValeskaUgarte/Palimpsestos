@@ -9,7 +9,7 @@ var _dead: bool = false
 @export var kick_damage: int = 20          # la patada pega más fuerte
 @export var combo_window: float = 0.6      # segundos que hay para encadenar el siguiente golpe
 @export var combo_damage_bonus: int = 8    # daño extra en el 3er golpe del combo (el "finisher")
-@export var jump_impulse: float = 625.0  # apex = v^2/(2g) = ~130 px; vuelo = 2v/g = ~0.83 s
+@export var jump_impulse: float = 800.0  # apex = v^2/(2g) = ~213 px (botón mantenido); vuelo = 2v/g = ~1.07 s
 @export var jump_gravity: float = 1500.0
 @export var jump_art_scale: float = 1.0
 @export var jump_art_baseline: float = 0.0
@@ -1042,7 +1042,15 @@ func _update_knockdown(delta: float) -> void:
 	knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * 0.85 * delta)
 	match _knockdown_phase:
 		1:
-			if _knockdown_frame < 0 or anim.frame >= _knockdown_frame:
+			# Sin caída con "death": la animación "hurt" se ve entera mientras sale despedido (antes se pausaba en el
+			# cuadro 0 y el personaje retrocedía quieto); al terminar queda en su último cuadro un momento.
+			if _knockdown_frame < 0:
+				var last: int = anim.sprite_frames.get_frame_count(anim.animation) - 1
+				if not anim.is_playing() or anim.frame >= last:
+					anim.pause()
+					_knockdown_phase = 2
+					_knockdown_timer = knockdown_hold * 0.5
+			elif anim.frame >= _knockdown_frame:
 				anim.pause()
 				_knockdown_phase = 2
 				if _knockdown_frame >= 0:
