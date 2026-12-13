@@ -30,7 +30,7 @@ const TERROR_AT := 80.0
 # CANSANCIO DINÁMICO (puntos por segundo; positivo = sube, negativo = baja). Todo se ajusta desde aquí.
 const FATIGUE_WALK := 0.8         # YA NO SE USA (caminar ahora recupera). Se deja por si otro archivo la nombra.
 const FATIGUE_WALK_RECOVER := 2.5 # CAMBIO: caminando el cansancio BAJA esto por segundo (de 100 a 0 en ~40 s)
-const FATIGUE_RUN := 8.0          # correr / sprint: sube muy rápido
+const FATIGUE_RUN := 3.5          # correr / sprint: sube (de 0 a agotado en ~25 s corriendo seguido)
 const FATIGUE_FIGHT_MIN := 6.0    # pelear: sube muy rápido...
 const FATIGUE_FIGHT_MAX := 12.0   # ...y más en peleas largas
 const FATIGUE_FIGHT_RAMP := 6.0   # segundos de pelea seguida para llegar al máximo
@@ -142,9 +142,13 @@ func _process(delta: float) -> void:
 	var cap := 0.0
 	var danger := false
 	var health = player.get("health")
-	var boss := get_tree().get_first_node_in_group("story_boss")
+	var boss: Node = null
+	for candidate in get_tree().get_nodes_in_group("story_boss"):
+		if _boss_active(candidate):
+			boss = candidate
+			break
 	var near := _enemies_near(player, 450.0)
-	if boss != null and not bool(boss.get("_dead")) and boss.ground_position().distance_to(player.ground_position()) < 850.0:
+	if boss != null and _boss_active(boss) and boss.ground_position().distance_to(player.ground_position()) < 850.0:
 		fear_rate = FEAR_BOSS
 		cap = FEAR_CAP_BOSS
 		danger = true
@@ -175,6 +179,13 @@ func _process(delta: float) -> void:
 # ---------------------------------------------------------------------------------------------
 # CONSULTAS (las usan el HUD y la mochila)
 # ---------------------------------------------------------------------------------------------
+## Un jefe solo asusta cuando ya está en escena peleando: no si sigue escondido, dormido o esperando su turno.
+func _boss_active(boss: Node) -> bool:
+	if bool(boss.get("_dead")) or boss.get("dormant") == true or not boss.is_in_group("enemy"):
+		return false
+	return not (boss is CanvasItem) or (boss as CanvasItem).is_visible_in_tree()
+
+
 func fatigue() -> float:
 	return float(_d()["fatiga"])
 
@@ -223,7 +234,7 @@ func speed_multiplier(player: Node) -> float:
 	var factor := 1.0
 	# El agotamiento extremo frena al personaje (cansado camina y corre normal; el daño sí baja).
 	if fatigue() >= EXHAUSTED_AT:
-		factor *= 0.75
+		factor *= 0.78
 	# CAMBIO: el miedo también frena (reacción de movilidad). Para volver a la velocidad normal hay que calmarlo.
 	var scared := fear()
 	if scared >= TERROR_AT:

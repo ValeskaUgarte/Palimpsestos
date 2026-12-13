@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d1m7y715rwjnu" path="res://assets/menu_bg_plain.jpg" id="3_bg"]
 [ext_resource type="Texture2D" uid="uid://csw0mwncmjlb4" path="res://assets/ui/palimpsestos_logo.png" id="4_logo"]
 [ext_resource type="PackedScene" uid="uid://bw2lsbac70y7n" path="res://scenes/ui/chapter_presentation.tscn" id="5_presentation"]
-[ext_resource type="Texture2D" uid="uid://b8gndblre1abl" path="res://assets/ui/kit/btn_nueva_partida.png" id="6_demo_nueva"]
+[ext_resource type="Texture2D" path="res://assets/ui/kit/btn_demo.png" id="6_demo_nueva"]
 [ext_resource type="Texture2D" uid="uid://bj4da4k34e75e" path="res://assets/ui/kit/btn_continuar_demo.png" id="7_demo_continuar"]
 [ext_resource type="Texture2D" uid="uid://dhtpi3qn44qn8" path="res://assets/ui/kit/btn_importar_checkpoint.png" id="8_demo_importar"]
 [ext_resource type="Texture2D" uid="uid://c0xrofnngsah7" path="res://assets/ui/menu/menu_cargar.png" id="ext_menu_cargar"]
@@ -240,16 +240,16 @@ text = "Demo de combate · opcional"
 horizontal_alignment = 2
 
 [node name="DemoNuevaButton" type="TextureButton" parent="DemoCombate" unique_id=1932864413]
-custom_minimum_size = Vector2(153, 46)
+custom_minimum_size = Vector2(138, 66)
 layout_mode = 2
 size_flags_horizontal = 8
-tooltip_text = "Nueva partida"
+tooltip_text = "Demo"
 texture_normal = ExtResource("6_demo_nueva")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="DemoContinuarButton" type="TextureButton" parent="DemoCombate" unique_id=1426926796]
-custom_minimum_size = Vector2(156, 46)
+custom_minimum_size = Vector2(138, 66)
 layout_mode = 2
 size_flags_horizontal = 8
 tooltip_text = "Continuar demo"
@@ -258,7 +258,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="DemoImportarButton" type="TextureButton" parent="DemoCombate" unique_id=882788501]
-custom_minimum_size = Vector2(172, 49)
+custom_minimum_size = Vector2(138, 66)
 layout_mode = 2
 size_flags_horizontal = 8
 tooltip_text = "Importar checkpoint anterior"

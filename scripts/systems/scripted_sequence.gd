@@ -189,6 +189,8 @@ func _run_step(step: SequenceStep) -> void:
 			if actor == null:
 				return
 			var show_it: bool = step.action == SequenceStep.Action.MOSTRAR
+			if show_it:
+				_bring_to_stage_edge(actor)
 			if _skipping or step.seconds <= 0.0:
 				actor.visible = show_it
 				actor.modulate.a = 1.0
@@ -443,3 +445,29 @@ func _next_frame() -> bool:
 		return false
 	await get_tree().process_frame
 	return is_inside_tree()
+
+
+## Un actor que espera FUERA del escenario (más allá de los límites de cámara del nivel, p. ej. x negativa) se acerca
+## justo al borde de la vista antes de MOSTRAR: así el CAMINAR siguiente lo hace entrar caminando enseguida, en vez
+## de aparecer de la nada en pantalla o tardar en llegar desde muy lejos.
+func _bring_to_stage_edge(actor: Node) -> void:
+	if not (actor is Node2D):
+		return
+	var level := get_parent()
+	var bounds = level.get("camera_bounds") if level != null else null
+	var cam := get_viewport().get_camera_2d()
+	if not (bounds is Rect2) or cam == null:
+		return
+	var node := actor as Node2D
+	var x: float = node.global_position.x
+	var rect: Rect2 = bounds
+	if x >= rect.position.x and x <= rect.end.x:
+		return
+	var half: float = get_viewport().get_visible_rect().size.x / cam.zoom.x * 0.5
+	var center: float = cam.get_screen_center_position().x
+	var side: float = -1.0 if x < rect.position.x else 1.0
+	var edge: float = center + side * (half + 120.0)
+	if side < 0.0:
+		node.global_position.x = maxf(x, edge)
+	else:
+		node.global_position.x = minf(x, edge)

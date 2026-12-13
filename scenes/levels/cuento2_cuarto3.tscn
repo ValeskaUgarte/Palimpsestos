@@ -123,7 +123,6 @@ lines = Array[String](["Una página bajo la almohada de la cama grande:", "«La 
 key = "hyg_pagina3"
 icon_texture = ExtResource("8_tvg81")
 poster_texture = ExtResource("8_tvg81")
-poster_height = 620.0
 after_read_lines = Array[String](["Una página bajo la almohada de la cama grande."])
 
 [node name="Muneca01_c" parent="." unique_id=1366796556 instance=ExtResource("m01")]
@@ -192,7 +191,6 @@ lines = Array[String](["Otro recorte, pegado con cera en el marco del espejo. Ta
 key = "hyg_periodico2"
 icon_texture = ExtResource("16_tvg81")
 poster_texture = ExtResource("16_tvg81")
-poster_height = 620.0
 after_read_lines = Array[String](["Otro recorte, pegado con cera en el marco del espejo. Tampoco es de este cuento.", "Mara lo lee dos veces. No dice nada.", "Thomas-¿Mara? ¿La conocías?", "Mara-Guárdalo. Ahora no."])
 
 [node name="Elliot" parent="." unique_id=1464533733 instance=ExtResource("3_elliot")]

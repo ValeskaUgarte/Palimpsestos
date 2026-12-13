@@ -125,7 +125,6 @@ lines = Array[String](["Otra página del diario, clavada en la pared:", "«El se
 key = "hyg_pagina2"
 icon_texture = ExtResource("8_ujduc")
 poster_texture = ExtResource("8_ujduc")
-poster_height = 620.0
 after_read_lines = Array[String](["Otra página del diario, clavada en la pared."])
 
 [node name="Muneca04_b" parent="." unique_id=906331561 instance=ExtResource("m04")]
@@ -197,7 +196,6 @@ lines = Array[String](["Un periódico doblado bajo la cama. No es de este cuento
 key = "hyg_periodico1"
 icon_texture = ExtResource("17_wfn8w")
 poster_texture = ExtResource("17_wfn8w")
-poster_height = 620.0
 after_read_lines = Array[String](["Un periódico doblado bajo la cama. No es de este cuento: el papel es moderno y la tinta todavía huele.", "Elliot se queda mirando el periódico más tiempo del necesario.", "Elliot-Nada. No es nada. Sigamos."])
 
 [node name="Elliot" parent="." unique_id=1584719225 instance=ExtResource("3_elliot")]

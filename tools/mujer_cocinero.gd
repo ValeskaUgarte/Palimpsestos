@@ -7,7 +7,7 @@ const CELL := 256
 const PER_ROW := 5
 const COUNT := 13
 ## Alto en pantalla de la figura (px), antes de la escala del nodo en la escena.
-const ALTO := 330.0
+const ALTO := 285.0
 
 func _initialize() -> void:
 	var sheet := load(D + "mujer_cocinero_walk.png") as Texture2D

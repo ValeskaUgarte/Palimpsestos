@@ -57,6 +57,8 @@ var _data: Dictionary = {}
 var _defeated: Dictionary = {}
 var _save_elapsed: float = 0.0
 var _last_checkpoint: Vector2 = Vector2.INF
+## Personaje que el jugador controla (party.gd). Se mantiene al pasar de escena; una partida nueva vuelve a Elliot.
+var active_member: String = "Elliot"
 var last_error: Error = OK
 var _quitting: bool = false
 ## Energía que se lleva el grupo al pasar de una escena a la siguiente: {nombre del personaje: vida}.
@@ -190,6 +192,7 @@ func continue_game() -> bool:
 ## first_scene: escena que se abre antes de la primera escena jugable (p. ej. la cinemática de intro,
 ## que al terminar lleva a cuento1_escena1). Vacío = se entra directo a la primera escena.
 func new_game(first_scene: String = "") -> void:
+	active_member = "Elliot"
 	_data.clear();_defeated.clear();_carry_health.clear();resume_requested=false;_last_checkpoint=Vector2.INF
 	var status := get_node_or_null("/root/PlayerStatus")
 	if status != null and status.has_method("reset"):status.reset()

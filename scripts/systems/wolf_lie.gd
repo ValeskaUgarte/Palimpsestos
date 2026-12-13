@@ -76,6 +76,8 @@ const EVIDENCE_DIR := "res://assets/ui/acertijos/"
 @export var girl_path: NodePath = ^"../Caperucita"
 @export var exit_path: NodePath = ^"../ChapterExit"
 @export var zone_radius: float = 170.0
+## Tablero del camino (story_pickup con opens_puzzle apuntando aquí). Si existe, el cruce se abre leyendo ese tablero.
+@export var board_path: NodePath = ^"../RutaCuento/Mentira_Lobo"
 
 var _cross_zone_near: bool = false
 var _grandma_zone_near: bool = false
@@ -128,7 +130,8 @@ class SlotButton extends Button:
 
 
 func _ready() -> void:
-	_make_zone(crossing_position, _on_cross_entered, _on_cross_exited)
+	if get_node_or_null(board_path) == null:
+		_make_zone(crossing_position, _on_cross_entered, _on_cross_exited)
 	var grandma := get_node_or_null(grandma_path) as Node2D
 	if grandma != null:
 		_make_zone(grandma.position, _on_grandma_entered, _on_grandma_exited)
@@ -137,6 +140,16 @@ func _ready() -> void:
 		_unmasked_already(grandma)
 	elif exit != null:
 		exit.set_deferred("monitoring", false)
+
+
+## Lo llama el tablero del camino (story_pickup.opens_puzzle). false = ya resuelto: el tablero muestra su texto.
+func open_from_board() -> bool:
+	if _layer != null:
+		return true
+	if GameSession.has_flag(FLAG_CROSSING):
+		return false
+	_open_crossing()
+	return true
 
 
 func _make_zone(center: Vector2, entered: Callable, exited: Callable) -> void:
@@ -295,7 +308,7 @@ func _open_crossing() -> void:
 	var accept := _art_button(ACCEPT_TEX, 250.0, _check_crossing)
 	accept.position = Vector2(right_x, 540)
 	stage.add_child(accept)
-	var close := _art_button(CLOSE_TEX, 220.0, _close_layer)
+	var close := _art_button(CLOSE_TEX, 170.0, _close_layer)
 	close.position = Vector2(right_x + right_w - 220.0, 540)
 	stage.add_child(close)
 	_refresh_board()
@@ -519,7 +532,7 @@ func _open_unmask() -> void:
 	_feedback.position = Vector2(right_x, decide_y)
 	_feedback.size = Vector2(right_w - 240.0, 40)
 	stage.add_child(_feedback)
-	var close := _art_button(CLOSE_TEX, 220.0, _close_layer)
+	var close := _art_button(CLOSE_TEX, 170.0, _close_layer)
 	close.position = Vector2(STAGE_SIZE.x - 230.0, decide_y)
 	stage.add_child(close)
 

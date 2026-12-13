@@ -84,7 +84,7 @@ stretch_mode = 5
 
 [node name="BackButton" type="TextureButton" parent="BottomBar"]
 layout_mode = 2
-custom_minimum_size = Vector2(200, 57)
+custom_minimum_size = Vector2(160, 80)
 texture_normal = ExtResource("4_volver")
 ignore_texture_size = true
 stretch_mode = 5

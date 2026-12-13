@@ -121,7 +121,6 @@ lines = Array[String](["Un diario abierto en el suelo, con letra temblorosa:", "
 key = "hyg_pagina1"
 icon_texture = ExtResource("8_oltvw")
 poster_texture = ExtResource("8_oltvw")
-poster_height = 620.0
 after_read_lines = Array[String](["Un diario abierto en el suelo, con letra temblorosa."])
 
 [node name="Muneca01_a" parent="." unique_id=501671907 instance=ExtResource("m01")]

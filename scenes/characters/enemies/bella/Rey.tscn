@@ -21,13 +21,13 @@ radius = 420.0
 [sub_resource type="Resource" id="F1"]
 script = ExtResource("5_phase")
 title = "EL REY · Señor de la cacería"
-size_scale = 1.35
+size_scale = 1.0
 
 [sub_resource type="Resource" id="F2"]
 script = ExtResource("5_phase")
 health_at = 0.5
 title = "EL REY LUJURIOSO · El que tomó lo que dormía"
-size_scale = 1.6
+size_scale = 1.12
 tint = Color(1, 0.7, 0.74, 1)
 transform_tint = Color(1.7, 0.35, 0.5, 1)
 smoke_color = Color(0.35, 0.02, 0.12, 0.85)

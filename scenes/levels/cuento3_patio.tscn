@@ -120,38 +120,39 @@ zoom = 1.1
 
 [sub_resource type="Resource" id="Resource_xvdl8"]
 script = ExtResource("26_igjfn")
-lines = Array[String](["Reina-Mi esposo comió de lo suyo. Ahora el fuego comerá de lo mío.", "Elliot-Los niños están vivos. El cocinero te engañó.", "Stephy-Y ella no te quitó nada. Te lo quitó él.", "Elliot-¡Talía, llévate a los niños! ¡Al rincón, lejos de ella!", "Talía-¡Sol, Luna, conmigo! Detrás de mí."])
+lines = Array[String](["Reina-Mi esposo comió de lo suyo. Ahora el fuego comerá de lo mío.", "Elliot-Los niños están vivos. El cocinero te engañó.", "Stephy-Y ella no te quitó nada. Te lo quitó él.", "Elliot-¡Talía, llévate a los niños! ¡Sácalos del patio, lejos de ella!", "Talía-¡Sol, Luna, conmigo! Nos vamos de aquí."])
 
 [sub_resource type="Resource" id="Resource_kasts"]
 script = ExtResource("26_igjfn")
 action = 1
 actor = NodePath("../Ninos/MujerCocinero")
-x = 87.95580110497238
-speed = 160.0
+x = -340.0
+speed = 210.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_wsfjf"]
 script = ExtResource("26_igjfn")
 action = 1
 actor = NodePath("../Ninos/Sol")
-x = 153.92265193370164
-speed = 160.0
+x = -260.0
+speed = 210.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_8s0n7"]
 script = ExtResource("26_igjfn")
 action = 1
 actor = NodePath("../Ninos/Luna")
-x = 203.3977900552486
-speed = 160.0
+x = -300.0
+speed = 210.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_h7xf2"]
 script = ExtResource("26_igjfn")
 action = 1
 actor = NodePath("../Talia")
-x = 285.8563535911602
-speed = 190.0
+x = -380.0
+speed = 230.0
+wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_h5qux"]
 script = ExtResource("26_igjfn")
@@ -248,7 +249,7 @@ script = ExtResource("26_igjfn")
 action = 1
 actor = NodePath("../Talia")
 x = 835.5801104972376
-speed = 130.0
+speed = 190.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_s1oit"]
@@ -256,7 +257,7 @@ script = ExtResource("26_igjfn")
 action = 1
 actor = NodePath("../Ninos/MujerCocinero")
 x = 615.6906077348066
-speed = 120.0
+speed = 180.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_hk6g2"]
@@ -264,7 +265,7 @@ script = ExtResource("26_igjfn")
 action = 1
 actor = NodePath("../Ninos/Sol")
 x = 769.6132596685082
-speed = 125.0
+speed = 185.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_ocnoy"]
@@ -272,7 +273,7 @@ script = ExtResource("26_igjfn")
 action = 1
 actor = NodePath("../Ninos/Luna")
 x = 901.5469613259668
-speed = 125.0
+speed = 185.0
 
 [sub_resource type="Resource" id="Resource_jlq2s"]
 script = ExtResource("26_igjfn")
@@ -496,7 +497,7 @@ dormant = true
 
 [node name="Pelea" type="Node" parent="." unique_id=1284061394]
 script = ExtResource("25_un2oj")
-steps = Array[ExtResource("26_igjfn")]([SubResource("Resource_61hov"), SubResource("Resource_xvdl8"), SubResource("Resource_kasts"), SubResource("Resource_wsfjf"), SubResource("Resource_8s0n7"), SubResource("Resource_h7xf2"), SubResource("Resource_h5qux"), SubResource("Resource_7ktt7"), SubResource("Resource_26mxl"), SubResource("Resource_g4x12"), SubResource("Resource_x32is"), SubResource("Resource_f3sbr")])
+steps = Array[ExtResource("26_igjfn")]([SubResource("Resource_61hov"), SubResource("Resource_xvdl8"), SubResource("Resource_kasts"), SubResource("Resource_wsfjf"), SubResource("Resource_8s0n7"), SubResource("Resource_h7xf2"), SubResource("Resource_x32is"), SubResource("Resource_f3sbr")])
 start_on_ready = false
 start_at_x = 714.6408839779006
 requires_flag = "bd3_patio"

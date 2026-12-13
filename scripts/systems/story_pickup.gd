@@ -37,6 +37,8 @@ extends Area2D
 @export var poster_height: float = 0.0
 ## Líneas que se dicen una sola vez al cerrar el cartel (ej. lo que piensa Elliot tras leerlo). Admiten "Nombre-texto".
 @export var after_read_lines: Array[String] = []
+## Si apunta a un acertijo (un nodo con open_from_board()), leer este tablero lo abre en vez de mostrar el cartel.
+@export var opens_puzzle: NodePath
 var _after_pending: bool = false
 
 ## Zona de cada tablero donde se "clava" el anuncio (fracciones del dibujo: x, y, ancho, alto).
@@ -185,6 +187,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _read() -> void:
+	var puzzle := get_node_or_null(opens_puzzle) if not opens_puzzle.is_empty() else null
+	if puzzle != null and puzzle.has_method("open_from_board") and puzzle.call("open_from_board"):
+		return
 	if poster_texture != null:
 		Mochila.show_poster_texture(poster_texture, poster_height)
 		if not after_read_lines.is_empty() and not GameSession.has_flag("leido:" + key):

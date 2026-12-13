@@ -79,7 +79,7 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 @export_range(0.1, 1.0, 0.05) var jump_cut_factor: float = 0.5
 ## --- Acciones de combate extra ---
 ## Correr: Shift (teclado) o L3 (mando). Multiplica la velocidad al caminar.
-@export var run_speed_multiplier: float = 2.0
+@export var run_speed_multiplier: float = 2.2
 ## Bloquear: L (teclado) o gatillo derecho RT (mando), mantenido. Fracción del daño que pasa al bloquear un golpe de frente.
 @export_range(0.0, 1.0, 0.05) var block_damage_factor: float = 0.25
 ## Un golpe que quita al menos esto (o un golpe "fuerte" de un enemigo) derriba al personaje: cae al suelo y se levanta.

@@ -31,6 +31,8 @@ const BUTTONS := {
 	"nueva partida": "btn_nueva_partida",
 	"continuar demo": "btn_continuar_demo",
 	"importar checkpoint anterior": "btn_importar_checkpoint",
+	"demo": "btn_demo",
+	"continuar partidas guardadas": "btn_continuar_partidas",
 	"volver al último recuerdo": "btn_volver_ultimo_recuerdo",
 	"cerrar el cuento": "btn_cerrar_cuento",
 	"probar": "btn_probar",
@@ -152,6 +154,9 @@ static func skin_button(button: Button, key: String, target_height: float = 0.0,
 	var texture: Texture2D = tex(key)
 	if texture == null:
 		return false
+	# Botones con ícono redondo y texto en dos o tres líneas (hoja_botones_menu.png): más altos para que se lean.
+	if target_height > 0.0 and float(texture.get_width()) / float(texture.get_height()) < 2.4:
+		target_height *= 1.5
 	button.flat = false
 	if button.tooltip_text.is_empty():
 		button.tooltip_text = button.text

@@ -7,6 +7,12 @@ extends Control
 
 @onready var load_toast: Label = $LoadToast
 
+## Presentación de Valkyra Studio a pantalla completa: solo la primera vez que se abre el menú en cada sesión.
+@export var show_studio_intro: bool = true
+const STUDIO_IMAGE := "res://assets/ui/valkyra/valkyra_pantalla.jpg"
+static var _studio_shown: bool = false
+var _studio: Control
+
 func _ready() -> void:
 	ScenePages.reset()
 	AudioLandscape.set_music(null)
@@ -18,6 +24,54 @@ func _ready() -> void:
 	var reveal := create_tween().set_parallel(true)
 	reveal.tween_property($Logo, "modulate:a", 1.0, 0.75)
 	reveal.tween_property($Tagline, "modulate:a", 1.0, 0.8).set_delay(0.2)
+	if show_studio_intro and not _studio_shown:
+		_studio_shown = true
+		_show_studio()
+
+
+## Logo del estudio ocupando toda la pantalla (sin recortarlo), sobre fondo negro. Tocar o una tecla lo salta.
+func _show_studio() -> void:
+	var tex := load(STUDIO_IMAGE) as Texture2D
+	if tex == null:
+		return
+	_studio = ColorRect.new()
+	(_studio as ColorRect).color = Color.BLACK
+	_studio.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_studio.mouse_filter = Control.MOUSE_FILTER_STOP
+	_studio.z_index = 100
+	add_child(_studio)
+	var image := TextureRect.new()
+	image.texture = tex
+	image.set_anchors_preset(Control.PRESET_FULL_RECT)
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	image.modulate.a = 0.0
+	_studio.add_child(image)
+	_studio.gui_input.connect(func(event: InputEvent) -> void:
+		if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed:
+			_hide_studio())
+	var tween := _studio.create_tween()
+	tween.tween_property(image, "modulate:a", 1.0, 0.6)
+	tween.tween_interval(2.4)
+	tween.tween_callback(_hide_studio)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _studio != null and (event is InputEventKey or event is InputEventJoypadButton) and event.pressed:
+		get_viewport().set_input_as_handled()
+		_hide_studio()
+
+
+func _hide_studio() -> void:
+	if _studio == null:
+		return
+	var veil := _studio
+	_studio = null
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tween := veil.create_tween()
+	tween.tween_property(veil, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(veil.queue_free)
 
 # Demo de combate (opcional): los tres botones son nodos de main_menu.tscn > DemoCombate.
 # Se pueden mover o editar en el editor. Las escenas de la demo están en scenes/demo/.

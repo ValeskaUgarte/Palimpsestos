@@ -49,6 +49,36 @@ func setup(scene_root: Node2D) -> void:
 	_build_ui()
 	_add_card(elliot)
 	_refresh_ui()
+	call_deferred("_restore_active_member")
+
+
+## Al entrar a una escena se sigue con el personaje que el jugador había elegido (no vuelve a Elliot).
+## Toma el lugar de Elliot en la entrada y Elliot pasa a acompañarlo.
+func _restore_active_member() -> void:
+	var wanted: String = GameSession.active_member
+	if wanted == "" or active == null or String(active.name) == wanted:
+		return
+	var member: CharacterBody2D = null
+	for m in members:
+		if String(m.name) == wanted:
+			member = m
+	if member == null or not is_alive(member) or not member.is_inside_tree():
+		return
+	var waiting: String = String(member.get("companion_wait_for_flag"))
+	if not GameSession.has_flag("unido_" + wanted) or (waiting != "" and not GameSession.has_flag(waiting)):
+		return
+	if not is_joined(member):
+		_joined[member.get_instance_id()] = true
+		_add_card(member)
+	# Intercambian lugares: el elegido queda donde entra el jugador.
+	var leader_foot: Vector2 = active.call("ground_position")
+	var member_foot: Vector2 = member.call("ground_position")
+	active.global_position += member_foot - leader_foot
+	member.global_position += leader_foot - member_foot
+	if "facing" in member and "facing" in active:
+		member.set("facing", active.get("facing"))
+	_swap_to(member, true)
+	_camera.reset_smoothing()
 
 
 func _process(_delta: float) -> void:
@@ -205,6 +235,7 @@ func _swap_to(new_active: CharacterBody2D, forced: bool = false) -> void:
 	new_active.combo_step = 0
 	new_active.combo_timer = 0.0
 	active = new_active
+	GameSession.active_member = String(new_active.name)
 	for member in members:
 		if member != new_active and member.is_companion and is_alive(member):
 			member.follow_target_path = member.get_path_to(new_active)

@@ -60,12 +60,12 @@ lines = Array[String](["Talía está despierta junto a la cama. Sobre la colcha,
 [sub_resource type="Resource" id="F1"]
 script = ExtResource("20_p75ku")
 title = "EL REY · Señor de la cacería"
-size_scale = 1.35
+size_scale = 1.0
 
 [sub_resource type="Resource" id="F2"]
 script = ExtResource("20_p75ku")
 title = "EL REY LUJURIOSO · El que tomó lo que dormía"
-size_scale = 1.6
+size_scale = 1.12
 tint = Color(1, 0.7, 0.74, 1)
 transform_tint = Color(1.7, 0.35, 0.5, 1)
 smoke_color = Color(0.35, 0.02, 0.12, 0.85)
@@ -91,24 +91,25 @@ lines = Array[String](["Rey-Talía. Volví, como te prometí. Y estos son mis hi
 script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Sol")
-x = 164.9171270718232
-speed = 150.0
+x = -260.0
+speed = 190.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_b5ii0"]
 script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Luna")
-x = 208.8950276243094
-speed = 150.0
+x = -220.0
+speed = 190.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_spogv"]
 script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Talia")
-x = 252.87292817679557
-speed = 170.0
+x = -330.0
+speed = 200.0
+wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_mv5dg"]
 script = ExtResource("17_icn1h")
@@ -166,7 +167,7 @@ script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Sol")
 x = 1264.364640883978
-speed = 110.0
+speed = 180.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_13802"]
@@ -174,7 +175,7 @@ script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Luna")
 x = 1352.3204419889503
-speed = 110.0
+speed = 180.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_4yc8g"]
@@ -182,7 +183,7 @@ script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Talia")
 x = 1462.2651933701657
-speed = 120.0
+speed = 190.0
 
 [sub_resource type="Resource" id="Resource_t0443"]
 script = ExtResource("17_icn1h")
@@ -205,7 +206,7 @@ script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Secretario")
 x = 1121.4364640883978
-speed = 110.0
+speed = 170.0
 
 [sub_resource type="Resource" id="Resource_cmvj1"]
 script = ExtResource("17_icn1h")
@@ -221,24 +222,24 @@ lines = Array[String](["Secretario-Vengo de parte del rey. Quiere conocer a sus 
 script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Sol")
-x = 164.9171270718232
-speed = 110.0
+x = -260.0
+speed = 190.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_osihj"]
 script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Luna")
-x = 208.8950276243094
-speed = 110.0
+x = -220.0
+speed = 190.0
 wait_until_done = false
 
 [sub_resource type="Resource" id="Resource_rpi7i"]
 script = ExtResource("17_icn1h")
 action = 1
 actor = NodePath("../Secretario")
-x = 252.87292817679557
-speed = 110.0
+x = -320.0
+speed = 190.0
 
 [sub_resource type="Resource" id="Resource_8mop5"]
 script = ExtResource("17_icn1h")
@@ -264,6 +265,27 @@ lines = Array[String](["Jhon-Se llevó a los niños. Y esta noche vienen por ell
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_stephy"]
 radius = 110.0
+
+[sub_resource type="Resource" id="Resource_stephy_sale"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Stephy")
+x = -420.0
+speed = 200.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="Resource_espera_sale"]
+script = ExtResource("17_icn1h")
+action = 5
+seconds = 1.2
+
+[sub_resource type="Resource" id="Resource_stephy_vuelve"]
+script = ExtResource("17_icn1h")
+action = 1
+actor = NodePath("../Stephy")
+x = 760.0
+speed = 200.0
+wait_until_done = false
 
 [node name="Cuento3_Despertar" type="Node2D" unique_id=2058207507]
 script = ExtResource("1_gugqx")
@@ -422,7 +444,7 @@ dormant = true
 
 [node name="Encuentro" type="Node" parent="." unique_id=1322245412]
 script = ExtResource("16_8h343")
-steps = Array[ExtResource("17_icn1h")]([SubResource("Resource_unu0g"), SubResource("Resource_t67lh"), SubResource("Resource_ifbyp"), SubResource("Resource_b5ii0"), SubResource("Resource_spogv"), SubResource("Resource_mv5dg"), SubResource("Resource_250md"), SubResource("Resource_yy5ri"), SubResource("Resource_e1mgt"), SubResource("Resource_2wa1b")])
+steps = Array[ExtResource("17_icn1h")]([SubResource("Resource_unu0g"), SubResource("Resource_t67lh"), SubResource("Resource_ifbyp"), SubResource("Resource_b5ii0"), SubResource("Resource_spogv"), SubResource("Resource_stephy_sale"), SubResource("Resource_espera_sale"), SubResource("Resource_e1mgt"), SubResource("Resource_2wa1b")])
 start_on_ready = false
 requires_flag = "bd3_regreso"
 party_appear_x = nan
@@ -437,7 +459,7 @@ finish_flag = "bd3_rey_vencido"
 
 [node name="Secretario" type="Area2D" parent="." unique_id=50440832 instance=ExtResource("22_apivy")]
 visible = false
-position = Vector2(164.91713, 348.61877)
+position = Vector2(-260.0, 348.61877)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("7_6baqw")
@@ -448,7 +470,7 @@ speaker_label = "Secretario"
 
 [node name="Mensajero" type="Node" parent="." unique_id=748997173]
 script = ExtResource("16_8h343")
-steps = Array[ExtResource("17_icn1h")]([SubResource("Resource_rqtky"), SubResource("Resource_d5m5w"), SubResource("Resource_sbrtf"), SubResource("Resource_jwac0"), SubResource("Resource_mq4q5"), SubResource("Resource_13802"), SubResource("Resource_4yc8g"), SubResource("Resource_t0443"), SubResource("Resource_tt6ap"), SubResource("Resource_k8k1q"), SubResource("Resource_psbuv"), SubResource("Resource_cmvj1"), SubResource("Resource_d18df"), SubResource("Resource_6nydt"), SubResource("Resource_osihj"), SubResource("Resource_rpi7i"), SubResource("Resource_8mop5"), SubResource("Resource_trgyo"), SubResource("Resource_ru4j4"), SubResource("Resource_xt7jt")])
+steps = Array[ExtResource("17_icn1h")]([SubResource("Resource_rqtky"), SubResource("Resource_d5m5w"), SubResource("Resource_sbrtf"), SubResource("Resource_jwac0"), SubResource("Resource_mq4q5"), SubResource("Resource_13802"), SubResource("Resource_stephy_vuelve"), SubResource("Resource_4yc8g"), SubResource("Resource_t0443"), SubResource("Resource_tt6ap"), SubResource("Resource_k8k1q"), SubResource("Resource_psbuv"), SubResource("Resource_cmvj1"), SubResource("Resource_d18df"), SubResource("Resource_6nydt"), SubResource("Resource_osihj"), SubResource("Resource_rpi7i"), SubResource("Resource_8mop5"), SubResource("Resource_trgyo"), SubResource("Resource_ru4j4"), SubResource("Resource_xt7jt")])
 start_on_ready = false
 requires_flag = "bd3_rey_vencido"
 done_flag = "bd3_mensajero"

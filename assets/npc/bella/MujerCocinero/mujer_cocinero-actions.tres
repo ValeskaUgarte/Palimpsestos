@@ -118,7 +118,7 @@ animations = [{
 "speed": 10.0
 }]
 script = ExtResource("2_33ffr")
-sprite_scale = 1.746031746031746
+sprite_scale = 1.507936507936508
 animation_feet = {
 "idle": Vector2(120, 224),
 "talk": Vector2(120, 224),

@@ -354,7 +354,7 @@ lines = Array[String](["Las mentiras del Lobo", "En el cuento, el lobo le dijo: 
 key = "escena2_6"
 icon_texture = ExtResource("32_n3b64")
 draw_width = 110.0
-poster_texture = SubResource("CanvasTexture_kbecu")
+opens_puzzle = NodePath("../../MentiraLobo")
 
 [node name="Objeto_pocion_8" type="Area2D" parent="RutaCuento" unique_id=507096322]
 position = Vector2(1850, 270)
