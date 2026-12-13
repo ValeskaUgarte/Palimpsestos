@@ -191,6 +191,9 @@ func _build_toast() -> void:
 
 
 var _poster: TextureRect = null
+## Fondo oscuro detrás de los carteles grandes (páginas, periódicos) para leerlos bien.
+var _poster_dim: ColorRect = null
+var _poster_tween: Tween = null
 
 
 ## Cartel de tablero: se muestra en el centro (un poco arriba) para leerlo; se cierra con E o al alejarte.
@@ -201,20 +204,32 @@ func show_poster(path: String) -> void:
 
 
 ## Igual que show_poster, pero con la textura ya cargada (así no depende de la ruta del archivo).
-func show_poster_texture(texture: Texture2D) -> void:
+## height: alto en pantalla (0 = POSTER_HEIGHT). Nunca se sale de la pantalla: si es grande, baja hacia el centro.
+func show_poster_texture(texture: Texture2D, height: float = 0.0) -> void:
 	if _poster == null or texture == null:
 		return
-	var height := POSTER_HEIGHT
+	if height <= 0.0:
+		height = POSTER_HEIGHT
+	var screen: Vector2 = get_viewport().get_visible_rect().size
+	height = minf(height, screen.y - 40.0)
+	if height * float(texture.get_width()) / float(texture.get_height()) > screen.x - 60.0:
+		height = (screen.x - 60.0) * float(texture.get_height()) / float(texture.get_width())
+	var lift: float = clampf(CENTER_LIFT, 0.0, maxf(0.0, (screen.y - height) * 0.5 - 20.0))
 	var width := height * float(texture.get_width()) / float(texture.get_height())
 	_poster.texture = texture
 	_poster.offset_left = -width * 0.5
 	_poster.offset_right = width * 0.5
-	_poster.offset_top = -height * 0.5 - CENTER_LIFT
-	_poster.offset_bottom = height * 0.5 - CENTER_LIFT
+	_poster.offset_top = -height * 0.5 - lift
+	_poster.offset_bottom = height * 0.5 - lift
+	if _poster_tween != null:
+		_poster_tween.kill()
 	_poster.show()
 	_poster.modulate.a = 0.0
-	var appear := create_tween()
-	appear.tween_property(_poster, "modulate:a", 1.0, 0.25)
+	_poster_dim.visible = height > POSTER_HEIGHT
+	_poster_dim.modulate.a = 0.0
+	_poster_tween = create_tween().set_parallel(true)
+	_poster_tween.tween_property(_poster, "modulate:a", 1.0, 0.25)
+	_poster_tween.tween_property(_poster_dim, "modulate:a", 1.0, 0.25)
 
 
 func is_open() -> bool:
@@ -229,12 +244,24 @@ func poster_open() -> bool:
 func hide_poster() -> void:
 	if _poster == null or not _poster.visible:
 		return
-	var vanish := create_tween()
-	vanish.tween_property(_poster, "modulate:a", 0.0, 0.25)
-	vanish.tween_callback(_poster.hide)
+	if _poster_tween != null:
+		_poster_tween.kill()
+	_poster_tween = create_tween()
+	_poster_tween.set_parallel(true)
+	_poster_tween.tween_property(_poster, "modulate:a", 0.0, 0.25)
+	_poster_tween.tween_property(_poster_dim, "modulate:a", 0.0, 0.25)
+	_poster_tween.chain().tween_callback(func() -> void:
+		_poster.hide()
+		_poster_dim.hide())
 
 
 func _build() -> void:
+	_poster_dim = ColorRect.new()
+	_poster_dim.color = Color(0, 0, 0, 0.7)
+	_poster_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_poster_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_poster_dim)
+	_poster_dim.hide()
 	_poster = TextureRect.new()
 	_poster.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_poster.stretch_mode = TextureRect.STRETCH_SCALE

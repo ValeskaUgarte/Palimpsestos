@@ -35,7 +35,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/bella/cocina/cebollas_laurel.png" id="33_hvtar"]
 [ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="34_1yh6h"]
 [ext_resource type="Texture2D" path="res://assets/ui/pack_gotico/obj_pergamino.png" id="35_bndj2"]
-[ext_resource type="Script" path="res://scripts/systems/combination_lock.gd" id="36_0gtfr"]
+[ext_resource type="Script" path="res://scripts/systems/kitchen_ovens.gd" id="36_0gtfr"]
 [ext_resource type="Texture2D" path="res://assets/props/bella/cocina/bol_harina.png" id="37_vmgje"]
 [ext_resource type="Texture2D" path="res://assets/props/bella/cocina/pollo_asado.png" id="38_bq2rt"]
 [ext_resource type="Texture2D" path="res://assets/props/bella/cocina/saco_harina.png" id="39_a6spj"]
@@ -230,7 +230,7 @@ position = Vector2(1165.4143, 332.16574)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("7_q8qpp")
-dialogue_lines = Array[String](["Cocinero-Dos cabritos, laurel y cebolla, las verduras alrededor y la bandeja de ave encima. Así la reina no lo nota.", "Cocinero-Arma tú el plato en la mesa de la derecha. A mí me tiemblan las manos."])
+dialogue_lines = Array[String](["Cocinero-Tres hornos: el cabrito, las verduras del huerto y un ave. Así la reina no lo nota.", "Cocinero-El cabrito pide paciencia; el ave, fuego que dore; las verduras, ni lo uno ni lo otro.", "Cocinero-Hazlo tú en los hornos, junto a la mesa de la derecha. A mí me tiemblan las manos."])
 portrait = ExtResource("12_bk3bg")
 repeatable = true
 speaker_label = "Cocinero"
@@ -304,7 +304,7 @@ position = Vector2(989.50275, 268.16574)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("22_0uy8u")
-conversation_lines = Array[String](["Cocinero-No puedo. Los escondo con mi mujer, en el patio de atrás, y cocino dos cabritos.", "Cocinero-Cabritos, laurel y cebolla, verduras, y encima la bandeja de ave. Ármenlo ustedes en la mesa de la derecha."])
+conversation_lines = Array[String](["Cocinero-No puedo. Los escondo con mi mujer, en el patio de atrás, y cocino dos cabritos.", "Cocinero-Un cabrito, las verduras y un ave, cada uno en su horno. Cocínenlo ustedes, junto a la mesa de la derecha."])
 requires_flag = "bd3_orden"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="E_Receta" unique_id=1086879721]
@@ -384,7 +384,7 @@ position = Vector2(1484.2542, 339.0829)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("34_1yh6h")
-lines = Array[String](["La receta del cocinero, escrita sobre la orden de la reina, con «niños» raspado:", "1. Dos cabritos.  2. Laurel y cebolla.  3. Verduras del huerto.  4. La bandeja de ave encima."])
+lines = Array[String](["La receta del cocinero, escrita sobre la orden de la reina, con «niños» raspado:", "Horno I: lo que balaba, tierno.  Horno II: lo que crece bajo tierra.  Horno III: lo que tenía alas, bien dorado."])
 key = "bd3_receta"
 icon_texture = ExtResource("35_bndj2")
 draw_width = 56.0
@@ -396,13 +396,13 @@ collision_mask = 2
 script = ExtResource("36_0gtfr")
 solved_flag = "bd3_cocina"
 title = "La bandeja del rey"
-instructions = "Arma el plato como dice el cocinero: cabritos, laurel y cebolla, verduras, y la bandeja de ave encima."
+instructions = "Cocina lo que dice la receta, cada cosa en su horno y con su fuego."
 symbol_textures = Array[Texture2D]([ExtResource("27_quvvx"), ExtResource("29_sgd0c"), ExtResource("30_yw5ao"), ExtResource("33_hvtar"), ExtResource("37_vmgje"), ExtResource("38_bq2rt")])
 symbol_names = Array[String](["Dos cabritos", "Pan", "Verduras del huerto", "Laurel y cebolla", "Harina", "Bandeja de ave"])
 solution = PackedInt32Array(0, 3, 2, 5)
 fail_text = "El cocinero huele el plato y palidece: «Así no. La reina lo va a notar»."
 success_lines = Array[String](["El cocinero cubre la bandeja. Huele a ave asada. Nada delata a dos niños.", "Cocinero-Los niños ya van con mi mujer al patio de atrás. Lleven la bandeja al salón comedor."])
-near_hint = "E · armar la bandeja del rey"
+near_hint = "E · cocinar la cena del rey"
 hide_nodes = Array[NodePath]([NodePath("../Ninos"), NodePath("../Reina")])
 prop_texture = ExtResource("38_bq2rt")
 prop_width = 120.0

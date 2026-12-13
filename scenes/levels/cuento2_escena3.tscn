@@ -117,7 +117,7 @@ dialogue_lines = Array[String](["Mara-Mira las casitas de jengibre en las repisa
 
 [node name="Motion" parent="Mara" index="0"]
 position = Vector2(1.2815, -153.78)
-scale = Vector2(1.2815, 1.2815)
+scale = Vector2(1.17, 1.17)
 idle_face_direction = -1.0
 
 [node name="PuertaPasillo" type="Area2D" parent="." unique_id=669779745]

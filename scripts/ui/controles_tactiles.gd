@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Cada botón es un TouchScreenButton con su acción del juego (move_left, attack, interact...): se pueden pulsar varios a
 ## la vez (caminar y golpear). Muévelos, agrándalos (Scale) o cámbiales la imagen en el editor, abriendo la escena.
 ##   Izquierda → cruceta (se pega a la esquina inferior izquierda de la pantalla).
-##   Derecha   → acciones (se pega a la esquina inferior derecha).
+##   Derecha   → acciones (se pega a la esquina inferior derecha). "Poder" (el lobo) lanza el golpe poderoso cuando la barra está llena.
 ##   Superior  → Pausa (arriba al centro; arriba a la derecha están el mapa y la mochila del HUD, que se tocan directo).
 ## Solo se ven en pantallas táctiles, mientras se juega y sin la mochila, la pausa ni un panel de puzzle abiertos.
 ## Para probarlos en la PC: show_on_desktop.
@@ -50,3 +50,18 @@ func _process(_delta: float) -> void:
 	# En pausa (menú de pausa o un panel de puzzle abierto) solo queda el botón de pausa.
 	$Izquierda.visible = not get_tree().paused
 	$Derecha.visible = not get_tree().paused
+	_update_power_button()
+
+
+# Botón del poder (el lobo): apagado mientras la barra de poder no está llena; llena, late para que se note.
+func _update_power_button() -> void:
+	var button := get_node_or_null("Derecha/Poder") as CanvasItem
+	if button == null:
+		return
+	var hero := get_tree().get_first_node_in_group("player")
+	var charged: bool = hero != null and hero.has_method("power_ready") and bool(hero.call("power_ready"))
+	if charged:
+		var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.008)
+		button.modulate = Color(1, 1, 1).lerp(Color(1.5, 1.25, 1.1), pulse)
+	else:
+		button.modulate = Color(0.55, 0.55, 0.55, 0.6)

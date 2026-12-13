@@ -120,6 +120,9 @@ const JUMP_FALL_FRAME_SPEED: float = 900.0
 var input_locked: bool = false
 var is_blocking: bool = false
 var _run_latched: bool = false
+## CAMBIO: true mientras el personaje corre de verdad (Shift, o L3 del mando enganchado). Lo lee PlayerStatus
+## (scripts/systems/player_status.gd) para subir el cansancio al correr.
+var is_running: bool = false
 const LOCOMOTION_CLIPS: Array[StringName] = [&"walk", &"run"]
 ## Compañero: true mientras se apura para alcanzar al personaje que juegas (se apaga recién al acercarse bien,
 ## así no alterna caminar/correr cuadro a cuadro justo en el límite de distancia).
@@ -299,6 +302,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		_locomotion = Vector2.ZERO
 		return
+	is_running = false  # CAMBIO: se recalcula más abajo, solo mientras corre de verdad
 	_damage_recoil = move_toward(_damage_recoil, 0.0, delta * 0.8)
 	anim.rotation = _damage_recoil
 	if _await_action_release and not (Input.is_action_pressed("jump") or Input.is_action_pressed("attack") or Input.is_action_pressed("kick")):
@@ -431,6 +435,7 @@ func _physics_process(delta: float) -> void:
 	if input_vector == Vector2.ZERO:
 		_run_latched = false
 	var running: bool = input_vector != Vector2.ZERO and (Input.is_action_pressed("run") or _run_latched)
+	is_running = running  # CAMBIO: avisa a PlayerStatus para que correr suba el cansancio
 	var top_speed: float = speed * PlayerStatus.speed_multiplier(self) * (run_speed_multiplier if running else 1.0)
 	_locomotion = _locomotion.move_toward(input_vector * top_speed, response * (1.3 if running else 1.0) * delta)
 	velocity = _locomotion + knockback

@@ -109,7 +109,7 @@ dialogue_lines = Array[String](["Mara-Cuatro puertas. Detrás de cada una, un cu
 
 [node name="Motion" parent="Mara" index="0"]
 position = Vector2(1.2815, -153.78)
-scale = Vector2(1.2815, 1.2815)
+scale = Vector2(1.17, 1.17)
 idle_face_direction = -1.0
 
 [node name="SalidaSala" type="Area2D" parent="." unique_id=135065102]
@@ -194,10 +194,10 @@ position = Vector2(300, 300)
 position = Vector2(1420, 300)
 
 [node name="Muneca01_p" parent="." unique_id=721936761 instance=ExtResource("m01")]
-position = Vector2(1900, 320)
+position = Vector2(1927, 324)
 
 [node name="Frasco" type="Area2D" parent="." unique_id=1786747585]
-position = Vector2(1300, 258)
+position = Vector2(1260, 296)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

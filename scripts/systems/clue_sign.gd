@@ -5,7 +5,7 @@ extends Area2D
 ## DialogueManager. Reutilizable para cualquier pista del juego
 ## (no solo la del monolito).
 
-@export var lines: Array[String] = ["PLACEHOLDER: escribí acá la pista real."]
+@export var lines: Array[String] = ["PLACEHOLDER: escrib acá la pista real."]
 @export var speaker_name: String = ""
 ## true = la pista aparece sola al acercarte (no hace falta pulsar E).
 @export var auto_show: bool = true

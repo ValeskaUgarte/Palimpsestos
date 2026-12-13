@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/tactil/hablar_pulsado.png" id="tac_hablar_p"]
 [ext_resource type="Texture2D" path="res://assets/ui/tactil/pausa.png" id="tac_pausa_n"]
 [ext_resource type="Texture2D" path="res://assets/ui/tactil/pausa_pulsado.png" id="tac_pausa_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/tactil/poder.png" id="tac_poder_n"]
+[ext_resource type="Texture2D" path="res://assets/ui/tactil/poder_pulsado.png" id="tac_poder_p"]
 
 [node name="ControlesTactiles" type="CanvasLayer"]
 layer = 60
@@ -93,6 +95,15 @@ texture_normal = ExtResource("tac_bloquear_n")
 texture_pressed = ExtResource("tac_bloquear_p")
 passby_press = false
 action = &"block"
+
+
+[node name="Poder" type="TouchScreenButton" parent="Derecha"]
+position = Vector2(-390, -292)
+scale = Vector2(0.38, 0.38)
+texture_normal = ExtResource("tac_poder_n")
+texture_pressed = ExtResource("tac_poder_p")
+passby_press = false
+action = &"power"
 
 
 [node name="Hablar" type="TouchScreenButton" parent="Derecha"]

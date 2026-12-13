@@ -1,10 +1,10 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://yj0142r3i4jv"]
 
-[ext_resource type="Texture2D" path="res://assets/enemies/WolfWhite/WolfWhite-punch.png" id="1_pmsqh"]
-[ext_resource type="Texture2D" path="res://assets/enemies/WolfWhite/wolfwhite-sheet.png" id="1_sheet"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="3_y7fel"]
-[ext_resource type="Texture2D" path="res://assets/enemies/WolfWhite/WolfWhite-walk.png" id="4_vri0f"]
-[ext_resource type="Texture2D" path="res://assets/enemies/WolfWhite/wolfwhite-hurt.png" id="HURT_SHEET"]
+[ext_resource type="Texture2D" uid="uid://dudptj1oj0tvb" path="res://assets/enemies/WolfWhite/WolfWhite-punch.png" id="1_pmsqh"]
+[ext_resource type="Texture2D" uid="uid://hddk4t0ii43p" path="res://assets/enemies/WolfWhite/wolfwhite-sheet.png" id="1_sheet"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_y7fel"]
+[ext_resource type="Texture2D" uid="uid://cdby230hedm86" path="res://assets/enemies/WolfWhite/WolfWhite-walk.png" id="4_vri0f"]
+[ext_resource type="Texture2D" uid="uid://bar13kbfm8t20" path="res://assets/enemies/WolfWhite/wolfwhite-hurt.png" id="HURT_SHEET"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m6qyp"]
 atlas = ExtResource("1_pmsqh")
@@ -435,8 +435,6 @@ animations = [{
 }]
 script = ExtResource("3_y7fel")
 sprite_scale = 1.3184
-knockdown_start_frame = 2
-knockdown_frame = 4
 animation_scale = {
 "attack": 1.114,
 "death": 0.7020000000000001,
@@ -454,6 +452,8 @@ animation_feet = {
 frame_feet = {
 "death": [Vector2(198, 226), Vector2(198, 226), Vector2(198, 226), Vector2(198, 218), Vector2(198, 226)]
 }
+knockdown_frame = 4
+knockdown_start_frame = 2
 character_height = 186.0
 metadata/flip_death = true
 metadata/flip_hurt = true

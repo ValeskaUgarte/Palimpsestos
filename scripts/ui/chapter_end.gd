@@ -159,7 +159,7 @@ func _make_line(kind: String, text: String) -> Control:
 		# Sello de Valkyra Studio (tools/logo_valkyra.gd).
 		var seal := TextureRect.new()
 		seal.texture = load("res://assets/ui/valkyra/valkyra_sello.png") as Texture2D
-		seal.custom_minimum_size = Vector2(380, 170)
+		seal.custom_minimum_size = Vector2(460, 206)
 		seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		return seal

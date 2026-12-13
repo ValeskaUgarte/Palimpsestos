@@ -139,9 +139,8 @@ func _build_power_bar(parent: Control) -> void:
 	var factor: float = POWER_WIDTH / POWER_FRAME_SIZE.x
 	_power_gauge = Control.new()
 	_power_gauge.custom_minimum_size = POWER_FRAME_SIZE * factor
-	_power_gauge.mouse_filter = Control.MOUSE_FILTER_STOP
+	_power_gauge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_power_gauge.tooltip_text = "Poder: U · R3 · Golpe + Patada"
-	_power_gauge.gui_input.connect(_on_power_gauge_input)
 	row.add_child(_power_gauge)
 	var frame := TextureRect.new()
 	frame.texture = load(FRAME_POWER) as Texture2D
@@ -192,10 +191,10 @@ func _update_power_bar() -> void:
 	_power_fill.modulate = Color(1, 1, 1).lerp(Color(1.6, 1.4, 1.0), 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.01)) if full else Color(1, 1, 1)
 	_power_hint.visible = full
 	if full:
-		_power_hint.text = "¡Toca la barra!" if DisplayServer.is_touchscreen_available() else "¡Poder! U · R3"
+		_power_hint.text = "¡Toca el lobo!" if DisplayServer.is_touchscreen_available() else "¡Poder! U · R3"
 
 
-# Tocar o hacer clic en la barra llena lanza el golpe poderoso (pensado para el celular).
+# (Ya no se usa: en el celular el poder se lanza con el botón del lobo de controles_tactiles.)
 func _on_power_gauge_input(event: InputEvent) -> void:
 	var pressed: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
 		or (event is InputEventScreenTouch and event.pressed)

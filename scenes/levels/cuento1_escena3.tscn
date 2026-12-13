@@ -95,7 +95,7 @@ collision_mask = 0
 shape = SubResource("WallV3")
 
 [node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=1092044974]
-position = Vector2(12982, 0)
+position = Vector2(12765, -2)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=401386824]
@@ -192,7 +192,7 @@ position = Vector2(8423, 279)
 [node name="PauseMenu" parent="." unique_id=1324868627 instance=ExtResource("11_pause")]
 
 [node name="ChapterExit" type="Area2D" parent="." unique_id=1701096956]
-position = Vector2(12143, 44)
+position = Vector2(11926, 67)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("12_exit")
@@ -380,7 +380,7 @@ focus_speakers = Array[String](["Lobo"])
 focus_first_lines = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="S3_LoboAmenaza" unique_id=825108012]
-position = Vector2(-325, -117)
+position = Vector2(-242, -20)
 shape = SubResource("TrigShape3")
 
 [node name="S3_LoboCae" type="Node" parent="." unique_id=1669891984]

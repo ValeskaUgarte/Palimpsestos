@@ -58,7 +58,7 @@ zoom = 1.25
 
 [sub_resource type="Resource" id="P06"]
 script = ExtResource("20_step")
-lines = Array[String](["Madre-Ya no queda pan. Ni harina, ni leña que vender.", "Padre-Mañana encontraré algo. Siempre encuentro algo.", "Madre-Eso dijiste la semana pasada. Somos cuatro bocas y la despensa alcanza para dos.", "Padre-¿Qué estás diciendo?", "Madre-Llévalos al bosque. Bien adentro, donde la espesura no deja ver el camino. Enciéndeles un fuego, dales el último trozo de pan... y vuelve solo.", "Padre-Son nuestros hijos.", "Madre-Por eso mismo. Si se quedan, moriremos los cuatro. Si se van, al menos tú y yo veremos la primavera.", "El hombre no contesta. Mira hacia donde juegan los niños, y después mira el hacha.", "Padre-Que Dios me perdone.", "Madre-Dios no tiene hambre. Nosotros sí."])
+lines = Array[String](["Madre-Ya no queda pan. Ni harina, ni leña que vender.", "Padre-Mañana encontraré algo. Siempre encuentro algo.", "Madre-Eso dijiste la semana pasada. Somos cuatro bocas y la despensa alcanza para dos.", "Padre-¿Qué estás diciendo?", "Madre-Llévalos al bosque. Bien adentro, donde la espesura no deja ver el camino, dales el último trozo de pan... y vuelve solo.", "Padre-Son nuestros hijos.", "Madre-Por eso mismo. Si se quedan, moriremos los cuatro.", "El hombre no contesta. Mira hacia donde juegan los niños.", "Padre-Que Dios me perdone.", "Madre-Dios no tiene hambre. Nosotros sí."])
 
 [sub_resource type="Resource" id="P07"]
 script = ExtResource("20_step")
@@ -115,7 +115,7 @@ target = NodePath("../Padre")
 
 [sub_resource type="Resource" id="P15"]
 script = ExtResource("20_step")
-lines = Array[String](["Padre-Hansel, Gretel. Vengan conmigo: vamos al bosque a buscar leña.", "Gretel-¿Todos juntos?", "Padre-Todos juntos.", "Hansel-Anoche los oí hablar, Gretel. No te sueltes de mi mano.", "Gretel-¿Y las piedras blancas?", "Hansel-Madre cerró la puerta con llave. Solo me quedó el pan."])
+lines = Array[String](["Padre-Hansel, Gretel. Vengan conmigo: vamos al bosque a buscar leña.", "Gretel-¿Todos juntos?", "Padre-Todos juntos.", "En realidad, los niños si habían escuchado de sus planes"])
 
 [sub_resource type="Resource" id="P16"]
 script = ExtResource("20_step")
@@ -149,7 +149,7 @@ seconds = 5.0
 
 [sub_resource type="Resource" id="P20"]
 script = ExtResource("20_step")
-lines = Array[String](["Hansel camina el último. Cada pocos pasos se agacha y deja caer una miga de pan sobre el camino.", "El padre no se da vuelta ni una sola vez."])
+lines = Array[String](["Cada pocos pasos Hansel deja caer una miga de pan en el camino.", "El padre no se da vuelta ni una sola vez."])
 
 [sub_resource type="Resource" id="P21"]
 script = ExtResource("20_step")
@@ -213,7 +213,7 @@ seconds = 0.6
 
 [sub_resource type="Resource" id="P32"]
 script = ExtResource("20_step")
-lines = Array[String](["Las páginas se abren otra vez. Esta vez huelen a ceniza y a azúcar quemada.", "Elliot-Otro cuento... ¿Dónde estamos ahora?", "Thomas-Una casa, un bosque y dos niños detrás de su padre. No hace falta leer el título.", "Jhon-Hansel y Gretel. El de la casa de dulces.", "Mara-La casa de dulces es el final. El principio es el hambre.", "Stephy-¿Y tú quién eres?", "Mara-Mara. Guardo las versiones que nadie quiere leer.", "Mara-En la primera que se imprimió, la mujer que los manda al bosque no es una madrastra. Es su madre.", "Mara-Años después alguien raspó esa palabra y escribió otra encima. Así dolía menos.", "Elliot-Un palimpsesto.", "Mara-Exacto. Lo borrado no desaparece. Solo espera.", "Stephy-Entonces sigamos las migas antes de que alguien se las coma."])
+lines = Array[String](["Las páginas se abren otra vez. Esta vez huelen a ceniza y a azúcar quemada.", "Elliot-Otro cuento... ¿Dónde estamos ahora?", "Thomas-Una casa, un bosque y dos niños detrás de su padre. No hace falta leer el título.", "Jhon-Hansel y Gretel. El de la casa de dulces.", "Mara-La casa de dulces es el final. El principio es el hambre.", "Stephy-¿Y tú quién eres?", "Mara-Mara. Estoy aca desde hace un tiempo, guardo las versiones que nadie quiere leer.", "Mara-En la primera que se imprimió, la mujer no es una madrastra. Es su madre.", "Mara-Años después alguien raspó esa palabra y escribió otra encima. Así dolía menos.", "John-Un palimpsesto.", "Mara-Exacto. Lo borrado no desaparece. Solo espera.", "Stephy-Alguién conoce la versión original?"])
 
 [sub_resource type="Resource" id="P33"]
 script = ExtResource("20_step")
@@ -343,7 +343,6 @@ dialogue_lines = Array[String](["Mara-Las versiones viejas no tienen final feliz
 
 [node name="Motion" parent="Mara" index="0"]
 position = Vector2(1.2815, -153.78)
-scale = Vector2(1.2815, 1.2815)
 idle_face_direction = -1.0
 
 [node name="Elliot" parent="." unique_id=1860587433 instance=ExtResource("3_elliot")]

@@ -33,6 +33,8 @@ extends Area2D
 		queue_redraw()
 ## Cartel grande que se muestra al pulsar E (tablero con anuncio).
 @export var poster_texture: Texture2D
+## Alto del cartel en pantalla (px). 0 = el normal. Para páginas o periódicos con texto que hay que leer, ~620.
+@export var poster_height: float = 0.0
 ## Líneas que se dicen una sola vez al cerrar el cartel (ej. lo que piensa Elliot tras leerlo). Admiten "Nombre-texto".
 @export var after_read_lines: Array[String] = []
 var _after_pending: bool = false
@@ -184,7 +186,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _read() -> void:
 	if poster_texture != null:
-		Mochila.show_poster_texture(poster_texture)
+		Mochila.show_poster_texture(poster_texture, poster_height)
 		if not after_read_lines.is_empty() and not GameSession.has_flag("leido:" + key):
 			_after_pending = true
 	elif not lines.is_empty():

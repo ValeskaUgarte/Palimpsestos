@@ -218,7 +218,7 @@ func _on_shown_finished() -> void:
 			enemy.engage(get_tree().get_first_node_in_group("player"))
 
 
-# --- Cámara del encuentro -----------------------------------------------------------------------------
+# --- Cámara del encuentro
 func _focus_target() -> Node2D:
 	var node := get_node_or_null(focus_node) as Node2D
 	if node == null:

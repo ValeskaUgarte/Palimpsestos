@@ -4,13 +4,16 @@ extends Node
 ## ENERGÍA / CANSANCIO: internamente se guarda el CANSANCIO (0-100, clave "fatiga"); la barra del HUD muestra
 ## la ENERGÍA que queda (energy() = 100 - cansancio: llena = descansado, vacía = agotado).
 ##   - Pelear y saltar lo gastan rápido; en peleas largas, más rápido todavía.
-##   - Correr / sprint lo gasta rápido (cuando exista esa acción; ya está preparado).
-##   - Caminar la gasta despacio (sin pelear, tarda más de un minuto en cansarse).
-##   - QUIETO y sin atacar la recupera: una barra vacía se llena en unos 8-10 s (más rápido mientras más rato descansa).
+##   - Correr / sprint lo gasta rápido (necesita que el personaje tenga "is_running" o una acción de correr).
+##   - CAMBIO: Caminar ya NO cansa: al empezar a caminar el cansancio BAJA poco a poco.
+##   - QUIETO y sin atacar la recupera mucho más rápido: una barra vacía se llena en unos 8-10 s
+##     (más rápido mientras más rato descansa).
 ##   - Cansado, cada esfuerzo cuesta más. Comer (pan, empanada, sopa, mate...) la recupera de golpe.
 ##   Cansado (60+ de cansancio): -10% de daño. Agotado (85+): -25% de daño y de velocidad (solo ahí se frena).
-## MIEDO (0-100): sube cerca del lobo final, con la vida baja o rodeado de enemigos; baja solo cuando pasa el
-##   peligro (o con mate, leche y el sello de sanación). Asustado (50+): -10% de daño. Aterrado (80+): -20%.
+## MIEDO (0-100): CAMBIO: sube con CUALQUIER enemigo cerca (más con varios), con la vida baja y cerca del lobo final.
+##   Asustado (50+): -10% de daño y camina más lento. Aterrado (80+): -20% de daño y camina mucho más lento.
+##   Por debajo de 50 baja solo al pasar el peligro. Desde 50 casi no baja solo: hay que calmarlo con
+##   mate, leche, vino, frutas, el sello de sanación, etc. (ver StoryItems).
 ## MEJORAS (sellos, se guardan con la partida): habilidad (+10% de daño), combo (+4 al 3er golpe)
 ##   y guardia (-8% de daño recibido). Máximo MAX_SEALS de cada una.
 ## El pastel de frutas duplica el remate del combo durante unos segundos (COMBO_TEMP_BONUS).
@@ -25,8 +28,9 @@ const SCARED_AT := 50.0
 const TERROR_AT := 80.0
 
 # CANSANCIO DINÁMICO (puntos por segundo; positivo = sube, negativo = baja). Todo se ajusta desde aquí.
-const FATIGUE_WALK := 0.8         # caminar: sube despacio (de 0 a 'cansado' en ~75 s caminando)
-const FATIGUE_RUN := 8.0          # correr / sprint: sube muy rápido (sin tecla aún)
+const FATIGUE_WALK := 0.8         # YA NO SE USA (caminar ahora recupera). Se deja por si otro archivo la nombra.
+const FATIGUE_WALK_RECOVER := 2.5 # CAMBIO: caminando el cansancio BAJA esto por segundo (de 100 a 0 en ~40 s)
+const FATIGUE_RUN := 8.0          # correr / sprint: sube muy rápido
 const FATIGUE_FIGHT_MIN := 6.0    # pelear: sube muy rápido...
 const FATIGUE_FIGHT_MAX := 12.0   # ...y más en peleas largas
 const FATIGUE_FIGHT_RAMP := 6.0   # segundos de pelea seguida para llegar al máximo
@@ -38,13 +42,24 @@ const FIGHT_GRACE := 1.0          # pausa (s) entre golpes que aún cuenta como 
 const FATIGUE_REST_MIN := 7.0
 const FATIGUE_REST_MAX := 13.0
 const FATIGUE_REST_RAMP := 3.0
+# CAMBIO: nombres de acciones del Mapa de entradas que cuentan como "correr" (si existe alguna y está pulsada).
+const RUN_ACTIONS := ["sprint", "run", "correr"]
 
 # Miedo por segundo (positivo sube, negativo baja).
 const FEAR_BOSS := 5.0
 const FEAR_LOW_LIFE := 3.0
-const FEAR_CROWD := 2.0
-const FEAR_CALM := -2.5
-const FEAR_MAX_FROM_DANGER := 80.0
+const FEAR_CROWD := 3.0           # CAMBIO: 2 o más enemigos cerca (antes 2.0)
+const FEAR_ENEMY := 2.0           # CAMBIO: UN enemigo cerca ya da miedo (antes no pasaba nada)
+const FEAR_CALM := -2.5           # sin peligro y con miedo bajo (menos de SCARED_AT): se calma solo
+const FEAR_CALM_SCARED := -0.25   # CAMBIO: sin peligro pero ya asustado (50+): casi no baja solo, hay que consumir algo
+# CAMBIO: tope de miedo que puede dar cada fuente de peligro (antes todas topaban en 80).
+const FEAR_CAP_ENEMY := 60.0      # un enemigo: llega a "asustado", no a "aterrado"
+const FEAR_CAP_CROWD := 85.0      # varios enemigos: puede llegar a "aterrado"
+const FEAR_CAP_LOW_LIFE := 90.0
+const FEAR_CAP_BOSS := 100.0
+# CAMBIO: reacción de movilidad del miedo (multiplica la velocidad de caminar).
+const FEAR_SPEED_SCARED := 0.9    # asustado (50+)
+const FEAR_SPEED_TERROR := 0.65   # aterrado (80+)
 
 const MAX_SEALS := 5
 const SKILL_PER_SEAL := 0.10
@@ -85,9 +100,9 @@ func _process(delta: float) -> void:
 	var moving: bool = player.velocity.length() > 20.0 and not talking
 	var attacking: bool = bool(player.get("is_attacking")) and not talking
 	var jumping: bool = bool(player.get("is_jumping")) and not talking
-	# Correr / sprint: se activa si el personaje tiene "is_running" o existe una acción "sprint" (aún no hay).
+	# Correr / sprint: se activa si el personaje tiene "is_running" o está pulsada una acción de RUN_ACTIONS.
 	var run_flag = player.get("is_running")  # puede no existir (null): por eso no se convierte con bool()
-	var running: bool = moving and ((run_flag is bool and run_flag) or (InputMap.has_action("sprint") and Input.is_action_pressed("sprint")))
+	var running: bool = moving and ((run_flag is bool and run_flag) or _run_pressed())
 	var current := float(data["fatiga"])
 	if attacking:
 		_since_attack = 0.0
@@ -109,8 +124,8 @@ func _process(delta: float) -> void:
 		rate = effort * (1.0 + FATIGUE_WINDED * (current / 100.0))
 		_still_time = 0.0
 	elif moving:
-		# Caminando tranquilo: sube despacio (no recupera: solo descansa quien se queda quieto).
-		rate = FATIGUE_WALK
+		# CAMBIO: caminando tranquilo el cansancio BAJA despacio (antes subía). Detenerse recupera más rápido.
+		rate = -FATIGUE_WALK_RECOVER
 		_still_time = 0.0
 	else:
 		# Quieto (sin atacar ni saltar): recupera rápido, y más rápido mientras más rato descansa.
@@ -121,22 +136,34 @@ func _process(delta: float) -> void:
 		_announce_changes(data)  # en un diálogo solo se descansa; el miedo queda congelado como antes
 		return
 	# --- miedo ---
-	var fear_rate := FEAR_CALM
+	# CAMBIO: cada fuente de peligro tiene su propia velocidad y su propio tope (ver constantes FEAR_*).
+	var current_fear := float(data["miedo"])
+	var fear_rate := FEAR_CALM if current_fear < SCARED_AT else FEAR_CALM_SCARED
+	var cap := 0.0
 	var danger := false
 	var health = player.get("health")
 	var boss := get_tree().get_first_node_in_group("story_boss")
+	var near := _enemies_near(player, 450.0)
 	if boss != null and not bool(boss.get("_dead")) and boss.ground_position().distance_to(player.ground_position()) < 850.0:
 		fear_rate = FEAR_BOSS
+		cap = FEAR_CAP_BOSS
 		danger = true
 	elif health != null and health.current_health < health.max_health * 0.3:
 		fear_rate = FEAR_LOW_LIFE
+		cap = FEAR_CAP_LOW_LIFE
 		danger = true
-	elif _enemies_near(player, 450.0) >= 2:
+	elif near >= 2:
 		fear_rate = FEAR_CROWD
+		cap = FEAR_CAP_CROWD
 		danger = true
-	var fear := float(data["miedo"]) + fear_rate * delta
+	elif near == 1:
+		fear_rate = FEAR_ENEMY
+		cap = FEAR_CAP_ENEMY
+		danger = true
+	var fear := current_fear + fear_rate * delta
 	if danger:
-		fear = minf(fear, maxf(FEAR_MAX_FROM_DANGER, float(data["miedo"])))
+		# El peligro sube el miedo solo hasta su tope (si ya estaba más alto, no lo baja ni lo sube).
+		fear = minf(fear, maxf(cap, current_fear))
 	data["miedo"] = clampf(fear, 0.0, 100.0)
 	_announce_changes(data)
 	_save_clock += delta
@@ -193,10 +220,16 @@ func _is_hero(player: Node) -> bool:
 func speed_multiplier(player: Node) -> float:
 	if not _is_hero(player):
 		return 1.0
-	# Solo el agotamiento extremo frena al personaje (cansado camina y corre normal; el daño sí baja).
 	var factor := 1.0
+	# El agotamiento extremo frena al personaje (cansado camina y corre normal; el daño sí baja).
 	if fatigue() >= EXHAUSTED_AT:
 		factor *= 0.75
+	# CAMBIO: el miedo también frena (reacción de movilidad). Para volver a la velocidad normal hay que calmarlo.
+	var scared := fear()
+	if scared >= TERROR_AT:
+		factor *= FEAR_SPEED_TERROR
+	elif scared >= SCARED_AT:
+		factor *= FEAR_SPEED_SCARED
 	return factor
 
 
@@ -313,6 +346,14 @@ func _enemies_near(player: Node, radius: float) -> int:
 	return count
 
 
+## CAMBIO: true si está pulsada alguna de las acciones de correr que existan en el Mapa de entradas.
+func _run_pressed() -> bool:
+	for action in RUN_ACTIONS:
+		if InputMap.has_action(action) and Input.is_action_pressed(action):
+			return true
+	return false
+
+
 # Avisos arriba cuando Elliot cruza un umbral (una sola vez por subida).
 func _announce_changes(data: Dictionary) -> void:
 	var tired := float(data["fatiga"])
@@ -323,7 +364,8 @@ func _announce_changes(data: Dictionary) -> void:
 	var scared := float(data["miedo"])
 	var level_m := 2 if scared >= TERROR_AT else (1 if scared >= SCARED_AT else 0)
 	if level_m > _fear_level:
-		_say("El miedo le tiembla en las manos." if level_m == 2 else "Elliot siente miedo.")
+		# CAMBIO: el aviso dice qué hacer para calmarse.
+		_say("El miedo le tiembla en las manos. Necesita algo que lo calme." if level_m == 2 else "Elliot siente miedo. Algo de beber o comer lo calmaría.")
 	_fear_level = level_m
 
 

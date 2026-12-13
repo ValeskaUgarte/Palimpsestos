@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ce7ioblmk5vao" path="res://scenes/ui/hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" uid="uid://2go41el7ernn" path="res://scripts/systems/level_exit.gd" id="14_exit"]
+[ext_resource type="Texture2D" uid="uid://cic0shbcrtgny" path="res://assets/ui/acertijos/hyg/mesa.png" id="14_niquy"]
 [ext_resource type="Script" uid="uid://bttj3ypna3gy" path="res://scripts/systems/story_trigger.gd" id="15_story"]
 [ext_resource type="PackedScene" uid="uid://bw2lsbac70y7n" path="res://scenes/ui/chapter_presentation.tscn" id="16_presentation"]
 [ext_resource type="Script" uid="uid://ckl6gi28axmih" path="res://scripts/systems/walkable_path.gd" id="17_path"]
@@ -20,7 +21,6 @@
 [ext_resource type="Script" uid="uid://d1wb2ekkvc6r5" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
 [ext_resource type="Script" uid="uid://dibbwvisouq0s" path="res://scripts/systems/breakable_prop.gd" id="prop_gd"]
 [ext_resource type="Texture2D" uid="uid://d0j7iqy351ufc" path="res://assets/props/hyg/cocina/cerezas.png" id="p_cerezas"]
-[ext_resource type="Texture2D" uid="uid://l4py33ikedtj" path="res://assets/props/hyg/cocina/mesa.png" id="p_mesa"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(2789, 40)
@@ -126,10 +126,10 @@ icon_texture = ExtResource("d_bufon")
 position = Vector2(1000, 300)
 
 [node name="Muneca04_d" parent="." unique_id=1960609167 instance=ExtResource("m04")]
-position = Vector2(1300, 320)
+position = Vector2(1116, 307)
 
 [node name="Muneca01_d" parent="." unique_id=14798264 instance=ExtResource("m01")]
-position = Vector2(1750, 300)
+position = Vector2(2035, 312)
 
 [node name="Cerezas" type="Area2D" parent="." unique_id=2143187025]
 position = Vector2(820, 262)
@@ -155,19 +155,19 @@ item_id = "mate"
 key = "Mate_c4"
 
 [node name="Mesita_Tarta_c4" type="Area2D" parent="." unique_id=335325480]
-position = Vector2(1250, 262)
+position = Vector2(1226, 284)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 script = ExtResource("prop_gd")
-texture = ExtResource("p_mesa")
+texture = ExtResource("14_niquy")
 draw_width = 230.0
 breakable = false
 push_distance = 4.0
 
 [node name="Tarta_c4" type="Area2D" parent="Mesita_Tarta_c4" unique_id=747896860]
-position = Vector2(0, -54)
+position = Vector2(16, -147)
 script = ExtResource("food_gd")
 item_id = "tarta_horno"
 draw_width = 62.0

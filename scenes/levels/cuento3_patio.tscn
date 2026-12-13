@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/npc/bella/Gemelos/luna.png" id="12_o5lxx"]
 [ext_resource type="SpriteFrames" path="res://assets/npc/bella/Gemelos/luna-actions.tres" id="13_ttitq"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/NPC_Vecina.tscn" id="14_6eeo1"]
-[ext_resource type="SpriteFrames" path="res://assets/npc/vecina.tres" id="15_neusi"]
+[ext_resource type="SpriteFrames" path="res://assets/npc/bella/MujerCocinero/mujer_cocinero-actions.tres" id="15_neusi"]
 [ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="16_kipmk"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Talia.tscn" id="17_3nbwy"]
 [ext_resource type="Texture2D" path="res://assets/characters/Talia/Talia.png" id="18_d4cca"]
@@ -430,7 +430,6 @@ animation = &"idle"
 script = ExtResource("10_18if4")
 face_player = false
 idle_face_direction = 1.0
-foot_position = Vector2(-45.2, 103.63)
 
 [node name="CollisionShape2D" parent="Ninos/MujerCocinero" index="1" unique_id=183638987]
 position = Vector2(-19, 13)

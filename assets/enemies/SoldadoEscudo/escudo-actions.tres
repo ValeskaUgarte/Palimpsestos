@@ -1,13 +1,13 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://huc3b2iw3mnl"]
 
-[ext_resource type="Texture2D" path="res://assets/enemies/SoldadoEscudo/escudo-punch.png" id="1_afdcc"]
-[ext_resource type="Texture2D" path="res://assets/enemies/SoldadoEscudo/escudo-block.png" id="2_fv8nh"]
-[ext_resource type="Texture2D" path="res://assets/enemies/SoldadoEscudo/escudo-death.png" id="3_lnc1s"]
-[ext_resource type="Texture2D" path="res://assets/enemies/SoldadoEscudo/escudo-dodge_lean.png" id="4_1he6m"]
-[ext_resource type="Texture2D" path="res://assets/enemies/SoldadoEscudo/escudo-hit_react.png" id="5_g8are"]
-[ext_resource type="Texture2D" path="res://assets/enemies/SoldadoEscudo/escudo-walk.png" id="6_dh87i"]
-[ext_resource type="Texture2D" path="res://assets/enemies/SoldadoEscudo/escudo-kick.png" id="7_xhohb"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="8_xgs0y"]
+[ext_resource type="Texture2D" uid="uid://4vhn8i77taup" path="res://assets/enemies/SoldadoEscudo/escudo-punch.png" id="1_afdcc"]
+[ext_resource type="Texture2D" uid="uid://cpyo6vauxxv2f" path="res://assets/enemies/SoldadoEscudo/escudo-block.png" id="2_fv8nh"]
+[ext_resource type="Texture2D" uid="uid://d2wjeg6l34dfx" path="res://assets/enemies/SoldadoEscudo/escudo-death.png" id="3_lnc1s"]
+[ext_resource type="Texture2D" uid="uid://wva38eyu1tkl" path="res://assets/enemies/SoldadoEscudo/escudo-dodge_lean.png" id="4_1he6m"]
+[ext_resource type="Texture2D" uid="uid://csu1u1avoaaaj" path="res://assets/enemies/SoldadoEscudo/escudo-hit_react.png" id="5_g8are"]
+[ext_resource type="Texture2D" uid="uid://brjubclfju047" path="res://assets/enemies/SoldadoEscudo/escudo-walk.png" id="6_dh87i"]
+[ext_resource type="Texture2D" uid="uid://c45q5cle164n7" path="res://assets/enemies/SoldadoEscudo/escudo-kick.png" id="7_xhohb"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="8_xgs0y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ighl3"]
 atlas = ExtResource("1_afdcc")
@@ -1293,7 +1293,6 @@ animations = [{
 }]
 script = ExtResource("8_xgs0y")
 sprite_scale = 1.866
-animation_scale = {}
 animation_feet = {
 "attack": Vector2(78, 233),
 "block": Vector2(91, 217),

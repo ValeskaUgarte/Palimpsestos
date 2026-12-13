@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://gmqvkyt0tabi"]
 
 [ext_resource type="Script" uid="uid://uh8pe5vq1oc" path="res://scripts/systems/level.gd" id="1_level"]
-[ext_resource type="Script" path="res://scripts/systems/wake_up_intro.gd" id="wake_intro"]
 [ext_resource type="PackedScene" uid="uid://3p36cjprpd2q" path="res://scenes/characters/player/Elliot.tscn" id="2_elliot"]
 [ext_resource type="PackedScene" uid="uid://bxsw6g3gikck0" path="res://scenes/characters/enemies/RangerWood.tscn" id="3_ranger"]
 [ext_resource type="PackedScene" uid="uid://b5hulsa2v6cik" path="res://scenes/characters/enemies/Wolf2.tscn" id="4b_wolf2"]
@@ -57,6 +56,7 @@
 [ext_resource type="Texture2D" uid="uid://bavdb05bdkdmp" path="res://assets/escenas/cuento1/escena_a13.png" id="scene_a13"]
 [ext_resource type="Script" uid="uid://blsfycm1a7crf" path="res://scripts/systems/story_trail.gd" id="trail_s1"]
 [ext_resource type="PackedScene" path="res://scenes/props/valla.tscn" id="valla_prop"]
+[ext_resource type="Script" uid="uid://cjkxdycub5dnm" path="res://scripts/systems/wake_up_intro.gd" id="wake_intro"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/Gnomo.tscn" id="wave_gnomo"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/WolfWhite.tscn" id="wave_wolfwhite"]
 
@@ -316,13 +316,13 @@ position = Vector2(420, 226)
 x_min = -200.0
 x_max = 220.0
 speed = 110.0
-run_chance = 0.7
 pause_min = 0.6
 pause_max = 1.8
+run_chance = 0.7
 
 [node name="Sprite" parent="Aldeano_Nino" index="0"]
-position = Vector2(0.33846155, -109.323074)
-scale = Vector2(0.6769231, 0.6769231)
+position = Vector2(0.3382722, -109.26192)
+scale = Vector2(0.6765444, 0.6765444)
 
 [node name="Obstaculo1_pila" parent="." unique_id=1548712512 instance=ExtResource("jump_obstacle")]
 position = Vector2(3600, 262)
@@ -330,46 +330,10 @@ region = Rect2(1188, 62, 251, 119)
 target_height = 165.0
 clear_height = 10.0
 
-[node name="Obstaculo2_tronco1" parent="." unique_id=2083604362 instance=ExtResource("jump_obstacle")]
-position = Vector2(5200, 262)
-region = Rect2(1481, 59, 250, 113)
-target_height = 160.0
-clear_height = 10.0
-
-[node name="Obstaculo3_losa" parent="." unique_id=1988238150 instance=ExtResource("jump_obstacle")]
-position = Vector2(6700, 262)
-region = Rect2(1937, 96, 219, 89)
-target_height = 145.0
-clear_height = 10.0
-
-[node name="Obstaculo5_tronco2" parent="." unique_id=2000013728 instance=ExtResource("jump_obstacle")]
-position = Vector2(9700, 262)
-region = Rect2(1188, 62, 251, 119)
-target_height = 165.0
-clear_height = 10.0
-
-[node name="Obstaculo6_plana" parent="." unique_id=1840822992 instance=ExtResource("jump_obstacle")]
-position = Vector2(11100, 262)
-region = Rect2(1481, 59, 250, 113)
-target_height = 160.0
-clear_height = 10.0
-
 [node name="Obstaculo8_tronco3" parent="." unique_id=1864498168 instance=ExtResource("jump_obstacle")]
-position = Vector2(13800, 262)
+position = Vector2(13843, 284)
 region = Rect2(1937, 96, 219, 89)
 target_height = 145.0
-clear_height = 10.0
-
-[node name="Obstaculo9_roca" parent="." unique_id=1496919745 instance=ExtResource("jump_obstacle")]
-position = Vector2(15200, 262)
-region = Rect2(1188, 62, 251, 119)
-target_height = 165.0
-clear_height = 10.0
-
-[node name="Obstaculo10_tronco1" parent="." unique_id=1923689818 instance=ExtResource("jump_obstacle")]
-position = Vector2(17300, 262)
-region = Rect2(1481, 59, 250, 113)
-target_height = 160.0
 clear_height = 10.0
 
 [node name="Perro" parent="." unique_id=2127423587 instance=ExtResource("amb_perro")]
@@ -380,8 +344,8 @@ follow_node = NodePath("../Aldeano_Nino")
 follow_gap = 90.0
 
 [node name="Sprite" parent="Perro" index="0"]
-position = Vector2(18.87584, -62.919464)
-scale = Vector2(0.8389262, 0.8389262)
+position = Vector2(16.77388, -62.90205)
+scale = Vector2(0.838694, 0.838694)
 
 [node name="Lobo3Blanco" parent="." unique_id=505055407 instance=ExtResource("new_wolf3")]
 position = Vector2(13400, 273)
@@ -467,8 +431,8 @@ position = Vector2(397, -66)
 position = Vector2(6209, 299)
 
 [node name="Motion" parent="Ethan" index="0" unique_id=606193905]
-position = Vector2(-12.788852, -161.16216)
-scale = Vector2(0.22635135, 0.22635135)
+position = Vector2(-12.862278, -160.66565)
+scale = Vector2(0.225654, 0.225654)
 animation = &"idle"
 
 [node name="EthanEncuentro" type="Area2D" parent="." unique_id=808560117]
@@ -501,8 +465,8 @@ position = Vector2(11605, 248)
 position = Vector2(-877, 157)
 
 [node name="Motion" parent="NPC_Mama" index="0"]
-position = Vector2(321.07825, -30.797026)
-scale = Vector2(0.20706043, 0.20706043)
+position = Vector2(320.9752, -30.825205)
+scale = Vector2(0.2071, 0.2071)
 face_player = false
 always_talk = true
 idle_face_direction = -1.0
@@ -516,8 +480,8 @@ position = Vector2(-650, 202)
 dialogue_lines = Array[String]([])
 
 [node name="Motion" parent="NPC_Vecina" index="0" unique_id=1815825590]
-position = Vector2(-52.160583, -41.065716)
-scale = Vector2(0.2109267, 0.2109267)
+position = Vector2(-52.159702, -41.047398)
+scale = Vector2(0.2109, 0.2109)
 face_player = false
 always_talk = true
 idle_face_direction = 1.0
@@ -534,8 +498,14 @@ position = Vector2(15420, 192)
 [node name="Oleada6_WolfWhite" parent="." unique_id=880051778 instance=ExtResource("wave_wolfwhite")]
 position = Vector2(17125, 214)
 
+[node name="CollisionShape2D" parent="Oleada6_WolfWhite/DetectionArea" parent_id_path=PackedInt32Array(880051778, 2052361832) index="0" unique_id=1195138901]
+position = Vector2(-158, -50)
+
 [node name="Oleada7_Gnomo" parent="." unique_id=75411960 instance=ExtResource("wave_gnomo")]
 position = Vector2(17783, 227)
+
+[node name="CollisionShape2D" parent="Oleada7_Gnomo/DetectionArea" parent_id_path=PackedInt32Array(75411960, 1340406709) index="0" unique_id=1054602036]
+position = Vector2(210, -61)
 
 [node name="HUD" parent="." unique_id=300448353 instance=ExtResource("6_hud")]
 
@@ -543,6 +513,7 @@ position = Vector2(17783, 227)
 
 [node name="ClueSign" type="Area2D" parent="." unique_id=100000001]
 position = Vector2(14750, 220)
+scale = Vector2(1.5, 1.5)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("9_clue")
@@ -550,7 +521,7 @@ lines = Array[String](["En la roca, alguien grabó el cuento tal como se contaba
 speaker_name = "Nota en la roca"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClueSign" unique_id=1123627326]
-position = Vector2(-6, 1)
+position = Vector2(1.333333, -0.66667175)
 shape = SubResource("ClueShape")
 
 [node name="Monolito" type="Area2D" parent="." unique_id=100000002]
@@ -720,14 +691,14 @@ draw_width = 185.0
 poster_texture = ExtResource("pk_tex_3")
 
 [node name="Objeto_pluma_2" type="Area2D" parent="RutaCuento" unique_id=890900870]
-position = Vector2(5200, 270)
+position = Vector2(5236, 271)
 script = ExtResource("pickup_gd")
 item_id = "pluma"
 key = "escena1_2"
 icon_texture = ExtResource("pk_tex_4")
 
 [node name="Objeto_huella_3" type="Area2D" parent="RutaCuento" unique_id=857968928]
-position = Vector2(8400, 270)
+position = Vector2(8081, 263)
 script = ExtResource("pickup_gd")
 item_id = "huella"
 author_lines = Array[String](["Los autores: lo que dejó esta huella fue borrado de todas las versiones. Lo sabemos."])
@@ -735,7 +706,7 @@ key = "escena1_3"
 icon_texture = ExtResource("pk_tex_5")
 
 [node name="Tablero_pasteles_caseros" type="Area2D" parent="RutaCuento" unique_id=49021456]
-position = Vector2(8300, 229)
+position = Vector2(8304.001, 257)
 scale = Vector2(0.7, 0.7)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Hallado en el río: un zapato pequeño y rojo. Su dueña, avisar a la guardia."])
@@ -746,7 +717,7 @@ poster_texture = ExtResource("49_lqi5l")
 after_read_lines = Array[String](["Elliot-Otra desaparecida... y no es el primer cartel así que veo. ¿Qué pasa en este bosque?"])
 
 [node name="Tablero_se_busca_ayuda" type="Area2D" parent="RutaCuento" unique_id=693242836]
-position = Vector2(12267, 249)
+position = Vector2(12267, 264)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Los niños no deben hablar con desconocidos del bosque. Los que lo hacen tardan en volver."])
 key = "escena1_5"
@@ -772,7 +743,7 @@ key = "escena1_7"
 icon_texture = ExtResource("pk_tex_10")
 
 [node name="Pista_Pisadas" type="Area2D" parent="RutaCuento" unique_id=423477407]
-position = Vector2(12900, 270)
+position = Vector2(12570, 237)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Pisadas que se apartan del camino hacia el bosque. Nadie las siguió."])
 key = "escena1_8"
@@ -787,7 +758,7 @@ key = "escena1_9"
 icon_texture = ExtResource("pk_tex_11")
 
 [node name="Pista_NotaTronco" type="Area2D" parent="RutaCuento" unique_id=930717799]
-position = Vector2(17500, 270)
+position = Vector2(17496, 239)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Una nota clavada en el tronco, con letra de abuela: «Lo que la siguió. Lo que la distrajo. Lo que cantaba. Lo que llevaba.»"])
 key = "escena1_10"
@@ -941,6 +912,7 @@ conversation_speakers = Array[String](["Niña", "Niño", ""])
 conversation_lines = Array[String](["Hermano, tengo hambre.", "Aguanta, solo hay que seguir las migas... ¿Dónde están las migas?", "Los pájaros se las comieron. El bosque no devuelve lo que se le deja."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Conv_Hansel_Gretel" unique_id=721179328]
+position = Vector2(-19, -51)
 shape = SubResource("ZonaConversacion")
 
 [node name="Narr_Casa_Stephy" type="Area2D" parent="." unique_id=964405646]
@@ -997,7 +969,7 @@ position = Vector2(9600, 165)
 [node name="NPC_Vieja" parent="." unique_id=302949355 instance=ExtResource("npc_vieja_scene")]
 modulate = Color(0.8, 0.88, 0.93, 1)
 z_index = 1
-position = Vector2(14220, 150)
+position = Vector2(14175, 95)
 
 [node name="S1_HombreCae" type="Node" parent="." unique_id=376078386]
 script = ExtResource("defeat_gd")
@@ -1032,11 +1004,11 @@ shape = SubResource("ZonaNarracion")
 
 [node name="Stephy_Lejana" parent="." unique_id=531362012 groups=["decorado"] instance=ExtResource("s1_stephy")]
 modulate = Color(0.95, 0.95, 1, 0.95)
-position = Vector2(11479, 236)
+position = Vector2(11436, 315)
 dialogue_lines = Array[String]([])
 auto_start = false
 
-[node name="DespertarElliot" type="Node" parent="."]
+[node name="DespertarElliot" type="Node" parent="." unique_id=1715486641]
 script = ExtResource("wake_intro")
 look_targets = Array[NodePath]([NodePath("../NPC_Vecina"), NodePath("../NPC_Mama"), NodePath("../Perro"), NodePath("../Aldeano_Nino")])
 

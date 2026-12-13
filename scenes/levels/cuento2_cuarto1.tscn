@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://3p36cjprpd2q" path="res://scenes/characters/player/Elliot.tscn" id="3_elliot"]
 [ext_resource type="PackedScene" uid="uid://bqbftey0wcqr1" path="res://scenes/characters/player/Jhon.tscn" id="4_jhon"]
 [ext_resource type="PackedScene" uid="uid://drsp32ijoxhea" path="res://scenes/characters/player/Thomas.tscn" id="5_thomas"]
+[ext_resource type="Texture2D" uid="uid://dasb2l3726ptf" path="res://assets/ui/tableros/diarioPagina1.png" id="8_oltvw"]
 [ext_resource type="PackedScene" uid="uid://ce7ioblmk5vao" path="res://scenes/ui/hud.tscn" id="12_hud"]
+[ext_resource type="Texture2D" uid="uid://cic0shbcrtgny" path="res://assets/ui/acertijos/hyg/mesa.png" id="13_mc2jo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" uid="uid://2go41el7ernn" path="res://scripts/systems/level_exit.gd" id="14_exit"]
 [ext_resource type="Script" uid="uid://bttj3ypna3gy" path="res://scripts/systems/story_trigger.gd" id="15_story"]
@@ -12,13 +14,11 @@
 [ext_resource type="Script" uid="uid://ckl6gi28axmih" path="res://scripts/systems/walkable_path.gd" id="17_path"]
 [ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="18_ambience"]
 [ext_resource type="Texture2D" uid="uid://dvga81ekibeln" path="res://assets/escenas/cuento2/dormitorio_infantil.png" id="bg0"]
-[ext_resource type="Texture2D" uid="uid://d4b8wto8nxogv" path="res://assets/ui/acertijos/hyg/muneca_trenzas.png" id="d_trenzas"]
 [ext_resource type="Script" uid="uid://dhin5ftacv0l" path="res://scripts/systems/food_item.gd" id="food_gd"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca01.tscn" id="m01"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca03.tscn" id="m03"]
 [ext_resource type="Script" uid="uid://d1wb2ekkvc6r5" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
 [ext_resource type="Script" uid="uid://dibbwvisouq0s" path="res://scripts/systems/breakable_prop.gd" id="prop_gd"]
-[ext_resource type="Texture2D" uid="uid://l4py33ikedtj" path="res://assets/props/hyg/cocina/mesa.png" id="p_mesa"]
 [ext_resource type="Texture2D" uid="uid://ditryyct8wxkh" path="res://assets/props/hyg/cocina/pastel.png" id="p_pastel"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
@@ -119,16 +119,19 @@ position = Vector2(1750, 330)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Un diario abierto en el suelo, con letra temblorosa:", "«Primera página. Llegó una niña con dos TRENZAS. Comió hasta dormirse. Ahora duerme en el estante y ya no tiene hambre.»"])
 key = "hyg_pagina1"
-icon_texture = ExtResource("d_trenzas")
+icon_texture = ExtResource("8_oltvw")
+poster_texture = ExtResource("8_oltvw")
+poster_height = 620.0
+after_read_lines = Array[String](["Un diario abierto en el suelo, con letra temblorosa."])
 
 [node name="Muneca01_a" parent="." unique_id=501671907 instance=ExtResource("m01")]
 position = Vector2(1200, 300)
 
 [node name="Muneca03_a" parent="." unique_id=1123113483 instance=ExtResource("m03")]
-position = Vector2(1500, 320)
+position = Vector2(1432, 308)
 
 [node name="Pastel" type="Area2D" parent="." unique_id=1677611197]
-position = Vector2(900, 262)
+position = Vector2(1905, 125)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -151,19 +154,19 @@ item_id = "leche"
 key = "Leche_c1"
 
 [node name="Mesita_Bocaditos_c1" type="Area2D" parent="." unique_id=1173412922]
-position = Vector2(1350, 262)
+position = Vector2(1900, 279)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 script = ExtResource("prop_gd")
-texture = ExtResource("p_mesa")
+texture = ExtResource("13_mc2jo")
 draw_width = 230.0
 breakable = false
 push_distance = 4.0
 
 [node name="Bocaditos_c1" type="Area2D" parent="Mesita_Bocaditos_c1" unique_id=168309709]
-position = Vector2(0, -54)
+position = Vector2(2, -143)
 script = ExtResource("food_gd")
 item_id = "bocaditos"
 draw_width = 62.0

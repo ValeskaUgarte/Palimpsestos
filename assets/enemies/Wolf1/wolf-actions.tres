@@ -1,10 +1,10 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://bimectasd0401"]
 
-[ext_resource type="Texture2D" path="res://assets/enemies/Wolf1/Wolf1-punch-nuevo.png" id="1_xlycc"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Wolf1/Wolf1-death.png" id="2_aftss"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="4_kligx"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Wolf1/Wolf1-hurt.png" id="HURT_SHEET"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Wolf1/Wolf1-walk.png" id="S2"]
+[ext_resource type="Texture2D" uid="uid://cmsrbcdqgsg0y" path="res://assets/enemies/Wolf1/Wolf1-punch-nuevo.png" id="1_xlycc"]
+[ext_resource type="Texture2D" uid="uid://twj0gmwme4pu" path="res://assets/enemies/Wolf1/Wolf1-death.png" id="2_aftss"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="4_kligx"]
+[ext_resource type="Texture2D" uid="uid://bhadbxgx4xh6b" path="res://assets/enemies/Wolf1/Wolf1-hurt.png" id="HURT_SHEET"]
+[ext_resource type="Texture2D" uid="uid://djjkph7xmfq51" path="res://assets/enemies/Wolf1/Wolf1-walk.png" id="S2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7tx6w"]
 atlas = ExtResource("1_xlycc")
@@ -446,12 +446,11 @@ animations = [{
 }]
 script = ExtResource("4_kligx")
 sprite_scale = 1.7664000000000002
-knockdown_start_frame = 3
 animation_scale = {
 "attack": 0.897,
-"death": 1.0050000000000001,
+"death": 1.005,
 "hurt": 0.98,
-"idle": 1.0090000000000001,
+"idle": 1.009,
 "walk": 1.0
 }
 animation_feet = {
@@ -465,5 +464,6 @@ frame_feet = {
 "death": [Vector2(124, 184), Vector2(121, 184), Vector2(101, 184), Vector2(95, 185), Vector2(96, 185), Vector2(104, 186), Vector2(129, 187), Vector2(129, 187)]
 }
 knockdown_frame = 6
+knockdown_start_frame = 3
 character_height = 194.0
 metadata/flip_death = false

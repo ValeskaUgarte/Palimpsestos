@@ -11,7 +11,7 @@ extends Area2D
 
 const FLAG_SOLVED := "mesa_escena1"
 ## Fichas de cada cilindro. La combinación (lo que la siguió, lo que la distrajo, lo que cantaba, lo que llevaba):
-## huella, flores, pluma, pastel.
+## huella, flores, pájaro (lo que cantaba era el ave, no la pluma), pastel.
 const ART := "res://assets/ui/acertijos/cilindros/"
 const SYMBOLS_PER_CYLINDER := [
 	["huella", "luna", "arbol", "garras"],
@@ -23,7 +23,7 @@ const SYMBOL_NAMES := {"huella": "Huella", "luna": "Luna", "arbol": "Árbol", "g
 	"hoja": "Hoja", "hongo": "Hongo", "rama": "Rama", "pluma": "Pluma", "pajaro": "Pájaro", "hojas": "Hojas", "ramita": "Ramita",
 	"pastel": "Pastel", "pocion": "Poción", "tarta": "Tarta", "pan": "Pan"}
 const QUESTIONS := ["pregunta_siguio", "pregunta_distrajo", "pregunta_cantaba", "pregunta_llevaba"]
-const SOLUTION := ["huella", "flores", "pluma", "pastel"]
+const SOLUTION := ["huella", "flores", "pajaro", "pastel"]
 ## Con qué ficha empieza cada cilindro (ninguno en la respuesta).
 const START := [2, 1, 3, 2]
 ## Cara de los 4 cilindros chicos en el dibujo del baúl (píxeles de baul_cerrado.png / baul_abierto.png). Encima se
@@ -158,7 +158,7 @@ func _open_panel() -> void:
 		# La pregunta de este cilindro, en su pergamino.
 		var question := TextureRect.new()
 		question.texture = load(ART + QUESTIONS[index] + ".png") as Texture2D
-		question.custom_minimum_size = Vector2(150, 128)
+		question.custom_minimum_size = Vector2(205, 178)
 		question.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		question.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		cell.add_child(question)
@@ -171,7 +171,7 @@ func _open_panel() -> void:
 		for id in SYMBOLS_PER_CYLINDER[index]:
 			textures.append(load(ART + "grabado_" + String(id) + ".png") as Texture2D)
 		reel.symbols = textures
-		reel.custom_minimum_size = Vector2(150, 196)
+		reel.custom_minimum_size = Vector2(150, 168)
 		reel.set_selected(int(_cylinders[index]))
 		reel.turned.connect(_on_reel_turned.bind(index))
 		reel.gui_input.connect(_on_reel_input.bind(reel))
@@ -181,7 +181,7 @@ func _open_panel() -> void:
 		var down := _art_button(down_tex, Vector2(54, 36))
 		down.pressed.connect(reel.turn.bind(1))
 		cell.add_child(down)
-		var name_label := _label("", 16, Color(0.96, 0.9, 0.76))
+		var name_label := _label("", 19, Color(0.96, 0.9, 0.76))
 		name_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 		name_label.add_theme_constant_override("outline_size", 4)
 		cell.add_child(name_label)

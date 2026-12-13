@@ -110,6 +110,12 @@ func _ready() -> void:
 	party.name = "Party"
 	add_child(party)
 	party.setup(self)
+	# Primero se habla, después se pelea: enemigos escondidos cerca de personajes y conversaciones (enemy_hold.gd).
+	var hold := Node.new()
+	hold.name = "EnemyHold"
+	hold.set_script(preload("res://scripts/systems/enemy_hold.gd"))
+	add_child(hold)
+	hold.call("setup", self)
 	var reached_part := part if part >= 0 else GameSession.first_part_of(scene_file_path)
 	GameSession.mark_reached_part(reached_part)
 	GameSession.enter_level(self)

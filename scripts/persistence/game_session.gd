@@ -543,4 +543,3 @@ func item_ids() -> Array:
 			ids.append(id)
 	ids.sort()
 	return ids
-

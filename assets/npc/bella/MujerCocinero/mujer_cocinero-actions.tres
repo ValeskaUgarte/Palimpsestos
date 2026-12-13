@@ -1,0 +1,126 @@
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/npc/bella/MujerCocinero/mujer_cocinero_walk.png" id="1_2f2vs"]
+[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="2_33ffr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vc4gr"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skwwo"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47btv"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jwdw"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsnhe"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35kqx"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4m6k4"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lk0r"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wth12"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yl6k4"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(1024, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f02ko"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wuw6h"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(256, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_keh45"]
+atlas = ExtResource("1_2f2vs")
+region = Rect2(512, 512, 256, 256)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vc4gr")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vc4gr")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vc4gr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skwwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47btv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jwdw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsnhe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35kqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4m6k4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lk0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wth12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yl6k4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f02ko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wuw6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_keh45")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+script = ExtResource("2_33ffr")
+sprite_scale = 1.746031746031746
+animation_feet = {
+"idle": Vector2(120, 224),
+"talk": Vector2(120, 224),
+"walk": Vector2(120, 224)
+}

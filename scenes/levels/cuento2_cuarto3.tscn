@@ -4,24 +4,24 @@
 [ext_resource type="PackedScene" uid="uid://3p36cjprpd2q" path="res://scenes/characters/player/Elliot.tscn" id="3_elliot"]
 [ext_resource type="PackedScene" uid="uid://bqbftey0wcqr1" path="res://scenes/characters/player/Jhon.tscn" id="4_jhon"]
 [ext_resource type="PackedScene" uid="uid://drsp32ijoxhea" path="res://scenes/characters/player/Thomas.tscn" id="5_thomas"]
+[ext_resource type="Texture2D" uid="uid://cykjefx6vak00" path="res://assets/ui/tableros/diarioPagina3.png" id="8_tvg81"]
 [ext_resource type="PackedScene" uid="uid://ce7ioblmk5vao" path="res://scenes/ui/hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" uid="uid://2go41el7ernn" path="res://scripts/systems/level_exit.gd" id="14_exit"]
+[ext_resource type="Texture2D" uid="uid://cic0shbcrtgny" path="res://assets/ui/acertijos/hyg/mesa.png" id="14_tvg81"]
 [ext_resource type="Script" uid="uid://bttj3ypna3gy" path="res://scripts/systems/story_trigger.gd" id="15_story"]
 [ext_resource type="PackedScene" uid="uid://bw2lsbac70y7n" path="res://scenes/ui/chapter_presentation.tscn" id="16_presentation"]
+[ext_resource type="Texture2D" uid="uid://bbwpmm43cn3ss" path="res://assets/ui/tableros/detenidaBiblioteca.png" id="16_tvg81"]
 [ext_resource type="Script" uid="uid://ckl6gi28axmih" path="res://scripts/systems/walkable_path.gd" id="17_path"]
 [ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="18_ambience"]
 [ext_resource type="Texture2D" uid="uid://dn3cqwi0es7c7" path="res://assets/escenas/cuento2/dormitorio_gotico.png" id="bg0"]
-[ext_resource type="Texture2D" uid="uid://dcc5d7coqf5or" path="res://assets/ui/acertijos/hyg/muneca_encaje.png" id="d_encaje"]
 [ext_resource type="Script" uid="uid://dhin5ftacv0l" path="res://scripts/systems/food_item.gd" id="food_gd"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca01.tscn" id="m01"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca04.tscn" id="m04"]
 [ext_resource type="Script" uid="uid://d1wb2ekkvc6r5" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
 [ext_resource type="Script" uid="uid://dibbwvisouq0s" path="res://scripts/systems/breakable_prop.gd" id="prop_gd"]
 [ext_resource type="Texture2D" uid="uid://ceyw1oic7rou6" path="res://assets/props/hyg/cocina/frascos.png" id="p_frascos"]
-[ext_resource type="Texture2D" uid="uid://l4py33ikedtj" path="res://assets/props/hyg/cocina/mesa.png" id="p_mesa"]
 [ext_resource type="Texture2D" uid="uid://dibl853yj83yk" path="res://assets/props/hyg/cocina/tarta.png" id="p_tarta"]
-[ext_resource type="Texture2D" uid="uid://vbyidpy51h88" path="res://assets/ui/tableros/periodico.png" id="t_periodico"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(2789, 40)
@@ -117,20 +117,23 @@ shape = SubResource("ExitShape")
 position = Vector2(300, 300)
 
 [node name="Pagina3" type="Area2D" parent="." unique_id=730095053]
-position = Vector2(1800, 330)
+position = Vector2(1953, 342)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Una página bajo la almohada de la cama grande:", "«La tercera tenía un gorro de ENCAJE y no lloraba. Le cosí la boca igual.»"])
 key = "hyg_pagina3"
-icon_texture = ExtResource("d_encaje")
+icon_texture = ExtResource("8_tvg81")
+poster_texture = ExtResource("8_tvg81")
+poster_height = 620.0
+after_read_lines = Array[String](["Una página bajo la almohada de la cama grande."])
 
 [node name="Muneca01_c" parent="." unique_id=1366796556 instance=ExtResource("m01")]
 position = Vector2(1000, 300)
 
 [node name="Muneca04_c" parent="." unique_id=1208444222 instance=ExtResource("m04")]
-position = Vector2(1400, 320)
+position = Vector2(1367, 315)
 
 [node name="Tarta" type="Area2D" parent="." unique_id=1211318063]
-position = Vector2(650, 262)
+position = Vector2(524, 292)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -141,7 +144,7 @@ draw_width = 100.0
 drop_item = "leche"
 
 [node name="Frascos" type="Area2D" parent="." unique_id=111748776]
-position = Vector2(2120, 258)
+position = Vector2(2109, 314)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -164,19 +167,19 @@ item_id = "pan"
 key = "Pan_c3"
 
 [node name="Mesita_Bollos_c3" type="Area2D" parent="." unique_id=1346339144]
-position = Vector2(850, 262)
+position = Vector2(746, 319)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 script = ExtResource("prop_gd")
-texture = ExtResource("p_mesa")
+texture = ExtResource("14_tvg81")
 draw_width = 230.0
 breakable = false
 push_distance = 4.0
 
 [node name="Bollos_c3" type="Area2D" parent="Mesita_Bollos_c3" unique_id=996721523]
-position = Vector2(0, -54)
+position = Vector2(-16, -154)
 script = ExtResource("food_gd")
 item_id = "bollos"
 draw_width = 62.0
@@ -187,7 +190,10 @@ position = Vector2(2250, 330)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Otro recorte, pegado con cera en el marco del espejo. Tampoco es de este cuento.", "«DETENIDA UNA MUJER EN LA BIBLIOTECA CENTRAL. Arrancaba páginas de libros antiguos y las quemaba en el patio. \"Hay que borrar lo que está mal escrito\", declaró a la policía.»", "Mara lo lee dos veces. No dice nada.", "Thomas-¿Mara? ¿La conocías?", "Mara-Guárdalo. Ahora no."])
 key = "hyg_periodico2"
-icon_texture = ExtResource("t_periodico")
+icon_texture = ExtResource("16_tvg81")
+poster_texture = ExtResource("16_tvg81")
+poster_height = 620.0
+after_read_lines = Array[String](["Otro recorte, pegado con cera en el marco del espejo. Tampoco es de este cuento.", "Mara lo lee dos veces. No dice nada.", "Thomas-¿Mara? ¿La conocías?", "Mara-Guárdalo. Ahora no."])
 
 [node name="Elliot" parent="." unique_id=1464533733 instance=ExtResource("3_elliot")]
 position = Vector2(300, 300)

@@ -1,12 +1,12 @@
-[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3]
+[gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://btjr8o5vjnoge"]
 
-[ext_resource type="Texture2D" path="res://assets/enemies/Soldado/soldado-punch.png" id="1_dwynm"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Soldado/soldado-death.png" id="2_065la"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Soldado/soldado-dodge.png" id="3_wyg44"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Soldado/soldado-hit_react.png" id="4_6mbth"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Soldado/soldado-walk.png" id="5_2j61o"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Soldado/soldado-kick.png" id="6_74bq5"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="7_uef0g"]
+[ext_resource type="Texture2D" uid="uid://bshy2gqu20puq" path="res://assets/enemies/Soldado/soldado-punch.png" id="1_dwynm"]
+[ext_resource type="Texture2D" uid="uid://b7uvt45s11udj" path="res://assets/enemies/Soldado/soldado-death.png" id="2_065la"]
+[ext_resource type="Texture2D" uid="uid://y2hsgc38d5cd" path="res://assets/enemies/Soldado/soldado-dodge.png" id="3_wyg44"]
+[ext_resource type="Texture2D" uid="uid://dhka5vrglsmfs" path="res://assets/enemies/Soldado/soldado-hit_react.png" id="4_6mbth"]
+[ext_resource type="Texture2D" uid="uid://crxgb6fu6w8ci" path="res://assets/enemies/Soldado/soldado-walk.png" id="5_2j61o"]
+[ext_resource type="Texture2D" uid="uid://8mtm24bh68op" path="res://assets/enemies/Soldado/soldado-kick.png" id="6_74bq5"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="7_uef0g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i27qd"]
 atlas = ExtResource("1_dwynm")
@@ -1007,7 +1007,6 @@ animations = [{
 }]
 script = ExtResource("7_uef0g")
 sprite_scale = 1.778
-animation_scale = {}
 animation_feet = {
 "attack": Vector2(121, 215),
 "death": Vector2(105, 222),

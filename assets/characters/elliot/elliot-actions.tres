@@ -1,26 +1,26 @@
 [gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://dko0rnqdnpwom"]
 
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-punch.png" id="2_u5t8c"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-block.png" id="3_2sd6g"]
-[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_elliot/frame_008.png" id="5_y2yig"]
-[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_elliot/frame_007.png" id="6_26jun"]
-[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_elliot/frame_006.png" id="7_ewwbc"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-look_around.png" id="8_gk858"]
-[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_elliot/frame_005.png" id="8_ueel1"]
-[ext_resource type="Script" path="res://scripts/systems/character_frames.gd" id="9_mxxsf"]
-[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_elliot/frame_004.png" id="9_tmaos"]
-[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_elliot/frame_003.png" id="10_lxmsk"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-wake_up.png" id="10_sv0bl"]
-[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_elliot/frame_002.png" id="11_rxjqv"]
-[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_elliot/frame_001.png" id="12_aw0cn"]
-[ext_resource type="Texture2D" path="res://assets/cinematicas/despertar_elliot/frame_000.png" id="13_ncd7l"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-run.png" id="elliot_run_sheet"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-death.png" id="H_death"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-jump.png" id="S1"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-walk-trimmed.png" id="S2"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-attack.png" id="S3"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-kick.png" id="S4"]
-[ext_resource type="Texture2D" path="res://assets/characters/elliot/Elliot-hurt.png" id="S5"]
+[ext_resource type="Texture2D" uid="uid://dxy1x0kucykkh" path="res://assets/characters/elliot/Elliot-punch.png" id="2_u5t8c"]
+[ext_resource type="Texture2D" uid="uid://3h7yj7jdhhe6" path="res://assets/characters/elliot/Elliot-block.png" id="3_2sd6g"]
+[ext_resource type="Texture2D" uid="uid://buuaxhfd6dcgr" path="res://assets/cinematicas/despertar_elliot/frame_008.png" id="5_y2yig"]
+[ext_resource type="Texture2D" uid="uid://ctf7q0yjiodyt" path="res://assets/cinematicas/despertar_elliot/frame_007.png" id="6_26jun"]
+[ext_resource type="Texture2D" uid="uid://dqanysbwsrc84" path="res://assets/cinematicas/despertar_elliot/frame_006.png" id="7_ewwbc"]
+[ext_resource type="Texture2D" uid="uid://birk46ckobrwp" path="res://assets/characters/elliot/Elliot-look_around.png" id="8_gk858"]
+[ext_resource type="Texture2D" uid="uid://b7h2v8pymvkvw" path="res://assets/cinematicas/despertar_elliot/frame_005.png" id="8_ueel1"]
+[ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="9_mxxsf"]
+[ext_resource type="Texture2D" uid="uid://re44vlrkujkh" path="res://assets/cinematicas/despertar_elliot/frame_004.png" id="9_tmaos"]
+[ext_resource type="Texture2D" uid="uid://c8s3vrpgyqisc" path="res://assets/cinematicas/despertar_elliot/frame_003.png" id="10_lxmsk"]
+[ext_resource type="Texture2D" uid="uid://ccmwncpv01yxk" path="res://assets/characters/elliot/Elliot-wake_up.png" id="10_sv0bl"]
+[ext_resource type="Texture2D" uid="uid://hpvfow45r07c" path="res://assets/cinematicas/despertar_elliot/frame_002.png" id="11_rxjqv"]
+[ext_resource type="Texture2D" uid="uid://dywysbayvof1r" path="res://assets/cinematicas/despertar_elliot/frame_001.png" id="12_aw0cn"]
+[ext_resource type="Texture2D" uid="uid://02nxhjdaex72" path="res://assets/cinematicas/despertar_elliot/frame_000.png" id="13_ncd7l"]
+[ext_resource type="Texture2D" uid="uid://bgt2qufbnira0" path="res://assets/characters/elliot/Elliot-run.png" id="elliot_run_sheet"]
+[ext_resource type="Texture2D" uid="uid://dsildxv301ci4" path="res://assets/characters/elliot/Elliot-death.png" id="H_death"]
+[ext_resource type="Texture2D" uid="uid://cwwfkwm6np0fm" path="res://assets/characters/elliot/Elliot-jump.png" id="S1"]
+[ext_resource type="Texture2D" uid="uid://c158fgmvbigwt" path="res://assets/characters/elliot/Elliot-walk-trimmed.png" id="S2"]
+[ext_resource type="Texture2D" uid="uid://cjielo7md8jnf" path="res://assets/characters/elliot/Elliot-attack.png" id="S3"]
+[ext_resource type="Texture2D" uid="uid://cdc4rt6w5tr7y" path="res://assets/characters/elliot/Elliot-kick.png" id="S4"]
+[ext_resource type="Texture2D" uid="uid://duj6mjium62kb" path="res://assets/characters/elliot/Elliot-hurt.png" id="S5"]
 
 [sub_resource type="AtlasTexture" id="F29"]
 atlas = ExtResource("S3")
@@ -2532,8 +2532,8 @@ animation_feet = {
 "walk": Vector2(122, 236)
 }
 frame_feet = {
+"jump": [Vector2(124, 224), Vector2(124, 224), Vector2(124, 224), Vector2(124, 224), Vector2(124, 224), Vector2(124, 223), Vector2(124, 184), Vector2(124, 166), Vector2(124, 158), Vector2(124, 168), Vector2(124, 193), Vector2(124, 218), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223)],
 "look_around": [Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228)],
-"wake_up": [Vector2(128, 223), Vector2(128, 223), Vector2(128, 223), Vector2(128, 223), Vector2(128, 223), Vector2(128, 224), Vector2(128, 222), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 221), Vector2(128, 223), Vector2(128, 224), Vector2(128, 225), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226)],
-"jump": [Vector2(124, 224), Vector2(124, 224), Vector2(124, 224), Vector2(124, 224), Vector2(124, 224), Vector2(124, 223), Vector2(124, 184), Vector2(124, 166), Vector2(124, 158), Vector2(124, 168), Vector2(124, 193), Vector2(124, 218), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223), Vector2(124, 223)]
+"wake_up": [Vector2(128, 223), Vector2(128, 223), Vector2(128, 223), Vector2(128, 223), Vector2(128, 223), Vector2(128, 224), Vector2(128, 222), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 221), Vector2(128, 223), Vector2(128, 224), Vector2(128, 225), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226)]
 }
 character_height = 310.0

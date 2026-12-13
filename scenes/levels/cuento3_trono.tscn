@@ -1,36 +1,23 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://djyd0vsomfo4w"]
 
-[ext_resource type="Script" path="res://scripts/systems/level.gd" id="1_6u6ym"]
+[ext_resource type="Script" uid="uid://uh8pe5vq1oc" path="res://scripts/systems/level.gd" id="1_6u6ym"]
 [ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="2_u1tb0"]
-[ext_resource type="Texture2D" path="res://assets/escenas/cuento3/salon_trono.png" id="3_w6lci"]
-[ext_resource type="Script" path="res://scripts/systems/walkable_path.gd" id="4_uixb3"]
-[ext_resource type="Script" path="res://scripts/systems/level_exit.gd" id="5_8w2ij"]
+[ext_resource type="Texture2D" uid="uid://crhyj5h2j18f0" path="res://assets/escenas/cuento3/salon_trono.png" id="3_w6lci"]
+[ext_resource type="Script" uid="uid://ckl6gi28axmih" path="res://scripts/systems/walkable_path.gd" id="4_uixb3"]
+[ext_resource type="Script" uid="uid://2go41el7ernn" path="res://scripts/systems/level_exit.gd" id="5_8w2ij"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/ReyNPC.tscn" id="6_su7q7"]
-[ext_resource type="Script" path="res://scripts/characters/npc.gd" id="7_11pi2"]
-[ext_resource type="Texture2D" path="res://assets/enemies/Rey/rey-fase1-retrato.png" id="8_b3s5p"]
-[ext_resource type="SpriteFrames" path="res://assets/enemies/Rey/rey-actions.tres" id="9_wlb3f"]
-[ext_resource type="Script" path="res://scripts/characters/npc_motion.gd" id="10_wi5y1"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/bella/Secretario.tscn" id="11_65tmj"]
-[ext_resource type="Texture2D" path="res://assets/npc/bella/Secretario/secretario-retrato.png" id="12_butt1"]
-[ext_resource type="SpriteFrames" path="res://assets/npc/bella/Secretario/secretario-actions.tres" id="13_pnv1d"]
-[ext_resource type="Script" path="res://scripts/systems/story_trigger.gd" id="14_fkeba"]
+[ext_resource type="Script" uid="uid://bttj3ypna3gy" path="res://scripts/systems/story_trigger.gd" id="14_fkeba"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/SoldadoEscudo.tscn" id="15_vnlwr"]
-[ext_resource type="Script" path="res://scripts/characters/enemy_ai.gd" id="16_fd6nm"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/bella/Soldado.tscn" id="17_1ovup"]
-[ext_resource type="PackedScene" path="res://scenes/characters/npc/Stephy.tscn" id="18_bjsne"]
-[ext_resource type="Texture2D" path="res://assets/characters/Stephy/Stephy.png" id="19_1r8oe"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/Stephy/stephy-actions.tres" id="20_n4nc6"]
-[ext_resource type="Script" path="res://scripts/systems/story_pickup.gd" id="21_b5jk0"]
-[ext_resource type="PackedScene" path="res://scenes/characters/player/Elliot.tscn" id="22_nj7uq"]
-[ext_resource type="Script" path="res://scripts/characters/player.gd" id="23_j30mm"]
-[ext_resource type="PackedScene" path="res://scenes/characters/player/Jhon.tscn" id="24_tkw0l"]
-[ext_resource type="PackedScene" path="res://scenes/characters/player/Thomas.tscn" id="25_vuhj4"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="26_8chqx"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="27_8n3pl"]
+[ext_resource type="PackedScene" uid="uid://bdoosjg02tatf" path="res://scenes/characters/npc/Stephy.tscn" id="18_bjsne"]
+[ext_resource type="Script" uid="uid://d1wb2ekkvc6r5" path="res://scripts/systems/story_pickup.gd" id="21_b5jk0"]
+[ext_resource type="PackedScene" uid="uid://3p36cjprpd2q" path="res://scenes/characters/player/Elliot.tscn" id="22_nj7uq"]
+[ext_resource type="PackedScene" uid="uid://bqbftey0wcqr1" path="res://scenes/characters/player/Jhon.tscn" id="24_tkw0l"]
+[ext_resource type="PackedScene" uid="uid://drsp32ijoxhea" path="res://scenes/characters/player/Thomas.tscn" id="25_vuhj4"]
+[ext_resource type="PackedScene" uid="uid://ce7ioblmk5vao" path="res://scenes/ui/hud.tscn" id="26_8chqx"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="28_j86uo"]
-[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="29_23jo3"]
-[ext_resource type="PackedScene" path="res://scenes/ui/chapter_presentation.tscn" id="30_406ul"]
-[ext_resource type="Script" path="res://scripts/ui/chapter_presentation.gd" id="31_8t0fm"]
+[ext_resource type="PackedScene" uid="uid://bw2lsbac70y7n" path="res://scenes/ui/chapter_presentation.tscn" id="30_406ul"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_170od"]
 size = Vector2(2788, 40)
@@ -138,45 +125,29 @@ shape = SubResource("RectangleShape2D_yq0t3")
 
 [node name="Rey" parent="." unique_id=307290545 instance=ExtResource("6_su7q7")]
 position = Vector2(1291.8508, 366.64642)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_11pi2")
 dialogue_lines = Array[String](["Rey-La reina dice que esta noche cenaremos algo especial. Está de buen humor. Hace años que no lo estaba."])
-portrait = ExtResource("8_b3s5p")
 repeatable = true
-speaker_label = "Rey"
 
 [node name="Motion" parent="Rey" index="0"]
-sprite_frames = ExtResource("9_wlb3f")
-animation = &"idle"
-script = ExtResource("10_wi5y1")
-face_player = false
+position = Vector2(50.206768, -171.29367)
+scale = Vector2(1.4766695, 1.4766695)
 idle_face_direction = -1.0
 
 [node name="CollisionShape2D" parent="Rey" index="1"]
-position = Vector2(0, -60)
 shape = SubResource("Circle_npc")
 
 [node name="Secretario" parent="." unique_id=950231651 instance=ExtResource("11_65tmj")]
 position = Vector2(1081.8508, 372.64642)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_11pi2")
 dialogue_lines = Array[String](["Secretario-La reina me pagó para saber adónde iba el rey de cacería. Yo solo escribo lo que me dictan."])
-portrait = ExtResource("12_butt1")
 repeatable = true
-speaker_label = "Secretario"
 
 [node name="Motion" parent="Secretario" index="0"]
-sprite_frames = ExtResource("13_pnv1d")
-animation = &"idle"
-script = ExtResource("10_wi5y1")
-face_player = false
+position = Vector2(4.2168, -147.588)
+scale = Vector2(1.4056, 1.4056)
 always_talk = true
 idle_face_direction = 1.0
 
 [node name="CollisionShape2D" parent="Secretario" index="1"]
-position = Vector2(0, -60)
 shape = SubResource("CircleShape2D_lfhj1")
 
 [node name="E_Secretario" type="Area2D" parent="." unique_id=1355418280]
@@ -190,60 +161,30 @@ conversation_lines = Array[String](["Secretario-La reina me dictó una carta en 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="E_Secretario" unique_id=461066022]
 shape = SubResource("RectangleShape2D_8t4xw")
 
-[node name="Guardia_t1" type="CharacterBody2D" parent="." unique_id=247748620 instance=ExtResource("15_vnlwr")]
+[node name="Guardia_t1" parent="." unique_id=247748620 instance=ExtResource("15_vnlwr")]
 position = Vector2(1649.1713, 358.3232)
-collision_layer = 4
-script = ExtResource("16_fd6nm")
-speed = 80.0
-attack_damage = 14
-attack_range = 100.0
-impact_resistance = 0.3
-block_chance = 0.45
-patrol_range = 120.0
 
-[node name="Guardia_t2" type="CharacterBody2D" parent="." unique_id=792923502 instance=ExtResource("17_1ovup")]
+[node name="Guardia_t2" parent="." unique_id=792923502 instance=ExtResource("17_1ovup")]
 position = Vector2(1803.0939, 378.3232)
-collision_layer = 4
-script = ExtResource("16_fd6nm")
-speed = 95.0
-attack_damage = 12
-attack_range = 100.0
-heavy_attack_chance = 0.15
-patrol_range = 160.0
 
-[node name="Guardia_t3" type="CharacterBody2D" parent="." unique_id=922879588 instance=ExtResource("17_1ovup")]
+[node name="Guardia_t3" parent="." unique_id=922879588 instance=ExtResource("17_1ovup")]
 position = Vector2(1979.0055, 348.3232)
-collision_layer = 4
-script = ExtResource("16_fd6nm")
-speed = 95.0
-attack_damage = 12
-attack_range = 100.0
-heavy_attack_chance = 0.15
-patrol_range = 160.0
 
 [node name="Stephy" parent="." unique_id=2034331994 instance=ExtResource("18_bjsne")]
 position = Vector2(417.79007, 370)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("7_11pi2")
 dialogue_lines = Array[String](["Stephy-Ahí está, esperando su cena. Tranquilo, como siempre."])
-portrait = ExtResource("19_1r8oe")
 repeatable = true
 
 [node name="Motion" parent="Stephy" index="0" unique_id=1542141713]
-sprite_frames = ExtResource("20_n4nc6")
-animation = &"walk"
-frame = 23
-frame_progress = 1.0
-script = ExtResource("10_wi5y1")
+position = Vector2(7.772, -146.1136)
+scale = Vector2(1.5544, 1.5544)
 wander_range = 40.0
-wander_speed = 50.0
 
 [node name="CollisionShape2D" parent="Stephy" index="1" unique_id=1167493913]
 shape = SubResource("CircleShape2D_stephy")
 
 [node name="Mate_t" type="Area2D" parent="." unique_id=1546414189]
-position = Vector2(879.558, 373.3232)
+position = Vector2(880, 342)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("21_b5jk0")
@@ -261,37 +202,24 @@ arrive_at = "DesdeTrono"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Volver" unique_id=651646164]
 shape = SubResource("RectangleShape2D_trjr0")
 
-[node name="Elliot" type="CharacterBody2D" parent="." unique_id=760189373 instance=ExtResource("22_nj7uq")]
+[node name="Elliot" parent="." unique_id=760189373 instance=ExtResource("22_nj7uq")]
 position = Vector2(300, 358.3232)
-collision_layer = 2
-script = ExtResource("23_j30mm")
-jump_art_scale = 0.57536765
-jump_art_baseline = 200.0
 
-[node name="Jhon" type="CharacterBody2D" parent="." unique_id=2025477696 instance=ExtResource("24_tkw0l")]
+[node name="Jhon" parent="." unique_id=2025477696 instance=ExtResource("24_tkw0l")]
 position = Vector2(150, 378.3232)
-collision_layer = 2
-script = ExtResource("23_j30mm")
 is_companion = true
 follow_target_path = NodePath("../Elliot")
-fixed_feet_clips = Array[StringName]([&"kick"])
 
-[node name="Thomas" type="CharacterBody2D" parent="." unique_id=366295946 instance=ExtResource("25_vuhj4")]
+[node name="Thomas" parent="." unique_id=366295946 instance=ExtResource("25_vuhj4")]
 position = Vector2(210, 368.3232)
-collision_layer = 2
-script = ExtResource("23_j30mm")
 is_companion = true
 follow_target_path = NodePath("../Elliot")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=654659599 instance=ExtResource("26_8chqx")]
-script = ExtResource("27_8n3pl")
+[node name="HUD" parent="." unique_id=654659599 instance=ExtResource("26_8chqx")]
 
-[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1075335343 instance=ExtResource("28_j86uo")]
-script = ExtResource("29_23jo3")
+[node name="PauseMenu" parent="." unique_id=1075335343 instance=ExtResource("28_j86uo")]
 
-[node name="ChapterPresentation" type="CanvasLayer" parent="." unique_id=2107301005 instance=ExtResource("30_406ul")]
-layer = 0
-script = ExtResource("31_8t0fm")
+[node name="ChapterPresentation" parent="." unique_id=2107301005 instance=ExtResource("30_406ul")]
 chapter_title = "El salón del trono"
 chapter_subtitle = "Todo se compra, hasta la lealtad de un secretario."
 

@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://dbh2giek37afb"]
 
 [ext_resource type="Texture2D" uid="uid://c0kic0te457iq" path="res://assets/ui/tableros/gran_fiesta.png" id="29_jy5gy"]
+[ext_resource type="Texture2D" uid="uid://dql6hgkr3j5p5" path="res://assets/ui/acertijos/Tablón rúnico de madera y bronce.png" id="32_n3b64"]
 [ext_resource type="Texture2D" uid="uid://bgk75bkyj3oxs" path="res://assets/ui/tableros/venta_caza.png" id="35_wuykp"]
-[ext_resource type="Texture2D" uid="uid://o1mb1ebdtljd" path="res://assets/ui/medallones/placa_lobo.png" id="36_atbw8"]
 [ext_resource type="PackedScene" uid="uid://c8m2bneopbwt0" path="res://scenes/characters/npc/Abuelita.tscn" id="abuelita"]
 [ext_resource type="Resource" path="res://resources/audio/forest_edge.tres" id="ambience"]
 [ext_resource type="PackedScene" uid="uid://dckvwm2pdpkm6" path="res://scenes/characters/npc/Caperucita.tscn" id="caperucita"]
 [ext_resource type="Script" uid="uid://c5cxk03mlno5p" path="res://scripts/systems/clue_sign.gd" id="clue"]
+[ext_resource type="Script" uid="uid://drhoq75iy3nm4" path="res://scripts/systems/defeat_dialogue.gd" id="defeat_gd"]
 [ext_resource type="PackedScene" uid="uid://3p36cjprpd2q" path="res://scenes/characters/player/Elliot.tscn" id="elliot"]
 [ext_resource type="PackedScene" uid="uid://dx7lq25hkulp5" path="res://scenes/characters/npc/Ethan.tscn" id="ethan"]
 [ext_resource type="Script" uid="uid://2go41el7ernn" path="res://scripts/systems/level_exit.gd" id="exit"]
@@ -27,7 +28,6 @@
 [ext_resource type="Texture2D" uid="uid://dqtv4er2gb3dn" path="res://assets/ui/items/sopa.png" id="it_sopa"]
 [ext_resource type="PackedScene" uid="uid://bqbftey0wcqr1" path="res://scenes/characters/player/Jhon.tscn" id="jhon"]
 [ext_resource type="Shader" uid="uid://dt4xchaj55h3q" path="res://scripts/shaders/forest_join.gdshader" id="join_shader"]
-[ext_resource type="PackedScene" path="res://scenes/props/JumpObstacle.tscn" id="jump_obstacle"]
 [ext_resource type="Script" uid="uid://uh8pe5vq1oc" path="res://scripts/systems/level.gd" id="level"]
 [ext_resource type="Script" uid="uid://ckl6gi28axmih" path="res://scripts/systems/walkable_path.gd" id="path"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
@@ -47,8 +47,6 @@
 [ext_resource type="PackedScene" uid="uid://b5hulsa2v6cik" path="res://scenes/characters/enemies/Wolf2.tscn" id="Wolf2"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/WolfWhite.tscn" id="WolfWhite"]
 [ext_resource type="Script" uid="uid://dle2byc7appx4" path="res://scripts/systems/wolf_lie.gd" id="wolf_s2"]
-
-[ext_resource type="Script" path="res://scripts/systems/defeat_dialogue.gd" id="defeat_gd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_join_02a"]
 shader = ExtResource("join_shader")
@@ -78,6 +76,8 @@ radius = 90.0
 
 [sub_resource type="RectangleShape2D" id="ExitCaveShape2"]
 size = Vector2(200, 1000)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_kbecu"]
 
 [sub_resource type="RectangleShape2D" id="EncuentroShape"]
 size = Vector2(260, 520)
@@ -171,11 +171,17 @@ animation = &"idle"
 [node name="Enemigo01_Wolf1" parent="." unique_id=424989429 instance=ExtResource("Wolf1")]
 position = Vector2(1300, 300)
 
+[node name="CollisionShape2D" parent="Enemigo01_Wolf1/DetectionArea" parent_id_path=PackedInt32Array(424989429, 2052361832) index="0" unique_id=1195138901]
+position = Vector2(-161, -91)
+
 [node name="Enemigo03_WolfWhite" parent="." unique_id=2100776662 instance=ExtResource("WolfWhite")]
 position = Vector2(2150, 275)
 
 [node name="Visual" parent="Enemigo03_WolfWhite" index="0" unique_id=2054604276]
 animation = &"walk"
+
+[node name="CollisionShape2D" parent="Enemigo03_WolfWhite/DetectionArea" parent_id_path=PackedInt32Array(2100776662, 2052361832) index="0" unique_id=1195138901]
+position = Vector2(-44, -51)
 
 [node name="Enemigo09_Wolf1" parent="." unique_id=462304550 instance=ExtResource("Wolf1")]
 position = Vector2(5650, 300)
@@ -220,9 +226,12 @@ dialogue_lines = Array[String](["Ethan-Ese cartel dice camino corto y camino de 
 repeatable = true
 
 [node name="Motion" parent="Ethan" index="0" unique_id=606193905]
-position = Vector2(-12.788852, -161.16216)
-scale = Vector2(0.22635135, 0.22635135)
+position = Vector2(-12.862278, -160.66565)
+scale = Vector2(0.225654, 0.225654)
 animation = &"idle"
+
+[node name="CollisionShape2D" parent="Ethan" index="1" unique_id=806882543]
+position = Vector2(-1, 6)
 
 [node name="Caperucita" parent="." unique_id=216227411 instance=ExtResource("caperucita")]
 position = Vector2(4150, 288)
@@ -234,8 +243,8 @@ followup_sets_flag = "caperucita_abre_cueva"
 finish_flag = "caperucita_cuento_oido"
 
 [node name="Motion" parent="Caperucita" index="0" unique_id=822710853]
-position = Vector2(7.376682, -121.18834)
-scale = Vector2(1.0538117, 1.0538117)
+position = Vector2(9.10077, -149.51265)
+scale = Vector2(1.30011, 1.30011)
 animation = &"idle"
 wander_range = 40.0
 run_chance = 0.0
@@ -245,58 +254,24 @@ position = Vector2(10640, 278)
 dialogue_lines = Array[String](["Abuelita-¡Ay, qué bien que llegan! Pasen, pasen.", "Abuelita-Antes de comer, vuelve a la cueva. La roca guarda un camino que aún no leíste.", "Elliot-¿Qué cueva? No vi ninguna.", "Jhon-Quizás no prestaste atención.", "Abuelita-La roca solo se abre a quien cuenta el cuento en orden: casa, lobo y flores.", "Abuelita-Los anillos se leen de fuera hacia dentro. El de fuera y el de dentro giran con el sol; el del medio, contra él. La luna y el hongo no cuentan."])
 
 [node name="Motion" parent="Abuelita" index="0" unique_id=1628143642]
-position = Vector2(0.64935064, -145.45454)
-scale = Vector2(1.2987013, 1.2987013)
+position = Vector2(0, -145.45439)
+scale = Vector2(1.2987, 1.2987)
 
 [node name="CollisionShape2D" parent="Abuelita" index="1" unique_id=511505746]
-position = Vector2(-240, 131)
+position = Vector2(-85, -20)
 
 [node name="ClueSign" type="Area2D" parent="." unique_id=2061956340]
-position = Vector2(10330, 272)
+position = Vector2(10331, 254)
+scale = Vector2(1.8, 1.8)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("clue")
-lines = Array[String](["Un cartel clavado en la roca, con letras de carbón: «La dulzura miente. Mira lo que hay bajo la piel.»"])
+lines = Array[String](["Una nota tirada en el suelo: «La dulzura miente. Mira lo que hay bajo la piel.»"])
 speaker_name = "Inscripción"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClueSign" unique_id=666846600]
+position = Vector2(-100, -8)
 shape = SubResource("ClueShape2")
-
-[node name="Piedra1_pila" parent="." unique_id=554069609 instance=ExtResource("jump_obstacle")]
-position = Vector2(900, 262)
-region = Rect2(1188, 62, 251, 119)
-target_height = 165.0
-clear_height = 10.0
-
-[node name="Piedra2_losa" parent="." unique_id=527601049 instance=ExtResource("jump_obstacle")]
-position = Vector2(2350, 262)
-region = Rect2(1481, 59, 250, 113)
-target_height = 160.0
-clear_height = 10.0
-
-[node name="Piedra3_roca" parent="." unique_id=2100022941 instance=ExtResource("jump_obstacle")]
-position = Vector2(3150, 262)
-region = Rect2(1937, 96, 219, 89)
-target_height = 145.0
-clear_height = 10.0
-
-[node name="Piedra4_plana" parent="." unique_id=1520082281 instance=ExtResource("jump_obstacle")]
-position = Vector2(4700, 262)
-region = Rect2(1188, 62, 251, 119)
-target_height = 165.0
-clear_height = 10.0
-
-[node name="Piedra5_losa" parent="." unique_id=519769608 instance=ExtResource("jump_obstacle")]
-position = Vector2(7350, 262)
-region = Rect2(1481, 59, 250, 113)
-target_height = 160.0
-clear_height = 10.0
-
-[node name="Piedra7_roca" parent="." unique_id=328471377 instance=ExtResource("jump_obstacle")]
-position = Vector2(9950, 262)
-region = Rect2(1937, 96, 219, 89)
-target_height = 145.0
-clear_height = 10.0
 
 [node name="HUD" parent="." unique_id=2049749602 instance=ExtResource("hud")]
 
@@ -328,8 +303,8 @@ script = ExtResource("trail_s2")
 preset = "escena2"
 
 [node name="Cartel_DosCaminos" type="Area2D" parent="RutaCuento" unique_id=1033652970]
-position = Vector2(1484, 382)
-scale = Vector2(0.8, 0.8)
+position = Vector2(1488, 241.00002)
+scale = Vector2(0.5, 0.5)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Un cartel: «CAMINO CORTO →»  «CAMINO DE LAS FLORES ←».", "Como en el cuento: el lobo eligió el corto; la niña, el de las flores."])
 key = "escena2_0"
@@ -347,16 +322,16 @@ draw_width = 185.0
 poster_texture = ExtResource("pk_tex_3")
 
 [node name="Pista_NotaCasa" type="Area2D" parent="RutaCuento" unique_id=441340141]
-position = Vector2(1750, 283)
+position = Vector2(1776, 236)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("pickup_gd")
-lines = Array[String](["Una nota clavada en un tronco, con letra de madre: «Lleva este pastel y esta botella a tu abuela. Sal de casa ahora, y no te apartes del camino.»", "Así empezó el cuento: con una niña saliendo de la casa de su madre."])
+lines = Array[String](["Una nota clavada en un poste, con letra de madre: «Lleva este pastel y esta botella a tu abuela. Sal de casa ahora, y no te apartes del camino.»", "Así empezó el cuento: con una niña saliendo de la casa de su madre."])
 key = "escena2_2"
 icon_texture = ExtResource("pk_tex_4")
 draw_width = 130.0
 
 [node name="Pista_PosteArbol" type="Area2D" parent="RutaCuento" unique_id=757651704]
-position = Vector2(2310, -5)
+position = Vector2(2285, 160)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Un árbol grande dibujado en un poste, a la orilla del sendero.", "En el cuento, la niña entró en el bosque y allí se cruzó con el lobo, que la saludó con muy buenos modales."])
 key = "escena2_3"
@@ -372,13 +347,14 @@ icon_texture = ExtResource("pk_tex_2")
 draw_width = 185.0
 poster_texture = ExtResource("35_wuykp")
 
-[node name="Pista_FloresPisadas" type="Area2D" parent="RutaCuento" unique_id=532569126]
-position = Vector2(6886, 302)
+[node name="Mentira_Lobo" type="Area2D" parent="RutaCuento" unique_id=532569126]
+position = Vector2(6941, 226)
 script = ExtResource("pickup_gd")
-lines = Array[String](["Flores y hojas pisadas, fuera del sendero.", "En el cuento, el lobo le dijo: «Mira qué flores tan bonitas». Y ella se apartó del camino a recogerlas."])
+lines = Array[String](["Las mentiras del Lobo", "En el cuento, el lobo le dijo: «Mira qué flores tan bonitas». Y ella se apartó del camino a recogerlas."])
 key = "escena2_6"
-icon_texture = ExtResource("36_atbw8")
+icon_texture = ExtResource("32_n3b64")
 draw_width = 110.0
+poster_texture = SubResource("CanvasTexture_kbecu")
 
 [node name="Objeto_pocion_8" type="Area2D" parent="RutaCuento" unique_id=507096322]
 position = Vector2(1850, 270)
@@ -416,7 +392,7 @@ icon_texture = ExtResource("it_pocion_verde")
 draw_width = 80.0
 
 [node name="Objeto_pocion_12" type="Area2D" parent="RutaCuento" unique_id=1572710730]
-position = Vector2(11346, 240)
+position = Vector2(10868, 242)
 scale = Vector2(0.7, 0.7)
 script = ExtResource("pickup_gd")
 item_id = "pocion_azul"
@@ -465,7 +441,7 @@ icon_texture = ExtResource("it_sopa")
 draw_width = 56.0
 
 [node name="Objeto_sello_verde_n4" type="Area2D" parent="RutaCuento" unique_id=1145315824]
-position = Vector2(11400, 147)
+position = Vector2(10976, 226)
 script = ExtResource("pickup_gd")
 item_id = "sello_verde"
 key = "escena2_n4"
@@ -481,7 +457,7 @@ icon_texture = ExtResource("it_leche")
 draw_width = 44.0
 
 [node name="Objeto_pan_n6" type="Area2D" parent="RutaCuento" unique_id=1419682145]
-position = Vector2(11247, 209)
+position = Vector2(11030, 233)
 script = ExtResource("pickup_gd")
 item_id = "pan"
 key = "escena2_n6"
@@ -518,21 +494,21 @@ lock_player = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="S2_EncuentroJhon" unique_id=1037752856]
 shape = SubResource("EncuentroShape")
 
-[node name="S2_JhonTrasPelea" type="Node" parent="."]
+[node name="S2_JhonTrasPelea" type="Node" parent="." unique_id=773497002]
 script = ExtResource("defeat_gd")
 enemy_path = NodePath("../Enemigo01_Wolf1")
-delay = 0.8
 lines = Array[String](["Elliot-¡Fantástico! ¿Dónde aprendiste a pelear así?", "Jhon-En reuniones de directorio: muchas finanzas, muchas empresas... ya sabes. ¡Espera! ¿Dónde estamos?", "Elliot-Ojalá lo supiera. Soy Elliot.", "Jhon-Jhon. Y si hay más bestias como esa, mejor no separarnos."])
+delay = 0.8
 
-[node name="S2_DejaVu" type="Area2D" parent="."]
+[node name="S2_DejaVu" type="Area2D" parent="." unique_id=505399614]
 position = Vector2(5300, 260)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("story_trigger_s2")
-requires_flag = "caperucita_cuento_oido"
 conversation_lines = Array[String](["Elliot-¿Escuchaste eso? De la nada se puso a contar su cuento, como si se lo supiera de memoria.", "Elliot-Y nadie le había preguntado nada.", "Jhon-Lo raro no es eso... Yo ya lo había escuchado. Así, igual, palabra por palabra.", "Jhon-Fue como un déjà vu."])
+requires_flag = "caperucita_cuento_oido"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="S2_DejaVu"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="S2_DejaVu" unique_id=1424550588]
 shape = SubResource("EncuentroShape")
 
 [editable path="Elliot"]

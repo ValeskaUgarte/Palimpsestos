@@ -4,15 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://3p36cjprpd2q" path="res://scenes/characters/player/Elliot.tscn" id="3_elliot"]
 [ext_resource type="PackedScene" uid="uid://bqbftey0wcqr1" path="res://scenes/characters/player/Jhon.tscn" id="4_jhon"]
 [ext_resource type="PackedScene" uid="uid://drsp32ijoxhea" path="res://scenes/characters/player/Thomas.tscn" id="5_thomas"]
+[ext_resource type="Texture2D" uid="uid://cytqw5prrsltl" path="res://assets/ui/tableros/diarioPagina2.png" id="8_ujduc"]
 [ext_resource type="PackedScene" uid="uid://ce7ioblmk5vao" path="res://scenes/ui/hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13_pause"]
 [ext_resource type="Script" uid="uid://2go41el7ernn" path="res://scripts/systems/level_exit.gd" id="14_exit"]
+[ext_resource type="Texture2D" uid="uid://cic0shbcrtgny" path="res://assets/ui/acertijos/hyg/mesa.png" id="15_8acmq"]
 [ext_resource type="Script" uid="uid://bttj3ypna3gy" path="res://scripts/systems/story_trigger.gd" id="15_story"]
 [ext_resource type="PackedScene" uid="uid://bw2lsbac70y7n" path="res://scenes/ui/chapter_presentation.tscn" id="16_presentation"]
 [ext_resource type="Script" uid="uid://ckl6gi28axmih" path="res://scripts/systems/walkable_path.gd" id="17_path"]
+[ext_resource type="Texture2D" uid="uid://bdlejtyukedgg" path="res://assets/ui/tableros/quiebraLumen.png" id="17_wfn8w"]
 [ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="18_ambience"]
 [ext_resource type="Texture2D" uid="uid://bxne43rhnlm8p" path="res://assets/escenas/cuento2/dormitorio_tres_camas.png" id="bg0"]
-[ext_resource type="Texture2D" uid="uid://caup5m65ddynv" path="res://assets/ui/acertijos/hyg/muneca_gorra.png" id="d_gorra"]
 [ext_resource type="Script" uid="uid://dhin5ftacv0l" path="res://scripts/systems/food_item.gd" id="food_gd"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca01.tscn" id="m01"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca03.tscn" id="m03"]
@@ -20,9 +22,7 @@
 [ext_resource type="Script" uid="uid://d1wb2ekkvc6r5" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
 [ext_resource type="Script" uid="uid://dibbwvisouq0s" path="res://scripts/systems/breakable_prop.gd" id="prop_gd"]
 [ext_resource type="Texture2D" uid="uid://ctlqyhn4ycbip" path="res://assets/props/hyg/cocina/cupcakes.png" id="p_cupcakes"]
-[ext_resource type="Texture2D" uid="uid://l4py33ikedtj" path="res://assets/props/hyg/cocina/mesa.png" id="p_mesa"]
 [ext_resource type="Texture2D" uid="uid://bgtyydb2i1v73" path="res://assets/props/hyg/cocina/saco_harina.png" id="p_saco"]
-[ext_resource type="Texture2D" uid="uid://vbyidpy51h88" path="res://assets/ui/tableros/periodico.png" id="t_periodico"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(2789, 40)
@@ -118,23 +118,27 @@ shape = SubResource("ExitShape")
 position = Vector2(300, 300)
 
 [node name="Pagina2" type="Area2D" parent="." unique_id=616782800]
-position = Vector2(1500, 330)
+position = Vector2(1626, 305)
+scale = Vector2(0.8, 0.8)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Otra página del diario, clavada en la pared:", "«El segundo fue un niño con GORRA. Contaba las migas que dejaba atrás. Los pájaros contaron más rápido.»"])
 key = "hyg_pagina2"
-icon_texture = ExtResource("d_gorra")
+icon_texture = ExtResource("8_ujduc")
+poster_texture = ExtResource("8_ujduc")
+poster_height = 620.0
+after_read_lines = Array[String](["Otra página del diario, clavada en la pared."])
 
 [node name="Muneca04_b" parent="." unique_id=906331561 instance=ExtResource("m04")]
-position = Vector2(1100, 300)
+position = Vector2(1120, 255)
 
 [node name="Muneca03_b" parent="." unique_id=969239947 instance=ExtResource("m03")]
-position = Vector2(1800, 320)
+position = Vector2(2252, 239)
 
 [node name="Muneca01_b" parent="." unique_id=630150222 instance=ExtResource("m01")]
-position = Vector2(2050, 300)
+position = Vector2(2134, 279)
 
 [node name="Cupcakes" type="Area2D" parent="." unique_id=1423369178]
-position = Vector2(700, 262)
+position = Vector2(701, 305)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -168,30 +172,33 @@ item_id = "pocion"
 key = "Pocion_c2"
 
 [node name="Mesita_Cerezas_c2" type="Area2D" parent="." unique_id=1434769953]
-position = Vector2(1650, 262)
+position = Vector2(1501, 303)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 script = ExtResource("prop_gd")
-texture = ExtResource("p_mesa")
+texture = ExtResource("15_8acmq")
 draw_width = 230.0
 breakable = false
 push_distance = 4.0
 
 [node name="Cerezas_c2" type="Area2D" parent="Mesita_Cerezas_c2" unique_id=7785602]
-position = Vector2(0, -54)
+position = Vector2(4, -147)
 script = ExtResource("food_gd")
 item_id = "cerezas"
 draw_width = 62.0
 reach = 140.0
 
 [node name="Periodico1" type="Area2D" parent="." unique_id=1595902924]
-position = Vector2(1950, 330)
+position = Vector2(1977, 273)
 script = ExtResource("pickup_gd")
 lines = Array[String](["Un periódico doblado bajo la cama. No es de este cuento: el papel es moderno y la tinta todavía huele.", "«QUIEBRA LA EDITORIAL LUMEN. Su fundador, Arturo Valdés, fue internado en un sanatorio tras asegurar que los personajes de sus libros lo visitaban de noche.»", "Elliot se queda mirando la foto del hombre más tiempo del necesario.", "Elliot-Nada. No es nada. Sigamos."])
 key = "hyg_periodico1"
-icon_texture = ExtResource("t_periodico")
+icon_texture = ExtResource("17_wfn8w")
+poster_texture = ExtResource("17_wfn8w")
+poster_height = 620.0
+after_read_lines = Array[String](["Un periódico doblado bajo la cama. No es de este cuento: el papel es moderno y la tinta todavía huele.", "Elliot se queda mirando el periódico más tiempo del necesario.", "Elliot-Nada. No es nada. Sigamos."])
 
 [node name="Elliot" parent="." unique_id=1584719225 instance=ExtResource("3_elliot")]
 position = Vector2(300, 300)
