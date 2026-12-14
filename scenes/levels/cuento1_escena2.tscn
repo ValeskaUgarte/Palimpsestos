@@ -256,6 +256,8 @@ dialogue_lines = Array[String](["Abuelita-¡Ay, qué bien que llegan! Pasen, pas
 [node name="Motion" parent="Abuelita" index="0" unique_id=1628143642]
 position = Vector2(0, -145.45439)
 scale = Vector2(1.2987, 1.2987)
+wander_range = 160.0
+wander_speed = 38.0
 
 [node name="CollisionShape2D" parent="Abuelita" index="1" unique_id=511505746]
 position = Vector2(-85, -20)

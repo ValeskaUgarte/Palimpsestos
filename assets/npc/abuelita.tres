@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dgwhjfjg35hw5" path="res://scripts/systems/character_frames.gd" id="3_88tjm"]
 [ext_resource type="Texture2D" uid="uid://b37dmfeaxqme2" path="res://assets/npc/Abuelita-idle.png" id="H_idle"]
 [ext_resource type="Texture2D" uid="uid://car50jannmujd" path="res://assets/npc/Abuelita-talk.png" id="H_talk"]
+[ext_resource type="Texture2D" uid="uid://b1ggirg5ut162" path="res://assets/npc/Abuelita-walk.png" id="H_walk"]
 
 [sub_resource type="AtlasTexture" id="Hidle_Abuelita_0"]
 atlas = ExtResource("H_idle")
@@ -204,6 +205,106 @@ region = Rect2(768, 1024, 256, 256)
 atlas = ExtResource("H_talk")
 region = Rect2(1024, 1024, 256, 256)
 
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_0"]
+atlas = ExtResource("H_walk")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_1"]
+atlas = ExtResource("H_walk")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_2"]
+atlas = ExtResource("H_walk")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_3"]
+atlas = ExtResource("H_walk")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_4"]
+atlas = ExtResource("H_walk")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_5"]
+atlas = ExtResource("H_walk")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_6"]
+atlas = ExtResource("H_walk")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_7"]
+atlas = ExtResource("H_walk")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_8"]
+atlas = ExtResource("H_walk")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_9"]
+atlas = ExtResource("H_walk")
+region = Rect2(1024, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_10"]
+atlas = ExtResource("H_walk")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_11"]
+atlas = ExtResource("H_walk")
+region = Rect2(256, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_12"]
+atlas = ExtResource("H_walk")
+region = Rect2(512, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_13"]
+atlas = ExtResource("H_walk")
+region = Rect2(768, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_14"]
+atlas = ExtResource("H_walk")
+region = Rect2(1024, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_15"]
+atlas = ExtResource("H_walk")
+region = Rect2(0, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_16"]
+atlas = ExtResource("H_walk")
+region = Rect2(256, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_17"]
+atlas = ExtResource("H_walk")
+region = Rect2(512, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_18"]
+atlas = ExtResource("H_walk")
+region = Rect2(768, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_19"]
+atlas = ExtResource("H_walk")
+region = Rect2(1024, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_20"]
+atlas = ExtResource("H_walk")
+region = Rect2(0, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_21"]
+atlas = ExtResource("H_walk")
+region = Rect2(256, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_22"]
+atlas = ExtResource("H_walk")
+region = Rect2(512, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_23"]
+atlas = ExtResource("H_walk")
+region = Rect2(768, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Hwalk_Abuelita_24"]
+atlas = ExtResource("H_walk")
+region = Rect2(1024, 1024, 256, 256)
+
 [resource]
 animations = [{
 "frames": [{
@@ -291,10 +392,85 @@ animations = [{
 "name": &"react",
 "speed": 10.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_24")
+}],
 "loop": 1,
 "name": &"run",
-"speed": 12.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -376,7 +552,82 @@ animations = [{
 "name": &"talk",
 "speed": 10.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hwalk_Abuelita_24")
+}],
 "loop": 1,
 "name": &"walk",
 "speed": 10.0
@@ -384,10 +635,14 @@ animations = [{
 script = ExtResource("3_88tjm")
 sprite_scale = 1.2987
 animation_scale = {
-"talk": 0.991
+"run": 1.1,
+"talk": 0.991,
+"walk": 1.1
 }
 animation_feet = {
 "idle": Vector2(128, 240),
-"talk": Vector2(117, 244)
+"run": Vector2(128, 242),
+"talk": Vector2(117, 244),
+"walk": Vector2(128, 242)
 }
 character_height = 300.0

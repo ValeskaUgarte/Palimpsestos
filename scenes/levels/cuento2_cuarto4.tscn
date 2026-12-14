@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://ckl6gi28axmih" path="res://scripts/systems/walkable_path.gd" id="17_path"]
 [ext_resource type="Resource" path="res://resources/audio/hyg_house.tres" id="18_ambience"]
 [ext_resource type="Texture2D" uid="uid://ds6cb2tfubfs8" path="res://assets/escenas/cuento2/dormitorio_ruinas.png" id="bg0"]
-[ext_resource type="Texture2D" uid="uid://b7fclf7btv1ui" path="res://assets/ui/acertijos/hyg/muneca_bufon.png" id="d_bufon"]
+[ext_resource type="Texture2D" uid="uid://4vxsyn0bdajg" path="res://assets/ui/tableros/diarioPagina4.png" id="d_pag4"]
 [ext_resource type="Script" uid="uid://dhin5ftacv0l" path="res://scripts/systems/food_item.gd" id="food_gd"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca01.tscn" id="m01"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca03.tscn" id="m03"]
@@ -120,7 +120,9 @@ position = Vector2(1600, 330)
 script = ExtResource("pickup_gd")
 lines = Array[String](["La última página del diario, manchada de cera:", "«El último reía con CASCABELES. Ya no ríe. Pero los cascabeles suenan cuando nadie los toca.»", "Debajo, con otra tinta: «La de la MELENA larga no va en este diario. Esa no vino: siempre estuvo aquí.»"])
 key = "hyg_pagina4"
-icon_texture = ExtResource("d_bufon")
+icon_texture = ExtResource("d_pag4")
+poster_texture = ExtResource("d_pag4")
+after_read_lines = Array[String](["La última página del diario, manchada de cera."])
 
 [node name="Muneca03_d" parent="." unique_id=238325441 instance=ExtResource("m03")]
 position = Vector2(1000, 300)
