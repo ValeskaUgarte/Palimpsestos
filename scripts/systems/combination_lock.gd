@@ -170,6 +170,14 @@ func _process(_delta: float) -> void:
 	# Cualquier diálogo o escena reinicia la espera: el botón que cerró el último texto no abre el puzzle.
 	if Engine.is_editor_hint():
 		return
+	# Cerca o no se revisa en cada cuadro (si se cambió de personaje frente al puzzle, el nuevo también cuenta).
+	if monitoring:
+		var near_now := false
+		for body in get_overlapping_bodies():
+			if body.is_in_group("player"):
+				near_now = true
+				break
+		_near = near_now
 	if DialogueManager.visible or ScenePages.busy or _story_running():
 		_quiet_until = Time.get_ticks_msec() + QUIET_AFTER_DIALOGUE_MS
 

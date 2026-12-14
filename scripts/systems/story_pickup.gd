@@ -187,6 +187,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _read() -> void:
+	# Se recuerda que se leyó (lo usan los epílogos, p. ej. las hojas del diario del cuento II).
+	if key != "":
+		GameSession.set_flag("visto:" + key)
 	var puzzle := get_node_or_null(opens_puzzle) if not opens_puzzle.is_empty() else null
 	if puzzle != null and puzzle.has_method("open_from_board") and puzzle.call("open_from_board"):
 		return

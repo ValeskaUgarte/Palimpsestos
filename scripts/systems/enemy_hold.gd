@@ -314,7 +314,7 @@ func _motion_of(npc: Node) -> Node:
 
 
 func _retire_npc(npc: Node2D, foes: Array) -> void:
-	if not npc.visible:
+	if not npc.visible or npc.get_meta("no_retirar", false):
 		return
 	var nx: float = _foot_x(npc)
 	# Se va hacia el lado contrario a los enemigos.

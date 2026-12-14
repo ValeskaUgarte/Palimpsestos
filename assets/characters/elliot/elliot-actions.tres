@@ -2536,4 +2536,7 @@ frame_feet = {
 "look_around": [Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228), Vector2(128, 228)],
 "wake_up": [Vector2(128, 223), Vector2(128, 223), Vector2(128, 223), Vector2(128, 223), Vector2(128, 223), Vector2(128, 224), Vector2(128, 222), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 219), Vector2(128, 221), Vector2(128, 223), Vector2(128, 224), Vector2(128, 225), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226), Vector2(128, 226)]
 }
+frame_scale = {
+"despertar": [0.742, 0.801, 0.849, 0.876, 0.871, 0.893, 0.9410000000000001, 0.977, 1.0]
+}
 character_height = 310.0

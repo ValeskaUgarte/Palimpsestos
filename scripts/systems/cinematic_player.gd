@@ -233,7 +233,9 @@ func _update_skip(delta: float) -> void:
 		if skippable and _hold >= hold_to_skip:
 			skip()
 	elif _hold > 0.0:
-		if _hold < 0.35:
+		# Los primeros 2 s no se adelanta: si se venía tocando "interactuar" para pasar el último diálogo de la escena,
+		# esos toques se saltaban planos de la cinemática final sin querer.
+		if _hold < 0.35 and _elapsed > 2.0:
 			_advance()
 		_hold = 0.0
 	_hold_bar.scale.x = clampf(_hold / hold_to_skip, 0.0, 1.0) if skippable else 0.0

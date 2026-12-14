@@ -7,9 +7,10 @@ extends Control
 
 @onready var load_toast: Label = $LoadToast
 
-## Presentación de Valkyra Studio a pantalla completa: solo la primera vez que se abre el menú en cada sesión.
+## Al abrir el juego: el logo de Valkyra Studio es la pantalla de carga (project.godot) y después se muestra el cartel
+## del juego a pantalla completa, solo la primera vez que se abre el menú en cada sesión.
 @export var show_studio_intro: bool = true
-const STUDIO_IMAGE := "res://assets/ui/valkyra/valkyra_pantalla.jpg"
+const STUDIO_IMAGE := "res://assets/ui/inicio_collage.png"
 static var _studio_shown: bool = false
 var _studio: Control
 
@@ -29,7 +30,7 @@ func _ready() -> void:
 		_show_studio()
 
 
-## Logo del estudio ocupando toda la pantalla (sin recortarlo), sobre fondo negro. Tocar o una tecla lo salta.
+## Cartel del juego ocupando toda la pantalla (sin recortarlo), sobre fondo negro. Tocar o una tecla lo salta.
 func _show_studio() -> void:
 	var tex := load(STUDIO_IMAGE) as Texture2D
 	if tex == null:

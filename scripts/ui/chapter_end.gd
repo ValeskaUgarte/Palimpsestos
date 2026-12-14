@@ -129,6 +129,7 @@ func _ready() -> void:
 	buttons.add_child(_make_button("Nueva partida", "btn_nueva_partida", _on_restart_pressed))
 	buttons.add_child(_make_button("Ir al mapa", "", _on_map_pressed))
 	_buttons = buttons
+	_link_buttons()
 	if next_button != null:
 		next_button.call_deferred("grab_focus")
 	else:
@@ -136,6 +137,29 @@ func _ready() -> void:
 
 
 var _buttons: GridContainer
+
+
+# Vecinos de foco explícitos (con vuelta al otro extremo): arriba/abajo cambian de fila y
+# izquierda/derecha de columna, así todos los botones se alcanzan en ambos sentidos.
+func _link_buttons() -> void:
+	var list: Array = _buttons.get_children()
+	var n: int = list.size()
+	var cols: int = _buttons.columns
+	for i in n:
+		var b := list[i] as Button
+		b.focus_mode = Control.FOCUS_ALL
+		var down: int = i + cols
+		if down >= n:
+			down = i % cols
+		var up: int = i - cols
+		if up < 0:
+			up = i + cols * int((n - 1 - i) / cols)
+		b.focus_neighbor_bottom = b.get_path_to(list[down])
+		b.focus_neighbor_top = b.get_path_to(list[up])
+		b.focus_neighbor_right = b.get_path_to(list[(i + 1) % n])
+		b.focus_neighbor_left = b.get_path_to(list[(i - 1 + n) % n])
+		b.focus_next = b.focus_neighbor_right
+		b.focus_previous = b.focus_neighbor_left
 
 
 # Botón con la imagen del juego si existe; si no (p. ej. "Ir al mapa"), un botón de pergamino liso.
@@ -202,11 +226,14 @@ func _input(event: InputEvent) -> void:
 			var step: float = 60.0 if event.keycode in [KEY_UP, KEY_DOWN] else 240.0
 			var direction: float = -1.0 if event.keycode in [KEY_UP, KEY_PAGEUP] else 1.0
 			_scroll.scroll_vertical = maxi(0, _scroll.scroll_vertical + int(step * direction))
-	# Mando: arriba/abajo mueven el texto; A / Interactuar pulsa el botón elegido (aunque el foco se haya perdido).
+	# Mando: arriba/abajo eligen entre los botones (el texto sigue subiendo solo); A / Interactuar pulsa el elegido.
 	if not event is InputEventKey and (event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down")):
-		_idle = IDLE_BEFORE_RESUME
-		_scroll.scroll_vertical = maxi(0, _scroll.scroll_vertical + (-60 if event.is_action_pressed("ui_up") else 60))
-		get_viewport().set_input_as_handled()
+		var owner_now := get_viewport().gui_get_focus_owner()
+		if owner_now == null or not is_ancestor_of(owner_now):
+			var first := find_children("*", "Button", true, false)
+			if not first.is_empty():
+				(first[0] as Control).grab_focus()
+				get_viewport().set_input_as_handled()
 		return
 	if (event.is_action_pressed("ui_accept") or event.is_action_pressed("interact")) and not event is InputEventMouseButton and _buttons != null:
 		var focused := get_viewport().gui_get_focus_owner() as Button

@@ -271,6 +271,7 @@ func _update_route() -> void:
 		StoryTile.record(index, (hero.global_position.x - bounds.position.x) / maxf(bounds.size.x, 1.0))
 	if _minimap != null:
 		_minimap.progress = StoryTile.overall_progress(_minimap_story)
+		_minimap.here = StoryTile.here_mark(_minimap_story)
 
 
 func _shortcut(text: String, action: Callable) -> Button:

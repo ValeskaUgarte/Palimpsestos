@@ -55,6 +55,7 @@ size = Vector2(140, 400)
 script = ExtResource("1_level")
 camera_bounds = Rect2(-125, -356, 13007, 747)
 ambience_profile = ExtResource("30_ambience")
+rain_zones = PackedVector2Array(-1600, 2400)
 
 [node name="Ground" type="ColorRect" parent="." unique_id=513140581]
 offset_left = -150.0

@@ -89,7 +89,7 @@ ambience_profile = ExtResource("ambience")
 fog_zones = PackedVector2Array(-2000, 3800, 3000, 17220)
 fog_fade = 1400.0
 fog_zone_densities = PackedFloat32Array(1, 0.45)
-rain_zones = PackedVector2Array(3000, 17220)
+rain_zones = PackedVector2Array(-1000, 17220)
 rain_fade = 1400.0
 
 [node name="Ground" type="ColorRect" parent="." unique_id=932273528]

@@ -42,6 +42,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/acertijos/hyg/jaula_cerrar_pulsado.png" id="j_cer_p"]
 [ext_resource type="PackedScene" path="res://scenes/characters/enemies/hyg/Muneca04.tscn" id="m04"]
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Hansel.tscn" id="n_hansel"]
+[ext_resource type="Script" uid="uid://o8vie1xv6r3c" path="res://scripts/systems/scripted_sequence.gd" id="seq_gd"]
+[ext_resource type="Script" uid="uid://cpj611pkqwtpr" path="res://scripts/systems/sequence_step.gd" id="step_gd"]
 [ext_resource type="Script" uid="uid://d1wb2ekkvc6r5" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
@@ -58,6 +60,42 @@ size = Vector2(140, 400)
 
 [sub_resource type="CircleShape2D" id="LockShape"]
 radius = 190.0
+
+[sub_resource type="Resource" id="HH1"]
+script = ExtResource("step_gd")
+action = 4
+actor = NodePath("../Hansel")
+x = -1.0
+
+[sub_resource type="Resource" id="HH2"]
+script = ExtResource("step_gd")
+action = 2
+actor = NodePath("../Hansel")
+x = 30.0
+speed = 320.0
+wait_until_done = false
+
+[sub_resource type="Resource" id="HH3"]
+script = ExtResource("step_gd")
+lines = Array[String](["Hansel sale corriendo escaleras arriba, hacia la cocina, antes de que nadie pueda detenerlo.", "Elliot-¡Hansel, espera! ¡Vamos tras él!"])
+
+[sub_resource type="Resource" id="HH4"]
+script = ExtResource("step_gd")
+action = 3
+actor = NodePath("../Hansel")
+
+[sub_resource type="Resource" id="HH5"]
+script = ExtResource("step_gd")
+action = 6
+actor = NodePath("../Hansel")
+seconds = 0.3
+
+[sub_resource type="Resource" id="HH6"]
+script = ExtResource("step_gd")
+action = 2
+actor = NodePath("../Elliot")
+x = 150.0
+speed = 300.0
 
 [node name="Cuento2_Mazmorra" type="Node2D" unique_id=1219381971]
 script = ExtResource("1_level")
@@ -156,6 +194,7 @@ key = "Leche_mazmorra"
 [node name="Hansel" parent="." unique_id=1503608134 instance=ExtResource("n_hansel")]
 position = Vector2(1560, 258)
 dialogue_lines = Array[String](["Hansel-Gretel está en la cocina. ¡La vieja la obliga a cocinar para ella!"])
+metadata/no_retirar = true
 
 [node name="Motion" parent="Hansel" index="0"]
 position = Vector2(0, -112.100624)
@@ -202,10 +241,10 @@ symbol_textures = Array[Texture2D]([ExtResource("d_encaje"), ExtResource("d_gorr
 symbol_names = Array[String](["Encaje", "Gorra", "Trenzas", "Cascabeles", "Melena"])
 solution = PackedInt32Array(2, 1, 0, 3)
 fail_text = "El pasador sigue trabado."
-success_lines = Array[String](["El pasador sale de la argolla con un chirrido y la puerta de la jaula cede. Detrás, algo suspira.", "Hansel-¿Quiénes son ustedes? ¿Los mandó mi papá?", "Elliot-Nadie nos mandó. Vinimos solos.", "Hansel-Entonces no le digan que salí. Ella todavía cree que estoy flaco: le mostraba un hueso.", "Hansel-¡Gretel está en la cocina! La vieja la obliga a cocinar para ella.", "Hansel sale corriendo escaleras arriba, hacia la cocina, antes de que nadie pueda detenerlo."])
+success_lines = Array[String](["El pasador sale de la argolla con un chirrido y la puerta de la jaula cede. Detrás, algo suspira.", "Hansel-¿Quiénes son ustedes? ¿Los mandó mi papá?", "Elliot-Nadie nos mandó. Vinimos solos.", "Hansel-Entonces no le digan que salí. Ella todavía cree que estoy flaco: le mostraba un hueso.", "Hansel-¡Gretel está en la cocina! La vieja la obliga a cocinar para ella."])
 near_hint = "E · examinar el cerrojo de la jaula"
 reveal_nodes = Array[NodePath]([NodePath("../Jaula/Abierta")])
-hide_nodes = Array[NodePath]([NodePath("../Jaula/Motion"), NodePath("../Hansel")])
+hide_nodes = Array[NodePath]([NodePath("../Jaula/Motion")])
 panel_texture = ExtResource("jaula_c")
 frame_texture = ExtResource("j_marco")
 pin_texture = ExtResource("j_pasador")
@@ -223,6 +262,15 @@ close_pressed_texture = ExtResource("j_cer_p")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CandadoJaula" unique_id=142441447]
 position = Vector2(100, -60)
 shape = SubResource("LockShape")
+
+[node name="HanselHuye" type="Node" parent="." unique_id=1730021455]
+script = ExtResource("seq_gd")
+steps = Array[ExtResource("step_gd")]([SubResource("HH1"), SubResource("HH2"), SubResource("HH3"), SubResource("HH4"), SubResource("HH5"), SubResource("HH6")])
+start_on_ready = false
+start_at_x = -100000.0
+requires_flag = "hyg_jaula"
+party_appear_x = nan
+clear_radius = 0.0
 
 [node name="Elliot" parent="." unique_id=266902665 instance=ExtResource("3_elliot")]
 position = Vector2(300, 300)

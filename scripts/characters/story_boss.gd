@@ -20,6 +20,8 @@ var _charging: bool = false
 var _charge_direction: float = 1.0
 var _phase_two: bool = false
 var _warn: Node2D
+## Ya empezó a pelear (desde entonces no suelta al grupo aunque se aleje).
+var _engaged: bool = false
 
 func _ready() -> void:
 	super._ready()
@@ -36,6 +38,11 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if _dead:return
+	# Un jefe despierto nunca se queda sin rival: si el grupo salió de su radio (empujón, carrera), va por el más cercano.
+	if is_instance_valid(player) and not dormant:
+		_engaged=true
+	elif _engaged and not dormant:
+		player=_next_target(null,INF)
 	if _charging and is_attacking and visual.frame==2:
 		knockback=Vector2(_charge_direction*(440 if _phase_two else 360),0)
 	super._physics_process(delta)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b86uehe6x5tgp"
-path="res://.godot/imported/valkyra_pantalla.jpg-f6a10807a7a9015997767fb1c8fb2ad5.ctex"
+uid="uid://bih6cuydel85x"
+path="res://.godot/imported/valkyra_pantalla.png-bc9155abd7690ea188db1d0b717d883b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/valkyra/valkyra_pantalla.jpg"
-dest_files=["res://.godot/imported/valkyra_pantalla.jpg-f6a10807a7a9015997767fb1c8fb2ad5.ctex"]
+source_file="res://assets/ui/valkyra/valkyra_pantalla.png"
+dest_files=["res://.godot/imported/valkyra_pantalla.png-bc9155abd7690ea188db1d0b717d883b.ctex"]
 
 [params]
 

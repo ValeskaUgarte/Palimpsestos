@@ -53,12 +53,22 @@ func _on_body_entered(body: Node2D) -> void:
 var _waiting_body: Node2D = null
 
 var _waiting: bool = false
+var _boss_note: bool = false
 
 # Cruzar caminando: nunca a mitad de un diálogo (la escena se cambiaba con el texto abierto y el grupo quedaba
 # bloqueado) ni antes de la conversación requerida.
 func _ready_to_cross() -> bool:
 	if DialogueManager.visible:
 		return false
+	# En plena pelea con un jefe no se sale de la escena por los bordes (había que empezar la pelea de nuevo).
+	if PlayerStatus.boss_fight_active():
+		if not _boss_note:
+			_boss_note = true
+			var presentation := get_parent().get_node_or_null("ChapterPresentation")
+			if presentation != null and presentation.has_method("rewrite"):
+				presentation.rewrite("No hay salida mientras la pelea siga.")
+		return false
+	_boss_note = false
 	if not required_trigger.is_empty():
 		var trigger := get_node_or_null(required_trigger)
 		if trigger != null and not bool(trigger.get("_triggered")):
@@ -73,12 +83,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		travel()
 
 func _physics_process(_delta: float) -> void:
-	if interact_to_enter and _door_near:
+	# Puerta: se revisa en cada cuadro si el jugador está delante (también si llegó ya parado encima o si cambió de
+	# personaje frente a la puerta; antes solo contaba el instante de entrar y E no hacía nada).
+	if interact_to_enter:
 		var still := false
-		for body in get_overlapping_bodies():
-			if body.is_in_group("player"):
-				still = true
-				break
+		if monitoring and visible:
+			for body in get_overlapping_bodies():
+				if body.is_in_group("player"):
+					still = true
+					break
+		if still and not _door_near:
+			var presentation := get_parent().get_node_or_null("ChapterPresentation")
+			if presentation != null and presentation.has_method("rewrite") and door_hint != "":
+				presentation.rewrite(door_hint)
 		_door_near = still
 	if not _waiting:
 		return

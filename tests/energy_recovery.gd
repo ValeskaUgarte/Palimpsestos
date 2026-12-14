@@ -42,12 +42,12 @@ func run() -> void:
 	check(mid > 15.0 and mid < 80.0, "A los 4 s quieto debe llevar un tramo intermedio de la barra (lleva %.1f)" % mid)
 	await _seconds(6.0)
 	check(ps.energy() >= 99.0, "Tras 10 s quieto debe estar llena (lleva %.1f)" % ps.energy())
-	# 5) Caminando NO recupera (sube despacio); atacar corta el descanso.
+	# 5) Caminando recupera (más lento que quieto); atacar corta el descanso.
 	gs.progress["status"] = {"fatiga": 50.0, "miedo": 0.0}
 	for i in 120:
 		hero.velocity = Vector2(160, 0)
 		await process_frame
-	check(ps.energy() < 50.0, "Caminar no debe recuperar energía (%.1f)" % ps.energy())
+	check(ps.energy() > 50.0, "Caminar debe recuperar energía (%.1f)" % ps.energy())
 	hero.velocity = Vector2.ZERO
 	var before: float = ps.energy()
 	hero.is_attacking = true

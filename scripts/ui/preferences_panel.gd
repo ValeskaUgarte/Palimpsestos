@@ -22,6 +22,7 @@ var _key_buttons: Dictionary = {}
 var _joy_binding: String = ""
 var _joy_buttons: Dictionary = {}
 var _controller_status: Label = null
+var _scroll: ScrollContainer = null
 
 func _on_joy_connection_changed(_device: int, _connected: bool) -> void:
 	_refresh_controller_status()
@@ -56,6 +57,9 @@ func _ready() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# Con el mando la lista baja sola hasta la opción elegida.
+	scroll.follow_focus = true
+	_scroll = scroll
 	box.add_child(scroll)
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -137,7 +141,10 @@ func _ready() -> void:
 	if not UIKit.skin_button(close, "btn_volver_cuento", 52):
 		UIKit.style_plain_button(close)
 	close.pressed.connect(queue_free)
-	close.grab_focus()
+	# Mando y teclado: todas las opciones se pueden elegir; se empieza por la primera (arriba de la lista).
+	for widget in grid.find_children("*", "BaseButton", true, false) + grid.find_children("*", "Slider", true, false):
+		(widget as Control).focus_mode = Control.FOCUS_ALL
+	shake.grab_focus.call_deferred()
 
 ## Una celda = placa con el nombre + el control a la derecha.
 func _cell(grid: GridContainer, plaque_key: String, fallback: String, widget: Control) -> void:
@@ -153,6 +160,7 @@ func _cell(grid: GridContainer, plaque_key: String, fallback: String, widget: Co
 	row.add_child(holder)
 	widget.size_flags_horizontal = Control.SIZE_EXPAND_FILL if not widget is TextureButton else Control.SIZE_SHRINK_BEGIN
 	widget.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	widget.focus_mode = Control.FOCUS_ALL
 	row.add_child(widget)
 	grid.add_child(row)
 

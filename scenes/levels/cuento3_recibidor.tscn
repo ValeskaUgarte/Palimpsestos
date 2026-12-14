@@ -368,6 +368,7 @@ show_nodes = Array[NodePath]([NodePath("../Montero1"), NodePath("../Montero2")])
 script = ExtResource("18_2e8ss")
 flag = "bd3_nueve_meses"
 show_nodes = Array[NodePath]([NodePath("../PuertaDespertar")])
+hide_nodes = Array[NodePath]([NodePath("../PuertaDormitorio")])
 
 [node name="Elliot" type="CharacterBody2D" parent="." unique_id=760189373 instance=ExtResource("19_jjmjj")]
 position = Vector2(300, 350.07736)

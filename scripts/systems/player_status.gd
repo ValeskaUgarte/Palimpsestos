@@ -29,8 +29,8 @@ const TERROR_AT := 80.0
 
 # CANSANCIO DINÁMICO (puntos por segundo; positivo = sube, negativo = baja). Todo se ajusta desde aquí.
 const FATIGUE_WALK := 0.8         # YA NO SE USA (caminar ahora recupera). Se deja por si otro archivo la nombra.
-const FATIGUE_WALK_RECOVER := 2.5 # CAMBIO: caminando el cansancio BAJA esto por segundo (de 100 a 0 en ~40 s)
-const FATIGUE_RUN := 3.5          # correr / sprint: sube (de 0 a agotado en ~25 s corriendo seguido)
+const FATIGUE_WALK_RECOVER := 7.0 # caminando el cansancio BAJA esto por segundo (de 100 a 0 en ~14 s)
+const FATIGUE_RUN := 7.0          # correr / sprint: cansa (de 0 a agotado en ~12 s corriendo seguido)
 const FATIGUE_FIGHT_MIN := 6.0    # pelear: sube muy rápido...
 const FATIGUE_FIGHT_MAX := 12.0   # ...y más en peleas largas
 const FATIGUE_FIGHT_RAMP := 6.0   # segundos de pelea seguida para llegar al máximo
@@ -180,6 +180,14 @@ func _process(delta: float) -> void:
 # CONSULTAS (las usan el HUD y la mochila)
 # ---------------------------------------------------------------------------------------------
 ## Un jefe solo asusta cuando ya está en escena peleando: no si sigue escondido, dormido o esperando su turno.
+## true mientras se pelea con un jefe del cuento (despierto, vivo y a la vista): las salidas no dejan huir.
+func boss_fight_active() -> bool:
+	for candidate in get_tree().get_nodes_in_group("story_boss"):
+		if _boss_active(candidate) and candidate.get("_engaged") == true:
+			return true
+	return false
+
+
 func _boss_active(boss: Node) -> bool:
 	if bool(boss.get("_dead")) or boss.get("dormant") == true or not boss.is_in_group("enemy"):
 		return false

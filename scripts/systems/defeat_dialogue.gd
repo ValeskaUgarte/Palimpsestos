@@ -50,6 +50,20 @@ func _on_enemy_died() -> void:
 		return
 	if not lines.is_empty():
 		await _say(lines)
+	# Epílogo según lo que se descubrió (p. ej. las hojas del diario del cuento II).
+	if not memory_flags.is_empty() and is_inside_tree():
+		var found := 0
+		for flag in memory_flags:
+			# "visto:" (leído alguna vez); las partidas antiguas solo tienen "leido:" (cartel cerrado).
+			if GameSession.has_flag(flag) or GameSession.has_flag(flag.replace("visto:", "leido:")):
+				found += 1
+		var epilogue: Array[String] = memory_lines_none
+		if found >= memory_flags.size():
+			epilogue = memory_lines_all
+		elif found > 0:
+			epilogue = memory_lines_some
+		if not epilogue.is_empty():
+			await _say(epilogue)
 	if potion_texture != null and is_inside_tree():
 		await _potion(drop)
 	if finish_flag != "" and GameSession.enabled:
@@ -63,6 +77,12 @@ func _on_enemy_died() -> void:
 			ScenePages.travel(next_scene_path)
 
 
+## EPÍLOGO SEGÚN LO DESCUBIERTO (opcional): banderas a revisar (ej. leido:hyg_pagina1...) y lo que se dice si se
+## encontraron todas, solo algunas o ninguna. Va después de lines.
+@export var memory_flags: Array[String] = []
+@export var memory_lines_all: Array[String] = []
+@export var memory_lines_some: Array[String] = []
+@export var memory_lines_none: Array[String] = []
 ## Bandera que se marca al terminar el diálogo (vacío = ninguna).
 @export var finish_flag: String = ""
 ## Escena a la que se pasa al terminar el diálogo (vacío = ninguna). Ej. res://scenes/levels/chapter_end.tscn.

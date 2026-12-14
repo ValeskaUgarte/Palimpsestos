@@ -1380,4 +1380,7 @@ animation_feet = {
 frame_feet = {
 "jump": [Vector2(137, 251), Vector2(137, 251), Vector2(137, 249), Vector2(137, 203), Vector2(137, 184), Vector2(137, 178), Vector2(137, 193), Vector2(137, 224), Vector2(137, 250), Vector2(137, 249), Vector2(137, 249), Vector2(137, 249)]
 }
+frame_scale = {
+"despertar": [0.784, 0.8160000000000001, 0.864, 0.886, 0.891, 0.906, 0.9580000000000001, 0.986, 1.0]
+}
 character_height = 315.0

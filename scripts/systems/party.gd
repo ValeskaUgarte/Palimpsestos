@@ -49,11 +49,32 @@ func setup(scene_root: Node2D) -> void:
 	_build_ui()
 	_add_card(elliot)
 	_refresh_ui()
-	call_deferred("_restore_active_member")
+	_restore_wait = 3
 
 
 ## Al entrar a una escena se sigue con el personaje que el jugador había elegido (no vuelve a Elliot).
 ## Toma el lugar de Elliot en la entrada y Elliot pasa a acompañarlo.
+## Cuadros que se esperan antes de intentar el cambio (las escenas guionizadas arrancan en diferido). -1 = ya resuelto.
+var _restore_wait: int = -1
+
+
+## Se espera a que no haya una escena guionizada ni un diálogo en curso: cambiar de personaje se lleva la cámara del
+## juego, y en medio de una cinemática la dejaba fija (y el grupo escondido).
+func _try_restore_active_member() -> void:
+	if _restore_wait < 0:
+		return
+	if _restore_wait > 0:
+		_restore_wait -= 1
+		return
+	if DialogueManager.visible or ScenePages.busy:
+		return
+	for node in level.find_children("*", "Node", true, false):
+		if node.has_method("is_running") and "steps" in node and node.call("is_running"):
+			return
+	_restore_wait = -1
+	_restore_active_member()
+
+
 func _restore_active_member() -> void:
 	var wanted: String = GameSession.active_member
 	if wanted == "" or active == null or String(active.name) == wanted:
@@ -82,6 +103,7 @@ func _restore_active_member() -> void:
 
 
 func _process(_delta: float) -> void:
+	_try_restore_active_member()
 	_check_joins()
 	_refresh_ui()
 	# Red de seguridad: si la vista se queda sin cámara (p. ej. se liberó la cámara de un encuentro sin devolver la del

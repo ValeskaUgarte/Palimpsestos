@@ -121,6 +121,7 @@ func _fill_story_view() -> void:
 	_big.texture = load(tile_path if ResourceLoader.exists(tile_path) else ACTIVE_TILE) as Texture2D
 	_big.story = _story
 	_big.progress = StoryTile.overall_progress(_story)
+	_big.here = StoryTile.here_mark(_story) if overlay else -1.0
 	var big_marks: Array[float] = []
 	var indexes: Array = GameSession.parts_of_story(_story)
 	_point_size = POINT_SIZE if indexes.size() <= 9 else POINT_SIZE * 0.66

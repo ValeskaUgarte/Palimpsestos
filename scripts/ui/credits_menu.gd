@@ -60,8 +60,6 @@ const LINES := [
 	["h", "Gracias por jugar"],
 	["v", ""],
 	["s", ""],
-	["x", "Demo: Antony Bracho"],
-	["s", ""],
 ]
 
 var _scroll: ScrollContainer

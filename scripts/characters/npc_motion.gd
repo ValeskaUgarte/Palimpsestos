@@ -43,6 +43,8 @@ extends AnimatedSprite2D
 var _npc: Node2D
 var _legacy: Node2D
 var _talking: bool = false
+## Ya habló en un diálogo de verdad (cuadro de diálogo en pantalla con una línea suya).
+var _has_spoken: bool = false
 var _target_height: float = 300.0
 var _foot_y: float = 0.0
 var _center_x: float = 0.0
@@ -72,7 +74,7 @@ func _ready() -> void:
 	_target_x = _home_x
 	_measure_legacy()
 	if _npc.has_signal("conversation_started"):
-		_npc.conversation_started.connect(func(): _talking = true)
+		_npc.conversation_started.connect(func(): _talking = true; _has_spoken = true)
 	if _npc.has_signal("conversation_finished"):
 		_npc.conversation_finished.connect(func(): _talking = false)
 	_refresh()
@@ -283,10 +285,14 @@ func _refresh() -> void:
 		wanted = &"run" if _running else &"walk"
 	elif _dialogue_nearby():
 		# Conversación en pantalla: habla (talk) solo cuando la línea es suya; si no, escucha quieto.
-		if _is_current_speaker() or (always_talk and DialogueManager.current_speaker_key == ""):
+		if _is_current_speaker():
+			_has_spoken = true
 			wanted = &"talk"
-	# Si pasea, camina (no se desliza en la animación de hablar); solo habla quieto.
-	elif _talking or ((always_talk or _player_is_near()) and not _moving):
+		elif always_talk and _has_spoken and DialogueManager.current_speaker_key == "":
+			wanted = &"talk"
+	# Si pasea, camina (no se desliza en la animación de hablar); solo habla quieto. Antes de su primer diálogo de
+	# verdad no mueve la boca: "always_talk" y "talk_when_near" cuentan recién después.
+	elif _talking or ((always_talk or _player_is_near()) and not _moving and _has_spoken):
 		wanted = &"talk"
 	elif _moving:
 		wanted = &"run" if _running else &"walk"

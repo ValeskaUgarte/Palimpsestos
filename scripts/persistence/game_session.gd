@@ -193,7 +193,7 @@ func continue_game() -> bool:
 ## que al terminar lleva a cuento1_escena1). Vacío = se entra directo a la primera escena.
 func new_game(first_scene: String = "") -> void:
 	active_member = "Elliot"
-	_data.clear();_defeated.clear();_carry_health.clear();resume_requested=false;_last_checkpoint=Vector2.INF
+	_data.clear();_defeated.clear();_carry_health.clear();_carry_power.clear();resume_requested=false;_last_checkpoint=Vector2.INF
 	var status := get_node_or_null("/root/PlayerStatus")
 	if status != null and status.has_method("reset"):status.reset()
 	reset_progress()
@@ -206,13 +206,33 @@ func new_game(first_scene: String = "") -> void:
 ## Guarda la vida actual de Elliot y de sus compañeros para que NO se restablezca en la escena siguiente.
 func capture_party_health(level: Node) -> void:
 	_carry_health.clear()
+	_carry_power.clear()
+	for actor in get_tree().get_nodes_in_group("party_actor") + [level.get_node_or_null("Elliot")]:
+		if actor != null and level.is_ancestor_of(actor) and actor.get("power_charge") != null:
+			_carry_power[String(actor.name)] = float(actor.get("power_charge"))
 	var player=level.get_node_or_null("Elliot")
 	if player!=null and player.health.current_health>0:_carry_health["Elliot"]=player.health.current_health
 	for actor in get_tree().get_nodes_in_group("party_actor"):
 		if level.is_ancestor_of(actor) and actor.health.current_health>0:_carry_health[String(actor.name)]=actor.health.current_health
 
+## Poder acumulado (barra del lobo) de cada personaje al salir de una escena: no se pierde al pasar a la siguiente.
+var _carry_power: Dictionary = {}
+
+func _apply_carried_power(level: Node) -> void:
+	if _carry_power.is_empty() or not is_instance_valid(level):
+		return
+	for actor_name in _carry_power:
+		var actor = level.get_node_or_null(NodePath(String(actor_name)))
+		if actor == null or actor.get("power_charge") == null:
+			continue
+		actor.set("power_charge", float(_carry_power[actor_name]))
+		if actor.has_signal("power_changed"):
+			actor.emit_signal("power_changed", actor.power_charge, actor.power_charge_max)
+	_carry_power.clear()
+
 ## Aplica la vida guardada al entrar a una escena nueva (cada personaje, por su nombre) y la olvida.
 func _apply_carried_health(level: Node) -> void:
+	_apply_carried_power.call_deferred(level)
 	if _carry_health.is_empty():return
 	for actor_name in _carry_health:
 		var actor=level.get_node_or_null(NodePath(String(actor_name)))
@@ -324,7 +344,7 @@ func start_story(number: int) -> void:
 	var parts := parts_of_story(number)
 	if parts.is_empty():
 		return
-	_data.clear();_defeated.clear();_carry_health.clear();resume_requested=false;_last_checkpoint=Vector2.INF
+	_data.clear();_defeated.clear();_carry_health.clear();_carry_power.clear();resume_requested=false;_last_checkpoint=Vector2.INF
 	part_start_override = INF
 	part_arrival_dir = 1.0
 	current_part = int(parts[0])
