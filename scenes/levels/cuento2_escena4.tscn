@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://o8vie1xv6r3c" path="res://scripts/systems/scripted_sequence.gd" id="seq_gd"]
 [ext_resource type="Script" uid="uid://cpj611pkqwtpr" path="res://scripts/systems/sequence_step.gd" id="step_gd"]
 [ext_resource type="Texture2D" uid="uid://ckc31pib2i563" path="res://assets/ui/tableros/pasteles_caseros.png" id="t_receta"]
+[ext_resource type="Texture2D" uid="uid://buis3qrxvm8m2" path="res://assets/ui/tableros/ninos_munecas.png" id="ninos_vivos"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(2789, 40)
@@ -393,9 +394,11 @@ enemy_path = NodePath("../Bruja")
 lines = Array[String](["La cosa cae de rodillas junto al fogón. Todavía respira.", "Vieja-Gretel... hija... fíjate si el horno está bien caliente. Asómate.", "Gretel-No sé cómo se hace. Muéstramelo tú.", "La vieja se asoma a la boca del horno. Gretel la empuja con todas sus fuerzas y cierra la puerta de hierro.", "Adentro, algo grita con dos voces. Después, con una sola. Después, nada.", "Hansel-Gretel...", "Gretel-Ya no tenemos hambre, Hansel. Ya no.", "Mara-En el cuento escrito encuentran perlas y piedras preciosas, y vuelven a casa. Y la madre... ya había muerto.", "Elliot-¿Y quién murió primero? ¿La madre o la vieja?", "Mara-Esa es la pregunta que alguien raspó de la página."])
 delay = 1.4
 memory_flags = Array[String](["visto:hyg_pagina1", "visto:hyg_pagina2", "visto:hyg_pagina3", "visto:hyg_pagina4"])
-memory_lines_all = Array[String](["Cuando el horno se calla, las muñecas de la casa caen de los estantes. Una a una, se les descose la boca.", "Mara-Las páginas del diario... Elliot, léelas en voz alta. Diles quiénes eran.", "Elliot-La niña de las dos trenzas. El niño de la gorra, el que contaba migas. La niña del gorro de encaje. El que reía con cascabeles.", "Donde había muñecas, ahora hay cuatro niños descalzos que parpadean como si despertaran de una siesta larguísima.", "Gretel-Hansel... no éramos los únicos.", "Thomas-Alguien los raspó del cuento. Ustedes acaban de escribirlos de vuelta.", "Los cuatro niños toman de la mano a Hansel y a Gretel. Esta vez, nadie se queda en la casa de dulces."])
+memory_lines_all = Array[String](["Cuando el horno se calla, las muñecas de la casa caen de los estantes. Una a una, se les descose la boca.", "Mara-Las páginas del diario... Elliot, léelas en voz alta. Diles quiénes eran.", "Elliot-La niña de las dos trenzas. El niño de la gorra, el que contaba migas. La niña del gorro de encaje. El que reía con cascabeles.", "Donde había muñecas, ahora hay cuatro niños de ropa remendada que parpadean como si despertaran de una siesta larguísima.", "Gretel-Hansel... no éramos los únicos.", "Thomas-Alguien los raspó del cuento. Ustedes acaban de escribirlos de vuelta.", "Los cuatro niños toman de la mano a Hansel y a Gretel. Esta vez, nadie se queda en la casa de dulces."])
 memory_lines_some = Array[String](["Cuando el horno se calla, las muñecas de la casa caen de los estantes.", "Mara-El diario las nombraba. Las que leímos... a esas podemos llamarlas.", "Elliot dice en voz alta lo que leyó en las páginas. Algunas muñecas se sacuden y vuelven a ser niños: solo las que el diario nombraba.", "Las demás se quedan quietas en el suelo, con la boca cosida.", "Elliot-Si hubiéramos encontrado todas las páginas..."])
 memory_lines_none = Array[String](["Cuando el horno se calla, las muñecas de la casa caen de los estantes y se quedan ahí, quietas, con la boca cosida.", "Mara-Alguien escribió quiénes eran en algún lugar de esta casa. Nadie lo leyó.", "Gretel-¿Ellas también... eran niños como nosotros?", "Nadie le responde. Las muñecas se quedan en la casa de dulces."])
+memory_picture = ExtResource("ninos_vivos")
+memory_picture_slots = PackedInt32Array(3, 1, 2, 0)
 finish_flag = "hyg_bruja_vencida"
 next_scene_path = "res://scenes/levels/cuento2_final.tscn"
 

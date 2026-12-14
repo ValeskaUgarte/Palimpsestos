@@ -1550,6 +1550,6 @@ frame_feet = {
 "jump": [Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 215), Vector2(136, 181), Vector2(136, 159), Vector2(136, 153), Vector2(136, 159), Vector2(136, 177), Vector2(136, 232), Vector2(136, 231), Vector2(136, 230), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231), Vector2(136, 231)]
 }
 frame_scale = {
-"despertar": [1.745, 1.7, 1.458, 1.483, 1.3980000000000001, 1.232, 1.0, 1.0, 1.0]
+"despertar": [1.22, 1.2, 1.14, 1.12, 1.09, 1.05, 1.0, 1.0, 1.0]
 }
 character_height = 329.0

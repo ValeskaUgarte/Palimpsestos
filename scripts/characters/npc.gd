@@ -156,7 +156,7 @@ func _process(_delta: float) -> void:
 	if (_completed and not followup) or dialogue_lines.is_empty(): return
 	if get_tree().current_scene != null and get_tree().current_scene.scene_file_path == LateralStory.world_scene() and _dialogue_key() in LateralStory.resolved and not followup: return
 	if not player_in_range or not DialogueManager.can_start_dialogue(): return
-	var pressed := Input.is_action_just_pressed("interact")
+	var pressed := Input.is_action_just_pressed("interact") and not _puzzle_has_priority()
 	var automatic := auto_start and not _started_this_visit and (followup or not _auto_done)
 	if pressed or automatic:
 		_started_this_visit = true
@@ -164,3 +164,12 @@ func _process(_delta: float) -> void:
 		_followup_talking = followup
 		conversation_started.emit()
 		DialogueManager.show_dialogue(followup_lines if followup else dialogue_lines, speaker_label if speaker_label != "" else String(name), portrait)
+
+
+# Un puzzle activo con el jugador delante (combination_lock.gd lo anota en "interact_priority") se queda con
+# Interactuar: así la hilandera, junto a la rueca, no repite su frase en vez de abrir el acertijo.
+func _puzzle_has_priority() -> bool:
+	for node in get_tree().get_nodes_in_group("interact_priority"):
+		if node is CanvasItem and (node as CanvasItem).is_visible_in_tree() and node.can_process():
+			return true
+	return false

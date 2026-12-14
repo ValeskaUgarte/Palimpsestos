@@ -1,6 +1,7 @@
 [gd_resource type="SpriteFrames" script_class="CharacterFrames" format=3 uid="uid://c0y3n7sp5trmy"]
 
 [ext_resource type="Texture2D" uid="uid://b2lddo4it5kqg" path="res://assets/enemies/BrujaMonstruo/monstruo-attack.png" id="1_pcft0"]
+[ext_resource type="Texture2D" uid="uid://c0kyhukkj5crb" path="res://assets/enemies/BrujaMonstruo/monstruo-idle.png" id="M_idle"]
 [ext_resource type="Texture2D" uid="uid://bxit3gxavwilp" path="res://assets/enemies/BrujaMonstruo/monstruo-death.png" id="2_6nu1h"]
 [ext_resource type="Texture2D" uid="uid://do6uueemc8adl" path="res://assets/enemies/BrujaMonstruo/monstruo-walk.png" id="3_dopo2"]
 [ext_resource type="Texture2D" uid="uid://wyyiq2h47g2p" path="res://assets/enemies/BrujaMonstruo/transformacion/frame_000.png" id="4_jydum"]
@@ -292,24 +293,336 @@ atlas = ExtResource("3_dopo2")
 region = Rect2(1024, 1024, 256, 256)
 filter_clip = true
 
+[sub_resource type="AtlasTexture" id="MAtk_0"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_0"]
+atlas = ExtResource("M_idle")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_1"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_1"]
+atlas = ExtResource("M_idle")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_2"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_2"]
+atlas = ExtResource("M_idle")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_3"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_3"]
+atlas = ExtResource("M_idle")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_4"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(1024, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_4"]
+atlas = ExtResource("M_idle")
+region = Rect2(1024, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_5"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_5"]
+atlas = ExtResource("M_idle")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_6"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(256, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_6"]
+atlas = ExtResource("M_idle")
+region = Rect2(256, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_7"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(512, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_7"]
+atlas = ExtResource("M_idle")
+region = Rect2(512, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_8"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(768, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_8"]
+atlas = ExtResource("M_idle")
+region = Rect2(768, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_9"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(1024, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_9"]
+atlas = ExtResource("M_idle")
+region = Rect2(1024, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_10"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_10"]
+atlas = ExtResource("M_idle")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_11"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(256, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_11"]
+atlas = ExtResource("M_idle")
+region = Rect2(256, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_12"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(512, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_12"]
+atlas = ExtResource("M_idle")
+region = Rect2(512, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_13"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(768, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_13"]
+atlas = ExtResource("M_idle")
+region = Rect2(768, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_14"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(1024, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_14"]
+atlas = ExtResource("M_idle")
+region = Rect2(1024, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_15"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_15"]
+atlas = ExtResource("M_idle")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_16"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(256, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_16"]
+atlas = ExtResource("M_idle")
+region = Rect2(256, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_17"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(512, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_17"]
+atlas = ExtResource("M_idle")
+region = Rect2(512, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_18"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(768, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_18"]
+atlas = ExtResource("M_idle")
+region = Rect2(768, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_19"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(1024, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_19"]
+atlas = ExtResource("M_idle")
+region = Rect2(1024, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_20"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(0, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_20"]
+atlas = ExtResource("M_idle")
+region = Rect2(0, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_21"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(256, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_21"]
+atlas = ExtResource("M_idle")
+region = Rect2(256, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_22"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(512, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_22"]
+atlas = ExtResource("M_idle")
+region = Rect2(512, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_23"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(768, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_23"]
+atlas = ExtResource("M_idle")
+region = Rect2(768, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MAtk_24"]
+atlas = ExtResource("1_pcft0")
+region = Rect2(1024, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="MIdle_24"]
+atlas = ExtResource("M_idle")
+region = Rect2(1024, 1024, 256, 256)
+filter_clip = true
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3ohvf")
+"texture": SubResource("MAtk_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_k2m7n")
+"texture": SubResource("MAtk_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_lrb5w")
+"texture": SubResource("MAtk_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_afjdv")
+"texture": SubResource("MAtk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("MAtk_24")
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 8.0
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -393,11 +706,83 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_g0xcw")
+"texture": SubResource("MIdle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("MIdle_24")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 6.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -522,6 +907,7 @@ animations = [{
 }]
 script = ExtResource("4_u8f1b")
 sprite_scale = 1.9027
+attack_contact_frame = 12
 animation_scale = {
 "attack": 1.08,
 "death": 0.97,
@@ -531,7 +917,7 @@ animation_scale = {
 animation_feet = {
 "attack": Vector2(85, 234),
 "death": Vector2(94, 256),
-"idle": Vector2(116, 248),
+"idle": Vector2(118, 251),
 "transform": Vector2(184, 354),
 "walk": Vector2(116, 248)
 }

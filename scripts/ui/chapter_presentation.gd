@@ -97,6 +97,9 @@ func show_center(message: String) -> void:
 	_center_tween.tween_interval(1.8)
 	_center_tween.tween_property(_center, "modulate:a", 0.0, 0.9)
 func rewrite(message: String) -> void:
+	# Avisos "E · entrar..." escritos para teclado: con mando o en el celular se nombra el botón que corresponde.
+	if message.begins_with("E · "):
+		message = GamePreferences.hint_label("interact") + " · " + message.substr(4)
 	if _memory == null:
 		_memory = Label.new()
 		_memory.mouse_filter = Control.MOUSE_FILTER_IGNORE

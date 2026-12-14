@@ -429,6 +429,8 @@ position = Vector2(397, -66)
 
 [node name="Ethan" parent="." unique_id=952834545 instance=ExtResource("12_ethan")]
 position = Vector2(6209, 299)
+dialogue_lines = Array[String](["Ethan-Más adelante empieza el camino de los lobos. No corras sin motivo: en un bosque, el que corre ya se declaró presa.", "Ethan-Y si encuentras piedras con runas, no las fuerces. Se abren en el orden en que pasan las cosas, como se cuenta un cuento.", "Elliot-¿Y tú cómo sabes eso?", "Ethan-Porque llevo mucho tiempo dentro de este libro. Uno aprende a leerlo desde adentro."])
+repeatable = true
 
 [node name="Motion" parent="Ethan" index="0" unique_id=606193905]
 position = Vector2(-12.862278, -160.66565)

@@ -21,6 +21,7 @@ sprite_frames = ExtResource("3_frames")
 animation = &"idle"
 script = ExtResource("4_motion")
 face_player = false
+breathing_idle = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -60)

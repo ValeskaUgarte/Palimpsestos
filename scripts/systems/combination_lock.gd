@@ -178,8 +178,19 @@ func _process(_delta: float) -> void:
 				near_now = true
 				break
 		_near = near_now
+	# Mientras el jugador está frente al puzzle sin resolver, Interactuar es para el puzzle: los PNJ cercanos (la
+	# hilandera junto a la rueca) no se quedan con la pulsación y repiten su frase en vez de abrirlo.
+	var priority: bool = _near and not _solved
+	if priority != is_in_group("interact_priority"):
+		if priority:
+			add_to_group("interact_priority")
+		else:
+			remove_from_group("interact_priority")
 	if DialogueManager.visible or ScenePages.busy or _story_running():
 		_quiet_until = Time.get_ticks_msec() + QUIET_AFTER_DIALOGUE_MS
+	elif _near and not _solved and _layer == null and not get_tree().paused and Time.get_ticks_msec() >= _quiet_until and Input.is_action_just_pressed("interact"):
+		# Respaldo (celular): si otro nodo se quedó con la pulsación de Interactuar, el puzzle igual se abre.
+		_open_panel()
 
 
 # true si alguna escena guionizada del nivel (Banquete, Pelea...) se está reproduciendo.

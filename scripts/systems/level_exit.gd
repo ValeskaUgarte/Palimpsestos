@@ -35,6 +35,7 @@ func _ready() -> void:
 		if enemy:enemy.health.died.connect(_on_guardian_defeated)
 
 var _door_near: bool = false
+var _quiet_until: int = 0
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -97,6 +98,11 @@ func _physics_process(_delta: float) -> void:
 			if presentation != null and presentation.has_method("rewrite") and door_hint != "":
 				presentation.rewrite(door_hint)
 		_door_near = still
+		# Respaldo (celular): si otro nodo se quedó con la pulsación de Interactuar, la puerta igual la ve.
+		if DialogueManager.visible or get_tree().paused:
+			_quiet_until = Time.get_ticks_msec() + 400
+		elif _door_near and not _triggered and Time.get_ticks_msec() >= _quiet_until and Input.is_action_just_pressed("interact") and _ready_to_cross():
+			travel()
 	if not _waiting:
 		return
 	var inside := false

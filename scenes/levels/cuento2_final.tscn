@@ -125,7 +125,7 @@ zoom = 16.0
 
 [sub_resource type="Resource" id="F18"]
 script = ExtResource("20_step")
-lines = Array[String](["La tierra ruge. Los árboles se doblan como páginas mal cosidas.", "Stephy-¡¿Qué está pasando?!", "Ethan-¡No, no, no! ¡A mí no me metan en esto!", "Jhon-¡Agárrense de algo!"])
+lines = Array[String](["La tierra ruge. Los árboles se doblan como páginas mal cosidas.", "Stephy-¡¿Qué está pasando?!", "Ethan-¡El cuento se está cerrando! Cuando una historia termina, arrastra a quien siga adentro.", "Jhon-¡Agárrense de algo!"])
 
 [sub_resource type="Resource" id="F19"]
 script = ExtResource("20_step")

@@ -123,7 +123,7 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("13_story")
 conversation_speakers = Array[String](["Thomas", "Elliot", "Ethan", "Thomas", "Jhon"])
-conversation_lines = Array[String](["¿No vieron a la bestia que perseguía a esa niña?", "Yo solo vi a una jovencita corriendo.", "A mí no me metan en esto. - dice Ethan, retrocediendo.", "Cobarde. ¿Y ustedes?", "Si algo la persigue, no la vamos a dejar sola."])
+conversation_lines = Array[String](["¿No vieron a la bestia que perseguía a esa niña?", "Yo solo vi a una jovencita corriendo.", "La bestia no la persigue: la acompaña. En este cuento el lobo siempre llega primero, porque conoce el atajo. - dice Ethan.", "Entonces hay que llegar antes que él. ¿Y ustedes?", "Si algo la persigue, no la vamos a dejar sola."])
 lock_player = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ThomasIntro" unique_id=82109559]
@@ -138,6 +138,8 @@ companion_wait_for_flag = "thomas_se_une"
 [node name="Ethan" parent="." unique_id=679848846 instance=ExtResource("6_ethan")]
 position = Vector2(5330, 296)
 auto_start = false
+dialogue_lines = Array[String](["Ethan-Las historias olvidadas no desaparecen. Se quedan esperando a que alguien las vuelva a contar.", "Ethan-Si el lobo les habla dulce, desconfíen: en los cuentos, la amabilidad de los que tienen hambre siempre cobra su precio."])
+repeatable = true
 
 [node name="Motion" parent="Ethan" index="0" unique_id=606193905]
 position = Vector2(-12.862278, -160.66565)

@@ -9,6 +9,9 @@ extends Node
 @export var flag: String = ""
 @export var show_nodes: Array[NodePath] = []
 @export var hide_nodes: Array[NodePath] = []
+## Opcional: si esta otra bandera ya está, cuenta como si "flag" no estuviera (ej. la puerta del dormitorio existe
+## desde la rueca HASTA los nueve meses). Así una misma puerta la decide un solo nodo.
+@export var unless_flag: String = ""
 
 var _state: int = -1
 var _saved: Dictionary = {}
@@ -29,7 +32,7 @@ func _process(delta: float) -> void:
 
 
 func _apply() -> void:
-	var on: bool = flag != "" and GameSession.has_flag(flag)
+	var on: bool = flag != "" and GameSession.has_flag(flag) and (unless_flag == "" or not GameSession.has_flag(unless_flag))
 	var state: int = 1 if on else 0
 	if state == _state:
 		return

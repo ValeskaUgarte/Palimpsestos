@@ -160,7 +160,12 @@ static func _joy_button_text(button: int) -> String:
 	return "Botón %d" % button
 
 # Etiqueta para los textos de ayuda: el botón del mando si el control está activo y conectado, si no la tecla.
+## Nombres de los botones táctiles (scenes/ui/controles_tactiles.tscn), para los avisos en el celular.
+const TOUCH_LABELS := {"interact": "Hablar", "attack": "Golpe", "kick": "Patada", "jump": "Salto", "run": "Correr", "block": "Bloquear", "power": "Poder", "pause": "Pausa"}
+
 func hint_label(action: String) -> String:
+	if DisplayServer.is_touchscreen_available() and not controller_connected() and TOUCH_LABELS.has(action):
+		return TOUCH_LABELS[action]
 	if gamepad_mode and controller_connected():
 		return joy_label(action)
 	return key_label(action)

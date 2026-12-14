@@ -356,7 +356,7 @@ shape = SubResource("RectangleShape2D_snhpt")
 [node name="AbrirDormitorio" type="Node" parent="." unique_id=1819101115]
 script = ExtResource("18_2e8ss")
 flag = "bd3_rueca"
-show_nodes = Array[NodePath]([NodePath("../PuertaDormitorio"), NodePath("../Abandono")])
+show_nodes = Array[NodePath]([NodePath("../Abandono")])
 hide_nodes = Array[NodePath]([NodePath("../CerradaDormitorio")])
 
 [node name="Monteros" type="Node" parent="." unique_id=1758772365]
@@ -368,7 +368,12 @@ show_nodes = Array[NodePath]([NodePath("../Montero1"), NodePath("../Montero2")])
 script = ExtResource("18_2e8ss")
 flag = "bd3_nueve_meses"
 show_nodes = Array[NodePath]([NodePath("../PuertaDespertar")])
-hide_nodes = Array[NodePath]([NodePath("../PuertaDormitorio")])
+
+[node name="PuertaDormitorioAbierta" type="Node" parent="." unique_id=1819101199]
+script = ExtResource("18_2e8ss")
+flag = "bd3_rueca"
+unless_flag = "bd3_nueve_meses"
+show_nodes = Array[NodePath]([NodePath("../PuertaDormitorio")])
 
 [node name="Elliot" type="CharacterBody2D" parent="." unique_id=760189373 instance=ExtResource("19_jjmjj")]
 position = Vector2(300, 350.07736)
