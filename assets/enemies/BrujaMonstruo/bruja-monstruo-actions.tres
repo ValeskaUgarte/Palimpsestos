@@ -823,7 +823,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"transform",
-"speed": 4.5
+"speed": 9.0
 }, {
 "frames": [{
 "duration": 1.0,

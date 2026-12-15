@@ -22,20 +22,22 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/npc/hyg/Hansel.tscn" id="n_hansel"]
 [ext_resource type="Script" uid="uid://d1wb2ekkvc6r5" path="res://scripts/systems/story_pickup.gd" id="pickup_gd"]
 [ext_resource type="Script" uid="uid://dibbwvisouq0s" path="res://scripts/systems/breakable_prop.gd" id="prop_gd"]
-[ext_resource type="Texture2D" uid="uid://d0j7iqy351ufc" path="res://assets/props/hyg/cocina/cerezas.png" id="p_cerezas"]
-[ext_resource type="Texture2D" uid="uid://ctlqyhn4ycbip" path="res://assets/props/hyg/cocina/cupcakes.png" id="p_cupcakes"]
 [ext_resource type="Texture2D" uid="uid://ceyw1oic7rou6" path="res://assets/props/hyg/cocina/frascos.png" id="p_frascos"]
 [ext_resource type="Texture2D" uid="uid://l4py33ikedtj" path="res://assets/props/hyg/cocina/mesa.png" id="p_mesa"]
-[ext_resource type="Texture2D" uid="uid://ditryyct8wxkh" path="res://assets/props/hyg/cocina/pastel.png" id="p_pastel"]
-[ext_resource type="Texture2D" uid="uid://c1i4l5l8wuyb8" path="res://assets/props/hyg/cocina/pastel_pisos.png" id="p_pisos"]
 [ext_resource type="Texture2D" uid="uid://bgtyydb2i1v73" path="res://assets/props/hyg/cocina/saco_harina.png" id="p_saco"]
 [ext_resource type="Texture2D" uid="uid://b7d6jthhn64jc" path="res://assets/props/hyg/cocina/tarro.png" id="p_tarro"]
-[ext_resource type="Texture2D" uid="uid://dibl853yj83yk" path="res://assets/props/hyg/cocina/tarta.png" id="p_tarta"]
-[ext_resource type="Texture2D" uid="uid://cjjslraukkcrb" path="res://assets/props/hyg/cocina/torre_bollos.png" id="p_torre"]
 [ext_resource type="Script" uid="uid://o8vie1xv6r3c" path="res://scripts/systems/scripted_sequence.gd" id="seq_gd"]
 [ext_resource type="Script" uid="uid://cpj611pkqwtpr" path="res://scripts/systems/sequence_step.gd" id="step_gd"]
-[ext_resource type="Texture2D" uid="uid://ckc31pib2i563" path="res://assets/ui/tableros/pasteles_caseros.png" id="t_receta"]
 [ext_resource type="Texture2D" uid="uid://buis3qrxvm8m2" path="res://assets/ui/tableros/ninos_munecas.png" id="ninos_vivos"]
+[ext_resource type="Script" path="res://scripts/systems/diary_table_puzzle.gd" id="diary_gd"]
+[ext_resource type="Texture2D" uid="uid://dasb2l3726ptf" path="res://assets/ui/tableros/diarioPagina1.png" id="pag1"]
+[ext_resource type="Texture2D" uid="uid://cytqw5prrsltl" path="res://assets/ui/tableros/diarioPagina2.png" id="pag2"]
+[ext_resource type="Texture2D" uid="uid://cykjefx6vak00" path="res://assets/ui/tableros/diarioPagina3.png" id="pag3"]
+[ext_resource type="Texture2D" uid="uid://4vxsyn0bdajg" path="res://assets/ui/tableros/diarioPagina4.png" id="pag4"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/munecas/muneca_rizos.png" id="mu_rizos"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/munecas/muneca_gorra.png" id="mu_gorra"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/munecas/muneca_bufon.png" id="mu_bufon"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/munecas/muneca_trenzas.png" id="mu_trenzas"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(2789, 40)
@@ -61,7 +63,7 @@ zoom = 1.2
 
 [sub_resource type="Resource" id="S2"]
 script = ExtResource("step_gd")
-lines = Array[String](["La vieja está junto al fogón, de espaldas, removiendo el caldero. Gretel pone platos con las manos temblando.", "Vieja-¿Ya volviste, Gretel? Huelo pasos en la escalera... muchos pasos.", "Vieja-Bah. Mis ojos ya no sirven, pero mi nariz sí. Pon la mesa. Como te enseñé: está escrito en la pared.", "Vieja-Si la mesa está bien puesta, me siento a comer. Y cuando como, no pienso en el horno."])
+lines = Array[String](["La vieja está junto al fogón, de espaldas, removiendo el caldero. A la mesa hay cuatro muñecas de trapo, sentadas de cualquier manera.", "Vieja-¿Ya volviste, Gretel? Huelo pasos en la escalera... muchos pasos.", "Vieja-Bah. Mis ojos ya no sirven, pero mi nariz sí. Sienta a mis niños a la mesa. Cada uno en su silla, en el orden en que llegaron.", "Vieja-Lo anoté todo en mi diario... pero se me volaron las páginas por la casa. Si la mesa está bien, me siento a comer. Y cuando como, no pienso en el horno."])
 
 [sub_resource type="Resource" id="S3"]
 script = ExtResource("step_gd")
@@ -72,7 +74,7 @@ zoom = 1.25
 
 [sub_resource type="Resource" id="S4"]
 script = ExtResource("step_gd")
-lines = Array[String](["Gretel-(en voz baja) Ayúdenme. Si la mesa queda como ella quiere, se sienta y no mira hacia acá.", "Hansel-Y si no... nos mete a todos al horno."])
+lines = Array[String](["Gretel-(en voz baja) Ayúdenme. Si sienta bien a sus muñecas, se calma y no mira hacia acá.", "Hansel-Las páginas del diario... ahí dice quién llegó primero. Y quién llegó después."])
 
 [sub_resource type="Resource" id="S5"]
 script = ExtResource("step_gd")
@@ -81,7 +83,7 @@ action = 9
 [sub_resource type="Resource" id="S6"]
 script = ExtResource("step_gd")
 action = 13
-lines = Array[String](["Pon la mesa de la vieja: lee la tabla de la pared y examina la mesa (E)."])
+lines = Array[String](["Sienta a las muñecas a la mesa de la vieja en el orden del diario: examina la mesa (E)."])
 
 [sub_resource type="Resource" id="S7"]
 script = ExtResource("step_gd")
@@ -185,14 +187,6 @@ conversation_lines = Array[String](["La cocina. Ganchos con carne colgada, frasc
 [node name="CollisionShape2D" type="CollisionShape2D" parent="E4_Cocina" unique_id=1986830811]
 shape = SubResource("TrigShape")
 
-[node name="Receta" type="Area2D" parent="." unique_id=924162945]
-position = Vector2(720, 215)
-script = ExtResource("pickup_gd")
-lines = Array[String](["Una tabla clavada en la pared, escrita con harina y con letra de vieja:", "«LA MESA DE LA SEÑORA. A la cabecera, lo que tiene pisos, como mi casa. A su lado, lo rojo que se recoge del árbol. Después, lo que sube como una torre. Y al final, lo pequeño que se come de un bocado.»"])
-key = "hyg_receta"
-icon_texture = ExtResource("t_receta")
-draw_width = 110.0
-
 [node name="MesaTrabajo" type="Area2D" parent="." unique_id=84380827]
 position = Vector2(560, 262)
 collision_layer = 0
@@ -244,24 +238,28 @@ breakable = false
 push_distance = 6.0
 
 [node name="Plato1" type="Sprite2D" parent="Mesa" unique_id=1135548500]
-position = Vector2(-165, -152.2)
-scale = Vector2(0.2955, 0.2955)
-texture = ExtResource("p_pisos")
+show_behind_parent = true
+position = Vector2(-165, -168)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("mu_rizos")
 
 [node name="Plato2" type="Sprite2D" parent="Mesa" unique_id=650660600]
-position = Vector2(-55, -156.3)
-scale = Vector2(0.4062, 0.4062)
-texture = ExtResource("p_cerezas")
+show_behind_parent = true
+position = Vector2(-55, -168)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("mu_bufon")
 
 [node name="Plato3" type="Sprite2D" parent="Mesa" unique_id=1499281012]
-position = Vector2(55, -166.1)
-scale = Vector2(0.3861, 0.3861)
-texture = ExtResource("p_torre")
+show_behind_parent = true
+position = Vector2(55, -168)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("mu_trenzas")
 
 [node name="Plato4" type="Sprite2D" parent="Mesa" unique_id=424307169]
-position = Vector2(165, -139.6)
-scale = Vector2(0.52, 0.52)
-texture = ExtResource("p_cupcakes")
+show_behind_parent = true
+position = Vector2(165, -168)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("mu_gorra")
 
 [node name="SacoHarina" type="Area2D" parent="." unique_id=2000503511]
 position = Vector2(430, 258)
@@ -353,17 +351,22 @@ run_distance = 420.0
 
 [node name="MesaBanquete" type="Area2D" parent="." unique_id=2020660572]
 position = Vector2(1700, 300)
-script = ExtResource("lock_gd")
+script = ExtResource("diary_gd")
+page_textures = Array[Texture2D]([ExtResource("pag1"), ExtResource("pag2"), ExtResource("pag3"), ExtResource("pag4")])
+page_flags = Array[String](["visto:hyg_pagina1", "visto:hyg_pagina2", "visto:hyg_pagina3", "visto:hyg_pagina4"])
+page_keywords = Array[String](["TRENZAS", "GORRA", "ENCAJE", "CASCABELES"])
+children_sheet = ExtResource("ninos_vivos")
+children_columns = PackedInt32Array(2, 1, 0, 3)
+start_wheels = PackedInt32Array(0, 2, 3, 1)
 solved_flag = "hyg_banquete"
 title = "La mesa de la señora"
-instructions = "Cuatro lugares en la mesa, de la cabecera al final. Gretel te pasa los platos: elige cuál va en cada lugar, como dice la tabla de la pared."
-symbol_textures = Array[Texture2D]([ExtResource("p_pastel"), ExtResource("p_pisos"), ExtResource("p_tarta"), ExtResource("p_torre"), ExtResource("p_cerezas"), ExtResource("p_cupcakes")])
-symbol_names = Array[String](["Pastel", "Pastel de pisos", "Tarta", "Torre de bollos", "Cerezas", "Bocaditos"])
-solution = PackedInt32Array(1, 4, 3, 5)
-fail_text = "La vieja olfatea la mesa y frunce la nariz: «Así no». Vuelve a leer la tabla de la pared."
-success_lines = Array[String](["Gretel deja cada plato en su lugar. La vieja olfatea el aire y sonríe.", "Vieja-Así me gusta. Pisos, cerezas, torre y bocaditos. Como cuando eran muchos los que venían a cenar.", "La vieja se sienta, se ata la servilleta... y se detiene. Gira la cabeza hacia ustedes, muy despacio.", "Vieja-Pero en esta mesa falta un plato. El principal."])
-near_hint = "E · poner la mesa de la vieja"
-panel_texture = ExtResource("p_mesa")
+instructions = "Cuatro sillas, de la cabecera al final. Sienta a cada muñeca donde le corresponde: el diario cuenta quién llegó primero. Toca una página para leerla."
+symbol_textures = Array[Texture2D]([ExtResource("mu_rizos"), ExtResource("mu_gorra"), ExtResource("mu_bufon"), ExtResource("mu_trenzas")])
+solution = PackedInt32Array(3, 1, 0, 2)
+fail_text = "Las muñecas se quedan tiesas. La vieja ladea la cabeza: «Ese no es su lugar». Vuelve a leer el diario."
+success_lines = Array[String](["Cada muñeca en su silla: la de las trenzas, el de la gorra, la del gorro de encaje y el de los cascabeles.", "Por un instante, bajo los botones cosidos, parpadean ojos de verdad. Cuatro caras de niño miran a Elliot.", "Gretel-(en voz baja) Son niños... Eran niños, Hansel. Como nosotros.", "Vieja-Así me gusta. Cada uno en su silla, como el día en que llegaron.", "La vieja se sienta, se ata la servilleta... y se detiene. Gira la cabeza hacia ustedes, muy despacio.", "Vieja-Alguien leyó mi diario. Y en esta mesa todavía quedan sillas vacías."])
+near_hint = "E · sentar a las muñecas a la mesa"
+table_sprites = Array[NodePath]([NodePath("../Mesa/Plato1"), NodePath("../Mesa/Plato2"), NodePath("../Mesa/Plato3"), NodePath("../Mesa/Plato4")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MesaBanquete" unique_id=2065241652]
 position = Vector2(0, -60)

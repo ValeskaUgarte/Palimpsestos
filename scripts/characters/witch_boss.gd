@@ -28,7 +28,7 @@ extends "res://scripts/characters/story_boss.gd"
 
 @export_group("Efecto de transformación")
 ## Segundos que tiembla y se tiñe ANTES de que empiece la animación de transformación.
-@export var tremble_time: float = 1.0
+@export var tremble_time: float = 0.35
 ## Fuerza con que el grupo sale despedido hacia atrás al empezar (px/s). 0 = no los empuja.
 @export var transform_push: float = 650.0
 ## Distancia (px) hasta la que empuja al grupo.
@@ -128,6 +128,12 @@ func _start_transform() -> void:
 			length += frames.get_frame_duration(transform_animation, i)
 		length /= maxf(frames.get_animation_speed(transform_animation), 0.01)
 	_start_tint_pulse(0.14)
+	# Lo que dice se lee MIENTRAS crece (antes se esperaba al final y quedaba quieta todo el diálogo).
+	if not transform_lines.is_empty() and DialogueManager.can_start_dialogue():
+		var entries: Array = []
+		for line in transform_lines:
+			entries.append({"text": line, "speaker": "", "portrait": null})
+		DialogueManager.show_conversation(entries)
 	var grow_end: int = Time.get_ticks_msec() + int(length * 1000.0)
 	while Time.get_ticks_msec() < grow_end and is_inside_tree() and not _dead:
 		# Temblor que crece con la transformación.
@@ -143,15 +149,7 @@ func _start_transform() -> void:
 	CombatFX.death_burst(ground_position() + Vector2(0, -120), 2.0)
 	AudioLandscape.cue(&"corruption", ground_position())
 	_push_party_away()
-	await get_tree().create_timer(0.6, false).timeout
-	if _dead or not is_inside_tree():
-		return
-	if not transform_lines.is_empty() and DialogueManager.can_start_dialogue():
-		var entries: Array = []
-		for line in transform_lines:
-			entries.append({"text": line, "speaker": "", "portrait": null})
-		DialogueManager.show_conversation(entries)
-		await DialogueManager.dialogue_finished
+	await get_tree().create_timer(0.25, false).timeout
 	if _dead or not is_inside_tree():
 		return
 	_stop_smoke()

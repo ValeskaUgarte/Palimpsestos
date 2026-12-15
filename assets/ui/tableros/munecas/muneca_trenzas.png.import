@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kqjw01osuf4o"
-path="res://.godot/imported/rueca_banquito.png-f1989db40e04063b7e4d5b911546a214.ctex"
+uid="uid://l3uexig5swjw"
+path="res://.godot/imported/muneca_trenzas.png-14f51b41c05f2e6e598307b61833ff9f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/props/bella/hojas/rueca_banquito.png"
-dest_files=["res://.godot/imported/rueca_banquito.png-f1989db40e04063b7e4d5b911546a214.ctex"]
+source_file="res://assets/ui/tableros/munecas/muneca_trenzas.png"
+dest_files=["res://.godot/imported/muneca_trenzas.png-14f51b41c05f2e6e598307b61833ff9f.ctex"]
 
 [params]
 
