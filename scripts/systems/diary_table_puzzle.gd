@@ -28,6 +28,12 @@ extends "res://scripts/systems/combination_lock.gd"
 ## Muñecas dibujadas sobre la mesa del escenario (Sprite2D, una por silla): muestran la elección del panel y, al
 ## resolverlo, quedan en el orden correcto.
 @export var table_sprites: Array[NodePath] = []
+## Dibujos del panel (hoja de la mesa del diario). Sin marco se usa el panel dibujado por código.
+@export var frame_texture: Texture2D
+@export var arrow_up_texture: Texture2D
+@export var arrow_down_texture: Texture2D
+@export var check_texture: Texture2D
+@export var rosette_texture: Texture2D
 @export_group("")
 
 const GOLD := Color(0.85, 0.7, 0.42)
@@ -84,6 +90,13 @@ func _frame_style(bg: Color, border: Color, width: int = 3, radius: int = 10) ->
 
 
 func _open_panel() -> void:
+	if frame_texture != null:
+		_open_frame_panel()
+	else:
+		_open_plain_panel()
+
+
+func _open_plain_panel() -> void:
 	get_tree().paused = true
 	_prev_process_mode = process_mode
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -280,7 +293,7 @@ func _test() -> void:
 		return
 	# Acierto: una a una, las muñecas dejan ver al niño que eran.
 	_revealing = true
-	_feedback.add_theme_color_override("font_color", Color(1.0, 0.9, 0.7))
+	_feedback.add_theme_color_override("font_color", Color(0.3, 0.08, 0.05) if frame_texture != null else Color(1.0, 0.9, 0.7))
 	_feedback.text = "Bajo los botones cosidos, algo parpadea..."
 	var tween := _layer.create_tween()
 	for index in _icons.size():
@@ -349,3 +362,211 @@ func _arrow_button(step: int) -> Button:
 	button.add_theme_stylebox_override("pressed", _frame_style(Color(0.36, 0.06, 0.06), GOLD, 2, 8))
 	button.add_theme_stylebox_override("focus", _frame_style(Color(0.7, 0.16, 0.14, 0.0), Color(1.0, 0.92, 0.6), 3, 8))
 	return button
+
+
+# ---- Panel con el marco de dos filas (dibujos de la hoja de la mesa) ----
+# Medidas tomadas sobre el marco original de 1536x1024: ventanas de arriba (páginas), de abajo (muñecas) y la
+# cartela de abajo (mensajes).
+const FRAME_BASE := Vector2(1536, 1024)
+const FRAME_COLUMNS_X := [[272, 492], [530, 748], [790, 1006], [1048, 1266]]
+const FRAME_TOP_Y := Vector2(222, 464)
+const FRAME_BOTTOM_Y := Vector2(540, 782)
+const FRAME_PLAQUE := Rect2(360, 884, 820, 100)
+const FRAME_SIZE := Vector2(840, 560)
+const FRAME_POS := Vector2(220, 6)
+
+
+func _frame_rect(x_range: Array, y_range: Vector2) -> Rect2:
+	var k: Vector2 = FRAME_SIZE / FRAME_BASE
+	var from := Vector2(float(x_range[0]), y_range.x) * k
+	var to := Vector2(float(x_range[1]), y_range.y) * k
+	return Rect2(FRAME_POS + from, to - from)
+
+
+func _place(control: Control, rect: Rect2) -> void:
+	control.position = rect.position
+	control.size = rect.size
+	control.custom_minimum_size = rect.size
+
+
+func _open_frame_panel() -> void:
+	get_tree().paused = true
+	_prev_process_mode = process_mode
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_revealing = false
+	_layer = CanvasLayer.new()
+	_layer.layer = 80
+	_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_layer)
+	var dim := ColorRect.new()
+	dim.color = Color(0.03, 0.01, 0.01, 0.9)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_layer.add_child(dim)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_layer.add_child(root)
+	var frame := TextureRect.new()
+	frame.texture = frame_texture
+	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	frame.stretch_mode = TextureRect.STRETCH_SCALE
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(frame, Rect2(FRAME_POS, FRAME_SIZE))
+	root.add_child(frame)
+	# Columna izquierda: título e instrucciones.
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", 12)
+	_place(side, Rect2(14, 120, 196, 420))
+	root.add_child(side)
+	if rosette_texture != null:
+		var rose := TextureRect.new()
+		rose.texture = rosette_texture
+		rose.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		rose.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		rose.custom_minimum_size = Vector2(0, 56)
+		side.add_child(rose)
+	var head := _cell_label(title, 24, Color(0.98, 0.86, 0.62))
+	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	head.custom_minimum_size = Vector2(196, 0)
+	side.add_child(head)
+	var info := _cell_label(instructions, 15, Color(0.92, 0.84, 0.72))
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.custom_minimum_size = Vector2(196, 0)
+	side.add_child(info)
+	_icons = []
+	_names = []
+	_children_rects = []
+	var numerals := ["I", "II", "III", "IV", "V", "VI"]
+	var ups: Array = []
+	var downs: Array = []
+	for index in mini(solution.size(), FRAME_COLUMNS_X.size()):
+		var top := _frame_rect(FRAME_COLUMNS_X[index], FRAME_TOP_Y).grow(-6)
+		var bottom := _frame_rect(FRAME_COLUMNS_X[index], FRAME_BOTTOM_Y).grow(-6)
+		# Arriba: la página del diario de esa silla.
+		var page := _page_slot(index)
+		_place(page, top)
+		root.add_child(page)
+		var numeral := _cell_label(numerals[index], 18, Color(1.0, 0.88, 0.6))
+		numeral.add_theme_color_override("font_outline_color", Color(0.25, 0.05, 0.04))
+		numeral.add_theme_constant_override("outline_size", 6)
+		numeral.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_place(numeral, Rect2(top.position + Vector2(2, 0), Vector2(36, 24)))
+		root.add_child(numeral)
+		# Abajo: la muñeca (y el niño que aparece al acertar).
+		var doll := TextureRect.new()
+		doll.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		doll.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		doll.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_place(doll, bottom)
+		root.add_child(doll)
+		_icons.append(doll)
+		var child := TextureRect.new()
+		child.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		child.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		child.modulate.a = 0.0
+		_place(child, bottom)
+		root.add_child(child)
+		_children_rects.append(child)
+		var hidden_name := Label.new()
+		hidden_name.visible = false
+		root.add_child(hidden_name)
+		_names.append(hidden_name)
+		# Flechas bajo cada columna: ▲ la muñeca anterior, ▼ la siguiente.
+		var center_x: float = bottom.get_center().x
+		var up := _picture_arrow(arrow_up_texture, -1)
+		up.pressed.connect(_turn.bind(index, -1))
+		_place(up, Rect2(center_x - 62, FRAME_POS.y + FRAME_SIZE.y + 4, 58, 42))
+		root.add_child(up)
+		var down := _picture_arrow(arrow_down_texture, 1)
+		down.pressed.connect(_turn.bind(index, 1))
+		_place(down, Rect2(center_x + 4, FRAME_POS.y + FRAME_SIZE.y + 4, 58, 42))
+		root.add_child(down)
+		ups.append(up)
+		downs.append(down)
+	_refresh()
+	# Cartela: mensajes (al abrir, cómo leer las páginas).
+	var k: Vector2 = FRAME_SIZE / FRAME_BASE
+	_feedback = _cell_label("Toca una página para leerla.", 15, Color(0.42, 0.12, 0.08))
+	_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_place(_feedback, Rect2(FRAME_POS + FRAME_PLAQUE.position * k + Vector2(14, 0), FRAME_PLAQUE.size * k - Vector2(28, 0)))
+	root.add_child(_feedback)
+	# Columna derecha: Comprobar y Cerrar.
+	var test := Button.new()
+	if check_texture != null:
+		test.icon = check_texture
+		test.expand_icon = true
+		test.flat = true
+		test.tooltip_text = "Comprobar"
+		_style_focus(test)
+	else:
+		test.text = "Comprobar"
+		UIKit.skin_by_text(test, 58.0)
+	test.pressed.connect(_test)
+	_place(test, Rect2(1072, 250, 196, 90))
+	root.add_child(test)
+	var close := Button.new()
+	close.text = "Cerrar"
+	UIKit.skin_by_text(close, 58.0)
+	close.pressed.connect(_close_panel)
+	_place(close, Rect2(1100, 380, 140, 58))
+	root.add_child(close)
+	# Foco con cruceta: flechas en fila, y a la derecha Comprobar / Cerrar.
+	var row: Array = []
+	for i in ups.size():
+		row.append(ups[i])
+		row.append(downs[i])
+	row.append(test)
+	for i in row.size() - 1:
+		_link_focus(row[i], row[i + 1], SIDE_RIGHT)
+		_link_focus(row[i + 1], row[i], SIDE_LEFT)
+	_link_focus(test, close, SIDE_BOTTOM)
+	_link_focus(close, test, SIDE_TOP)
+	if not row.is_empty():
+		(row[0] as Control).call_deferred("grab_focus")
+
+
+# Ventana de página: la página leída (se toca para verla en grande) o un papel con signo de pregunta.
+func _page_slot(index: int) -> Control:
+	var texture: Texture2D = page_textures[index] if index < page_textures.size() else null
+	if _page_read(index) and texture != null:
+		var button := TextureButton.new()
+		button.texture_normal = texture
+		button.ignore_texture_size = true
+		button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		button.focus_mode = Control.FOCUS_NONE
+		button.tooltip_text = "Ver la página"
+		button.pressed.connect(_show_page.bind(texture))
+		return button
+	var blank := PanelContainer.new()
+	blank.add_theme_stylebox_override("panel", _frame_style(Color(0.3, 0.22, 0.16, 0.85), Color(0.5, 0.36, 0.22), 2, 6))
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	blank.add_child(box)
+	box.add_child(_cell_label("?", 40, Color(0.8, 0.7, 0.55)))
+	box.add_child(_cell_label("página perdida", 12, Color(0.75, 0.66, 0.54)))
+	return blank
+
+
+# Flecha con el dibujo de la hoja (si no hay dibujo, la flecha de texto).
+func _picture_arrow(texture: Texture2D, step: int) -> Button:
+	if texture == null:
+		return _arrow_button(step)
+	var button := Button.new()
+	button.icon = texture
+	button.expand_icon = true
+	button.flat = true
+	button.tooltip_text = "Anterior" if step < 0 else "Siguiente"
+	_style_focus(button)
+	return button
+
+
+func _style_focus(button: Button) -> void:
+	var empty := StyleBoxEmpty.new()
+	for state in ["normal", "hover", "pressed", "disabled"]:
+		button.add_theme_stylebox_override(state, empty)
+	button.add_theme_stylebox_override("focus", _frame_style(Color(1, 1, 1, 0), Color(1.0, 0.9, 0.55), 3, 10))
+	button.add_theme_color_override("icon_hover_color", Color(1.25, 1.2, 1.05))
+	button.add_theme_color_override("icon_pressed_color", Color(0.75, 0.65, 0.6))
+	button.add_theme_color_override("icon_focus_color", Color(1.2, 1.15, 1.0))

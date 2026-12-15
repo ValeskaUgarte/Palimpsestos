@@ -38,6 +38,11 @@
 [ext_resource type="Texture2D" path="res://assets/ui/tableros/munecas/muneca_gorra.png" id="mu_gorra"]
 [ext_resource type="Texture2D" path="res://assets/ui/tableros/munecas/muneca_bufon.png" id="mu_bufon"]
 [ext_resource type="Texture2D" path="res://assets/ui/tableros/munecas/muneca_trenzas.png" id="mu_trenzas"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/marco_dos_filas.png" id="md_marco"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/flecha_arriba.png" id="md_arriba"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/flecha_abajo.png" id="md_abajo"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/boton_comprobar.png" id="md_comprobar"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/roseta.png" id="md_roseta"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(2789, 40)
@@ -367,6 +372,11 @@ fail_text = "Las muñecas se quedan tiesas. La vieja ladea la cabeza: «Ese no e
 success_lines = Array[String](["Cada muñeca en su silla: la de las trenzas, el de la gorra, la del gorro de encaje y el de los cascabeles.", "Por un instante, bajo los botones cosidos, parpadean ojos de verdad. Cuatro caras de niño miran a Elliot.", "Gretel-(en voz baja) Son niños... Eran niños, Hansel. Como nosotros.", "Vieja-Así me gusta. Cada uno en su silla, como el día en que llegaron.", "La vieja se sienta, se ata la servilleta... y se detiene. Gira la cabeza hacia ustedes, muy despacio.", "Vieja-Alguien leyó mi diario. Y en esta mesa todavía quedan sillas vacías."])
 near_hint = "E · sentar a las muñecas a la mesa"
 table_sprites = Array[NodePath]([NodePath("../Mesa/Plato1"), NodePath("../Mesa/Plato2"), NodePath("../Mesa/Plato3"), NodePath("../Mesa/Plato4")])
+frame_texture = ExtResource("md_marco")
+arrow_up_texture = ExtResource("md_arriba")
+arrow_down_texture = ExtResource("md_abajo")
+check_texture = ExtResource("md_comprobar")
+rosette_texture = ExtResource("md_roseta")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MesaBanquete" unique_id=2065241652]
 position = Vector2(0, -60)
