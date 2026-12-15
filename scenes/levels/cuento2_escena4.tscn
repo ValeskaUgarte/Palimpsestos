@@ -43,6 +43,11 @@
 [ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/flecha_abajo.png" id="md_abajo"]
 [ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/boton_comprobar.png" id="md_comprobar"]
 [ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/roseta.png" id="md_roseta"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/carta_muneca_rizos.png" id="cm_rizos"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/carta_muneca_gorra.png" id="cm_gorra"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/carta_muneca_bufon.png" id="cm_bufon"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/carta_muneca_trenzas.png" id="cm_trenzas"]
+[ext_resource type="Texture2D" path="res://assets/ui/tableros/mesa_diario/ninos_cartas.png" id="cm_ninos"]
 
 [sub_resource type="RectangleShape2D" id="WallH"]
 size = Vector2(2789, 40)
@@ -360,16 +365,17 @@ script = ExtResource("diary_gd")
 page_textures = Array[Texture2D]([ExtResource("pag1"), ExtResource("pag2"), ExtResource("pag3"), ExtResource("pag4")])
 page_flags = Array[String](["visto:hyg_pagina1", "visto:hyg_pagina2", "visto:hyg_pagina3", "visto:hyg_pagina4"])
 page_keywords = Array[String](["TRENZAS", "GORRA", "ENCAJE", "CASCABELES"])
-children_sheet = ExtResource("ninos_vivos")
-children_columns = PackedInt32Array(2, 1, 0, 3)
+children_sheet = ExtResource("cm_ninos")
+children_columns = PackedInt32Array(2, 1, 3, 0)
 start_wheels = PackedInt32Array(0, 2, 3, 1)
 solved_flag = "hyg_banquete"
 title = "La mesa de la señora"
 instructions = "Cuatro sillas, de la cabecera al final. Sienta a cada muñeca donde le corresponde: el diario cuenta quién llegó primero. Toca una página para leerla."
-symbol_textures = Array[Texture2D]([ExtResource("mu_rizos"), ExtResource("mu_gorra"), ExtResource("mu_bufon"), ExtResource("mu_trenzas")])
+symbol_textures = Array[Texture2D]([ExtResource("cm_rizos"), ExtResource("cm_gorra"), ExtResource("cm_bufon"), ExtResource("cm_trenzas")])
+table_textures = Array[Texture2D]([ExtResource("mu_rizos"), ExtResource("mu_gorra"), ExtResource("mu_bufon"), ExtResource("mu_trenzas")])
 solution = PackedInt32Array(3, 1, 0, 2)
 fail_text = "Las muñecas se quedan tiesas. La vieja ladea la cabeza: «Ese no es su lugar». Vuelve a leer el diario."
-success_lines = Array[String](["Cada muñeca en su silla: la de las trenzas, el de la gorra, la del gorro de encaje y el de los cascabeles.", "Por un instante, bajo los botones cosidos, parpadean ojos de verdad. Cuatro caras de niño miran a Elliot.", "Gretel-(en voz baja) Son niños... Eran niños, Hansel. Como nosotros.", "Vieja-Así me gusta. Cada uno en su silla, como el día en que llegaron.", "La vieja se sienta, se ata la servilleta... y se detiene. Gira la cabeza hacia ustedes, muy despacio.", "Vieja-Alguien leyó mi diario. Y en esta mesa todavía quedan sillas vacías."])
+success_lines = Array[String](["Cada muñeca en su silla: la de las trenzas, el de la gorra, la del encaje y el de los cascabeles.", "Por un instante, bajo los botones cosidos, parpadean ojos de verdad. Cuatro caras de niño miran a Elliot.", "Gretel-(en voz baja) Son niños... Eran niños, Hansel. Como nosotros.", "Vieja-Así me gusta. Cada uno en su silla, como el día en que llegaron.", "La vieja se sienta, se ata la servilleta... y se detiene. Gira la cabeza hacia ustedes, muy despacio.", "Vieja-Alguien leyó mi diario. Y en esta mesa todavía quedan sillas vacías."])
 near_hint = "E · sentar a las muñecas a la mesa"
 table_sprites = Array[NodePath]([NodePath("../Mesa/Plato1"), NodePath("../Mesa/Plato2"), NodePath("../Mesa/Plato3"), NodePath("../Mesa/Plato4")])
 frame_texture = ExtResource("md_marco")

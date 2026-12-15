@@ -28,6 +28,8 @@ extends "res://scripts/systems/combination_lock.gd"
 ## Muñecas dibujadas sobre la mesa del escenario (Sprite2D, una por silla): muestran la elección del panel y, al
 ## resolverlo, quedan en el orden correcto.
 @export var table_sprites: Array[NodePath] = []
+## Dibujo de cada muñeca sentada en la mesa del escenario (mismo orden que symbol_textures). Vacío = symbol_textures.
+@export var table_textures: Array[Texture2D] = []
 ## Dibujos del panel (hoja de la mesa del diario). Sin marco se usa el panel dibujado por código.
 @export var frame_texture: Texture2D
 @export var arrow_up_texture: Texture2D
@@ -335,7 +337,9 @@ func _update_table() -> void:
 		if sprite == null or index >= _wheels.size():
 			continue
 		var symbol: int = solution[index] if _solved and index < solution.size() else int(_wheels[index])
-		if symbol < symbol_textures.size():
+		if symbol < table_textures.size():
+			sprite.texture = table_textures[symbol]
+		elif symbol < symbol_textures.size():
 			sprite.texture = symbol_textures[symbol]
 
 
